@@ -1446,16 +1446,15 @@ const robot = cls => `<svg class="robot ${cls || ''}" viewBox="0 0 48 48" aria-h
 
 function card(c) {
   const f = famOf(c.fam), p = pct(c);
-  return `<a class="aic" href="#aprende/${c.id}" style="--g:${f.g}"><span class="aic-h"><span class="aic-s">${c.id}</span><span class="aic-c ${c.car === 'MÍNIMO' ? 'min' : ''}">${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'}</span></span><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min · B${c.bim}</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
+  return `<a class="aic" href="#aprende/${c.id}" style="--g:${f.g}"><span class="aic-h"><span class="aic-s">${c.id}</span><span class="aic-c ${c.car === 'MÍNIMO' ? 'min' : ''}">${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'}</span></span><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
 }
 function listView() {
   let body = '';
-  if (VIEW === 'fam') body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
-  else body = MALLA.map(m => `<section class="aig"><h3 class="aig-h"><span>${m.b <= 4 ? 'Primer' : 'Segundo'} año · Bimestre ${m.b}</span><span class="cnt">${m.c.length}</span></h3><div class="aigrid">${m.c.map(x => { const c = byId(x[0]); return c ? card(c) : `<div class="aic off"><span class="aic-h"><span class="aic-s">${x[0]}</span><span class="aic-c min">${x[3]}</span></span><b>${esc(x[1])}</b><span class="aic-m">Sin programa en el documento recibido</span></div>`; }).join('')}</div></section>`).join('');
+  body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
   return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · Magíster en Ciencia de Datos e IA (PUC)</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${C.filter(c => c.car === 'MÍNIMO').length}</b><span>cursos mínimos</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
-    <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="fam" class="${VIEW === 'fam' ? 'on' : ''}">Por área</button><button type="button" data-v="bim" class="${VIEW === 'bim' ? 'on' : ''}">Por bimestre</button></div><input id="aiQ" type="search" placeholder="Buscar curso, sigla o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
+    <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso, sigla o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
     `;
 }
@@ -1470,7 +1469,7 @@ function courseView(c) {
   const pn = w => `<div class="ai-pn ${w}" role="navigation" aria-label="Cursos anterior y siguiente">${prev ? `<a class="ai-nb prev" href="#aprende/${prev.id}"><span class="ai-ar">‹</span><span><small>Retroceder</small><b>${esc(prev.nombre)}</b></span></a>` : '<span></span>'}<span class="ai-pos">${i + 1} / ${C.length}</span>${next ? `<a class="ai-nb next" href="#aprende/${next.id}"><span><small>Avanzar</small><b>${esc(next.nombre)}</b></span><span class="ai-ar">›</span></a>` : '<span></span>'}</div>`;
   return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>${pn('ai-top')}
    <header class="mh"><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
-    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">${c.tipo}</span><span class="pill">Bimestre ${c.bim} · ${c.dia}${c.grupo ? ' · Grupo ' + c.grupo : ''}</span><span class="pill">Programa: ${c.fecha}</span>${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>${c.nota ? `<p class="small ai-nota"><b class="warn">Nota:</b> ${c.nota}</p>` : ''}</header>
+    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">${c.tipo}</span><span class="pill">Programa: ${c.fecha}</span>${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>${c.nota ? `<p class="small ai-nota"><b class="warn">Nota:</b> ${c.nota}</p>` : ''}</header>
    <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo ideas clave</span></label></div>
     <ol class="ai-steps">${c.units.map((u, k) => `<li><button type="button" class="${d.includes(k) ? 'ok' : ''}" data-go="${k}"><span>${k + 1}</span>${esc(u.t)}</button></li>`).join('')}</ol>
     <div class="ai-prog"><i style="width:${pct(c)}%"></i></div><p class="small mut">${d.length} de ${c.units.length} unidades aprendidas</p></section>
@@ -1495,7 +1494,6 @@ function wireCourse(root, c) {
   $$('.aiq', root).forEach(q => { const Q = c.q[+q.dataset.q]; $$('.aiq-o button', q).forEach(b => b.onclick = () => { const ok = +b.dataset.j === Q.c; $$('.aiq-o button', q).forEach(x => { x.classList.remove('good', 'bad'); if (+x.dataset.j === Q.c && ok) x.classList.add('good'); }); b.classList.add(ok ? 'good' : 'bad'); const e = $('.aiq-e', q); e.hidden = false; e.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Correcto.' : 'Revise de nuevo.'}</b> ${ok ? esc(Q.e) : 'Pista: vuelva a la unidad relacionada y lea las ideas clave.'}`; }); });
 }
 function wireList(root) {
-  $$('#aiView button', root).forEach(b => b.onclick = () => { VIEW = b.dataset.v; try { localStorage.setItem(PK + '-v', VIEW); } catch (e) { } render('aprende'); });
   $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.querySelector('.aic-s').textContent); const extra = c ? c.units.map(u => u.t + ' ' + u.x).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
   $('#aiReset', root).onclick = () => { if (!totD()) return; PR = {}; sv(PR); render('aprende'); };
 }
