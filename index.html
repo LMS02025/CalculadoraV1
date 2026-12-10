@@ -463,13 +463,1042 @@ body.resizing{cursor:col-resize;user-select:none}
 @media (prefers-reduced-motion:reduce){.ngb>.ng .chev{transition:none}}
 
 </style>
+<style id="aicss">
+/* ===== Aprende IA ===== */
+#aprende{max-width:1080px}
+#aprende .ai-hero{padding-bottom:14px}
+#aprende .ai-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px}
+#aprende .ai-bar input{flex:1 1 220px;max-width:420px;font:inherit;font-size:.9rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+#aprende .aig{margin:0 0 20px}
+#aprende .aig-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:7px 12px;border-radius:9px;font:800 .74rem var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--fg);border:1px solid color-mix(in srgb,var(--g,var(--ac)) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--g,var(--ac)) 24%,var(--panel)),color-mix(in srgb,var(--g,var(--ac)) 8%,var(--panel)));box-shadow:inset 0 1px 0 var(--rl-hi),0 2px 0 var(--rl-lo)}
+#aprende .aig-h .cnt{font:700 .68rem var(--mono);padding:1px 8px;border-radius:10px;color:var(--acfg);background:var(--ac)}
+#aprende .aigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px}
+#aprende .aic{--sh:color-mix(in srgb,var(--g) 45%,var(--line));position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px 16px;border-radius:12px;text-decoration:none;color:var(--fg);border:1px solid var(--sh);background:linear-gradient(180deg,color-mix(in srgb,#fff 12%,var(--panel)),var(--panel) 60%,color-mix(in srgb,#000 4%,var(--panel)));box-shadow:0 4px 0 var(--sh),0 8px 14px -8px rgba(0,0,0,.35),inset 0 1px 0 var(--rl-hi);transition:transform .16s cubic-bezier(.2,.8,.3,1.4),box-shadow .2s;margin-bottom:4px;overflow:hidden}
+#aprende .aic::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
+#aprende a.aic:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--sh),0 14px 18px -8px rgba(0,0,0,.4),inset 0 1px 0 var(--rl-hi)}
+#aprende a.aic:active{transform:translateY(4px);box-shadow:0 0 0 var(--sh)}
+#aprende .aic.off{opacity:.55;box-shadow:none;border-style:dashed}
+#aprende .aic b{font:700 .98rem/1.25 var(--disp)}
+#aprende .aic-h{display:flex;justify-content:space-between;gap:6px;align-items:center}
+#aprende .aic-s{font:600 .72rem var(--mono);color:var(--g)}
+#aprende .aic-c{font:600 .64rem var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:9px;border:1px solid var(--line);color:var(--mut)}
+#aprende .aic-c.min{border-color:var(--ac);color:var(--ac)}
+#aprende .aic-m{font-size:.74rem;color:var(--mut)}
+#aprende .aic-p,#aprende .ai-prog{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+#aprende .aic-p i,#aprende .ai-prog i{display:block;height:100%;background:var(--good);transition:width .4s}
+#aprende .ai-crumb{margin:0 0 10px;font-size:.85rem}#aprende .ai-crumb a{text-decoration:none;font-weight:600}
+#aprende .ai-meta{margin-top:8px}#aprende .ai-meta .pill{font-family:var(--sans)}
+#aprende .ai-nota{margin:8px 0 0}
+#aprende .ai-route .ch{margin-bottom:10px}#aprende .ai-route .ch h3{margin:0}
+#aprende .ai-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;counter-reset:s}
+#aprende .ai-steps button{width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;font:500 .8rem/1.3 var(--sans);color:var(--fg);padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s,transform .15s}
+#aprende .ai-steps button:hover{border-color:var(--ac);transform:translateY(-1px)}
+#aprende .ai-steps button span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);font:700 .72rem var(--mono);color:var(--mut)}
+#aprende .ai-steps button.ok{border-color:var(--good)}#aprende .ai-steps button.ok span{background:var(--good);color:#fff}
+#aprende .ai-sec{font:700 1.1rem var(--disp);margin:8px 0 12px}
+#aprende .aiu>summary{gap:10px}
+#aprende .aiu .aiu-t{flex:1}
+#aprende .aiu .aiu-ok{opacity:0;color:var(--good);font-weight:800}
+#aprende .aiu.ok{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}#aprende .aiu.ok .aiu-ok{opacity:1}
+#aprende .aiu h4,#aprende .ai-bib h4{font:700 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:12px 0 4px}
+#aprende .aiu .aiu-x{font-size:.98rem}
+#aprende.ai-key .aiu .aiu-x{display:none}
+#aprende .ai-ra{display:grid;gap:6px;padding-left:1.2em;margin:0}
+#aprende .evb{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+#aprende .evb span{display:grid;place-items:center;color:#fff;font:600 .78rem var(--mono);min-width:44px}
+#aprende .legend .lg{width:11px;height:11px;border-radius:3px}
+#aprende .aiq{padding:8px 0;border-bottom:1px solid var(--line)}#aprende .aiq:last-child{border:0}
+#aprende .aiq p{margin:4px 0 8px}
+#aprende .aiq-o{display:flex;flex-wrap:wrap;gap:8px}
+#aprende .aiq-o .btn.good{background:var(--good);color:#fff;--sh:color-mix(in srgb,var(--good) 55%,#000)}
+#aprende .aiq-o .btn.bad{background:var(--bad);color:#fff;--sh:color-mix(in srgb,var(--bad) 55%,#000)}
+#aprende .good{color:var(--good)}#aprende .bad{color:var(--bad)}#aprende .warn{color:var(--warn)}
+#aprende .ai-bib ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:.9rem}
+#aprende .ai-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+#aprende .small{font-size:.8rem}#aprende .mut{color:var(--mut)}
+/* visuales */
+#aprende .ai-w{min-width:0}
+#aprende .wctl{margin-bottom:8px}
+#aprende .wsl{flex:1 1 170px}
+#aprende .wsl input{width:100%;accent-color:var(--ac)}
+#aprende .wsl b{font:600 .78rem var(--mono);color:var(--ac);text-transform:none;letter-spacing:0}
+#aprende .wplot{width:100%;height:auto;max-height:440px;display:block;overflow:visible}
+#aprende .wplot .gl{stroke:var(--line);stroke-width:1}
+#aprende .wplot .ax{stroke:var(--mut);stroke-width:1.2}
+#aprende .wplot .tk{font:11px var(--sans);fill:var(--mut)}
+#aprende .wplot .al,#aprende .wplot .al2{font:600 11.5px var(--sans);fill:var(--mut)}
+#aprende .wplot .lg2{font:600 11px var(--sans);fill:var(--fg)}
+#aprende .wplot .nt{font:600 12.5px var(--sans);fill:var(--fg)}
+#aprende .wplot .np{font:600 12px var(--mono);fill:var(--mut)}
+#aprende .wgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+#aprende .kpis{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 4px;font-size:.86rem}
+#aprende .kpis span{padding:5px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+#aprende .kpis b{font-family:var(--mono)}
+#aprende .wnote{font-size:.8rem;color:var(--mut);margin:8px 0 0;max-width:80ch}
+#aprende .dinfo h3{margin:0 0 6px}#aprende .dinfo p{margin:0}
+#aprende .dama .sec{cursor:pointer;outline:none}#aprende .dama .sec path{transition:opacity .15s}
+#aprende .dama .sec:hover path,#aprende .dama .sec.on path,#aprende .dama .sec:focus-visible path{opacity:1;stroke:var(--fg)}
+#aprende .dama .dt{font:700 13px var(--mono);fill:#fff;pointer-events:none}
+#aprende .dama .dc{font:700 12px var(--sans);fill:var(--acfg)}
+#aprende .dlist{columns:2;font-size:.78rem;color:var(--mut);margin:8px 0 0;padding-left:1.4em}
+#aprende .lw,#aprende .ag{cursor:pointer;outline:none}
+#aprende .lw.on circle,#aprende .lw:hover circle,#aprende .ag.on circle,#aprende .ag:hover circle{stroke:var(--fg);stroke-width:3}
+#aprende .spin{transform-origin:200px 150px;animation:aispin 14s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
+#aprende .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#aprende .kcol{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px;font-size:.78rem}
+#aprende .kc{font:500 .76rem var(--sans);text-align:left;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;box-shadow:0 2px 0 var(--rl-lo)}
+#aprende .mrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+#aprende .mrc{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+#aprende .mrh{padding:6px 10px;font:700 .76rem var(--sans);color:#fff;background:var(--g)}
+#aprende .mri{padding:6px 10px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.6}
+#aprende .mri small{display:block;color:var(--mut);font-size:.68rem}
+#aprende .kv{display:inline-block;font:500 .74rem var(--mono);padding:0 6px;border-radius:5px;background:color-mix(in srgb,var(--ac) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line));margin:1px 0}
+#aprende .bar{display:inline-block;height:9px;border-radius:4px;background:var(--ac);vertical-align:middle}
+#aprende .cmx{overflow-x:auto}
+#aprende .cmx table{border-collapse:collapse;font-size:.8rem;min-width:100%}
+#aprende .cmx th,#aprende .cmx td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+#aprende .cmx tbody th{text-align:left;white-space:nowrap;font-weight:600}
+#aprende .cmx thead th{font-weight:600;vertical-align:bottom}
+#aprende .cmx td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ac);opacity:var(--o)}
+#aprende .tfm td{font:.72rem var(--mono);min-width:40px}
+#aprende .rsm td{white-space:nowrap;color:var(--c2)}#aprende .rsm td em{color:var(--ac);font-weight:700;font-style:normal}
+#aprende .rsm tr.me{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+#aprende .nls{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+#aprende .nls>div{min-width:0;flex:1}
+#aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
+#aiBtn{white-space:nowrap}
+@media (max-width:640px){#aprende .kanban{grid-template-columns:1fr}#aprende .dlist{columns:1}}
+@media print{#aprende .ai-vis,#aprende .ai-route,#aprende .ai-quiz,#aprende .ai-bar,#aprende .ai-pn{display:none!important}#aprende .aiu{break-inside:avoid}#aprende details{display:block}}
+</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,#fff 50%,var(--ac))"/><stop offset="1" style="stop-color:color-mix(in srgb,#000 28%,var(--ac))"/></linearGradient><symbol id="robot" viewBox="0 0 48 48"><line x1="24" y1="3.5" x2="24" y2="10" stroke="var(--ac)" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="4" r="2.7" fill="#ffb020" stroke="#8a5a00" stroke-width=".6"/><rect x="3.5" y="21" width="5" height="10" rx="2.4" fill="url(#rbG)" stroke="rgba(0,0,0,.35)" stroke-width=".7"/><rect x="39.5" y="21" width="5" height="10" rx="2.4" fill="url(#rbG)" stroke="rgba(0,0,0,.35)" stroke-width=".7"/><rect x="7.5" y="10" width="33" height="26" rx="8.5" fill="url(#rbG)" stroke="rgba(0,0,0,.4)" stroke-width=".9"/><rect x="8.6" y="11" width="30.8" height="8" rx="6.5" fill="#fff" opacity=".18"/><rect x="12" y="15" width="24" height="14" rx="5.5" fill="#0b1426" stroke="rgba(255,255,255,.25)" stroke-width=".6"/><circle cx="19" cy="22" r="3.3" fill="#5ef2c0"/><circle cx="29" cy="22" r="3.3" fill="#5ef2c0"/><circle cx="18" cy="21" r="1.1" fill="#fff" opacity=".85"/><circle cx="28" cy="21" r="1.1" fill="#fff" opacity=".85"/><path d="M18 32.6h12" stroke="#0b1426" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="2.2 2.4"/><path d="M13 38.5h22l3.6 7.5H9.4z" fill="url(#rbG)" stroke="rgba(0,0,0,.4)" stroke-width=".9"/><polyline points="14.5,43.6 19,41.2 23,43 28,40.6 33.5,42.2" fill="none" stroke="#0b1426" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg><header class="top"><button id="menuBtn" class="btn sm menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
 <a class="brand" href="#inicio"><svg class="robot" viewBox="0 0 48 48" aria-hidden="true"><use href="#robot"/></svg><span class="bt"><span id="brandName">Calculadora de Data Science con IA</span><small id="brandBy"></small></span></a>
-<span class="tb"><button id="backBtn" class="btn sm ghost" type="button" title="Volver a la página anterior" aria-label="Atrás" disabled>‹<span class="tl"> Atrás</span></button><button id="fwdBtn" class="btn sm ghost" type="button" title="Ir a la página siguiente" aria-label="Adelante" disabled><span class="tl">Adelante </span>›</button></span><span class="sp"></span><a id="arqBtn" class="btn sm ghost" href="#arq" title="Cómo está hecha la calculadora">Cómo está hecha</a><button id="sndBtn" class="btn sm ghost" type="button" aria-pressed="true">Sonido: sí</button><button id="saveBtn" class="btn sm ghost" type="button" title="Guardar esta página como archivo HTML">Guardar</button><button id="printBtn" class="btn sm ghost" type="button" title="Imprimir o guardar como PDF">Imprimir</button><button id="langBtn" class="btn sm ghost" type="button" title="Switch to English" aria-label="Switch to English">English</button><button id="themeBtn" class="btn sm ghost" type="button">Tema</button><button id="setBtn" class="btn sm" type="button" aria-haspopup="dialog">Ajustes</button><a class="btn sm" href="#informe">Informe</a></header>
+<span class="tb"><button id="backBtn" class="btn sm ghost" type="button" title="Volver a la página anterior" aria-label="Atrás" disabled>‹<span class="tl"> Atrás</span></button><button id="fwdBtn" class="btn sm ghost" type="button" title="Ir a la página siguiente" aria-label="Adelante" disabled><span class="tl">Adelante </span>›</button></span><span class="sp"></span><a id="arqBtn" class="btn sm ghost" href="#arq" title="Cómo está hecha la calculadora">Cómo está hecha</a><button id="sndBtn" class="btn sm ghost" type="button" aria-pressed="true">Sonido: sí</button><a id="aiBtn" class="btn sm" href="#aprende" title="Aprende IA: los cursos del programa explicados">Aprende IA</a><button id="saveBtn" class="btn sm ghost" type="button" title="Guardar esta página como archivo HTML">Guardar</button><button id="printBtn" class="btn sm ghost" type="button" title="Imprimir o guardar como PDF">Imprimir</button><button id="langBtn" class="btn sm ghost" type="button" title="Switch to English" aria-label="Switch to English">English</button><button id="themeBtn" class="btn sm ghost" type="button">Tema</button><button id="setBtn" class="btn sm" type="button" aria-haspopup="dialog">Ajustes</button><a class="btn sm" href="#informe">Informe</a></header>
 <div class="app"><nav id="nav" aria-label="Módulos"></nav>
-<main id="main"><div id="home" class="page" hidden></div><div id="informe" class="page" hidden></div><div id="bloques" class="page" hidden></div><div id="arq" class="page" hidden></div><div id="pages"></div></main></div>
+<main id="main"><div id="home" class="page" hidden></div><div id="informe" class="page" hidden></div><div id="bloques" class="page" hidden></div><div id="arq" class="page" hidden></div><div id="aprende" class="page" hidden></div><div id="pages"></div></main></div>
 <footer id="siteFoot"></footer>
+<script id="aijs">
+(function(){
+/* ===== Contenido de los cursos (fuente: Programas de Cursos — Ciencia de Datos e IA, PUC) ===== */
+const FAM = [
+  {id:'ia',  t:'Deep Learning e IA', g:'var(--c1)'},
+  {id:'est', t:'Probabilidad y estadística', g:'var(--c3)'},
+  {id:'tmp', t:'Tiempo y confiabilidad', g:'var(--c2)'},
+  {id:'dat', t:'Datos, cómputo y visualización', g:'var(--c4)'},
+  {id:'min', t:'Minería y recomendación', g:'var(--c6)'},
+  {id:'seg', t:'Seguridad y derecho', g:'var(--bad)'},
+  {id:'apl', t:'Aplicaciones y proyecto', g:'var(--c5)'}
+];
+const C = [];
+C.push({
+ id:'INF3812', nombre:'Deep Learning', en:'Deep Learning', car:'MÍNIMO', cred:'5 UC', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'ia', bim:3, dia:'Martes', w:'nn',
+ desc:'Introducción a las técnicas de Deep Learning: aspectos centrales de la teoría, los distintos modelos y las aplicaciones del aprendizaje de máquina, con un gran volumen de trabajo práctico implementando y entrenando redes.',
+ units:[
+  {t:'Introducción: álgebra lineal, optimización y bases de ML', x:'Una red neuronal es una composición de operaciones matriciales: cada capa calcula <b>h = f(Wx + b)</b>. Entrenarla es un problema de <b>optimización continua</b>: se busca el conjunto de pesos que minimiza una función de pérdida sobre los datos de entrenamiento, normalmente con descenso de gradiente.', k:['Vectores, matrices y producto matricial como lenguaje de las redes.','Descenso de gradiente: θ ← θ − η·∇L(θ); η es la tasa de aprendizaje.','Conceptos de ML: entrenamiento/validación/prueba, sobreajuste y regularización.']},
+  {t:'Perceptrón y redes feedforward', x:'El <b>perceptrón</b> combina linealmente las entradas y aplica un umbral: separa clases con un hiperplano. Por eso no resuelve problemas no lineales como XOR. Las redes <b>feedforward</b> encadenan capas sin ciclos: la información fluye de la entrada a la salida.', k:['Perceptrón: ŷ = sign(w·x + b).','Límite: solo fronteras lineales.','Feedforward: sin retroalimentación; base de todas las arquitecturas posteriores.']},
+  {t:'Redes multicapa', x:'Al agregar capas ocultas con <b>activaciones no lineales</b> (ReLU, sigmoide, tanh), la red puede aproximar funciones arbitrarias (teorema de aproximación universal). Los gradientes se calculan con <b>retropropagación</b>, que aplica la regla de la cadena capa por capa desde la salida hacia la entrada.', k:['Backpropagation = regla de la cadena + programación dinámica.','ReLU reduce el desvanecimiento del gradiente frente a sigmoide/tanh.','Regularización: dropout, weight decay, early stopping, batch normalization.']},
+  {t:'Redes convolucionales profundas', x:'Las <b>CNN</b> aprovechan la estructura espacial de las imágenes: un filtro pequeño recorre la imagen compartiendo pesos, lo que detecta bordes, texturas y luego formas cada vez más abstractas. El <b>pooling</b> reduce resolución y aporta invariancia a pequeñas traslaciones.', k:['Convolución: pesos compartidos y conexiones locales → muchos menos parámetros.','Arquitecturas de referencia: LeNet, AlexNet, VGG, ResNet (conexiones residuales).','Transfer learning: reutilizar una red preentrenada y ajustar las últimas capas.']},
+  {t:'Aplicaciones', x:'Clasificación y detección de objetos en imágenes, reconocimiento de voz, análisis de señales y series, y sistemas de recomendación. En la práctica se usan <b>frameworks</b> como TensorFlow o PyTorch, que calculan gradientes automáticamente y ejecutan en GPU.', k:['Pipeline: datos → arquitectura → pérdida → optimizador → evaluación.','Métricas según tarea: exactitud, F1, IoU, AUC.','Diseñar arquitecturas ad-hoc según el tipo de dato.']}
+ ],
+ ra:['Analizar los aspectos teóricos centrales de Deep Learning.','Distinguir modelos y arquitecturas de redes neuronales, sus características y áreas de aplicación.','Usar frameworks especializados (TensorFlow o PyTorch) para entrenar redes profundas con grandes volúmenes de datos.','Diseñar arquitecturas ad-hoc para distintos tipos de problemas de aprendizaje de máquina.'],
+ met:'Clases expositivas y prácticas; talleres prácticos de laboratorio.',
+ ev:[['Controles',50],['Actividades prácticas en laboratorio',50]],
+ bib:{min:['I. Goodfellow, Y. Bengio, A. Courville. Deep Learning. MIT Press, 2016.'],comp:['F. Chollet. Deep Learning with Python. Manning, 2017.']},
+ q:[{p:'¿Por qué un perceptrón simple no puede resolver XOR?',o:['Porque tiene pocos datos','Porque solo genera fronteras de decisión lineales','Porque no usa tasa de aprendizaje','Porque no tiene sesgo b'],c:1,e:'XOR no es linealmente separable; se necesita al menos una capa oculta con activación no lineal.'},
+    {p:'¿Qué ventaja aporta compartir pesos en una CNN?',o:['Aumenta los parámetros','Elimina la necesidad de entrenar','Reduce parámetros y detecta el mismo patrón en cualquier posición','Permite procesar texto'],c:2,e:'El mismo filtro se aplica en toda la imagen: menos parámetros y equivariancia a traslaciones.'}]
+});
+C.push({
+ id:'EPG4003', nombre:'Métodos Probabilísticos para Aprendizaje de Máquina', en:'Probabilistic Methods for Machine Learning', car:'MÍNIMO', cred:'5', tipo:'Cátedra, Taller', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:3, dia:'Jueves', w:'bayesnet',
+ desc:'Métodos estadísticos avanzados aplicados a problemas de aprendizaje de máquina. Se centra en los modelos gráficos probabilísticos, que aumentan la flexibilidad de los algoritmos y su capacidad de adaptación y aprendizaje.',
+ units:[
+  {t:'Modelos gráficos probabilísticos: repaso de probabilidad y grafos', x:'Un <b>modelo gráfico</b> representa una distribución conjunta de muchas variables mediante un grafo: los nodos son variables y las aristas, dependencias directas. La idea clave es la <b>independencia condicional</b>, que permite factorizar una distribución enorme en piezas pequeñas.', k:['Regla del producto y de Bayes: P(A|B) = P(B|A)P(A)/P(B).','Independencia condicional: A ⟂ B | C.','Grafos dirigidos (DAG) y no dirigidos.']},
+  {t:'Redes de Bayes', x:'Una <b>red bayesiana</b> es un grafo dirigido acíclico donde cada nodo tiene una tabla de probabilidad condicional dado sus padres. La distribución conjunta se factoriza como <b>P(X₁,…,Xₙ) = Π P(Xᵢ | padres(Xᵢ))</b>. La <b>d-separación</b> permite leer independencias directamente del grafo.', k:['Estructuras básicas: cadena, bifurcación y colisionador (v-estructura).','Un colisionador observado “activa” la dependencia entre sus padres (explaining away).','Aplicaciones: diagnóstico, detección de fallas, sistemas expertos.']},
+  {t:'Modelos gráficos no dirigidos', x:'Los <b>campos aleatorios de Markov</b> usan aristas sin dirección y factores (potenciales) sobre cliques: P(x) = (1/Z) Π ψ_c(x_c). Son adecuados cuando las relaciones son simétricas, como píxeles vecinos en una imagen. La constante Z (función de partición) suele ser difícil de calcular.', k:['Factorización de Hammersley–Clifford sobre cliques.','Modelos de Ising y CRF (campos aleatorios condicionales).','Propiedad de Markov: un nodo es independiente del resto dado sus vecinos.']},
+  {t:'Inferencia exacta', x:'Inferir es calcular probabilidades a posteriori de variables de interés dada la evidencia. La <b>eliminación de variables</b> suma (marginaliza) variables una a una aprovechando la factorización; en árboles, el algoritmo de <b>paso de mensajes</b> (belief propagation) es exacto y eficiente.', k:['Costo exponencial en el ancho del árbol (treewidth).','Junction tree para grafos con ciclos.','Cuando es intratable: métodos aproximados (muestreo, variacionales).']},
+  {t:'Aprendizaje de parámetros', x:'Con datos completos, los parámetros de cada tabla se estiman por <b>máxima verosimilitud</b> contando frecuencias, o de forma <b>bayesiana</b> con priors Dirichlet (suavizado). Con datos incompletos o variables latentes se usa el algoritmo <b>EM</b>, que alterna estimar los faltantes y maximizar.', k:['MV: θ̂ = conteo(x, padres)/conteo(padres).','Prior Dirichlet ≈ agregar pseudo-conteos.','EM: paso E (esperanza) y paso M (maximización).']}
+ ],
+ ra:['Analizar la teoría detrás de los modelos para desarrollar técnicas que solucionen problemas de aprendizaje de máquina.','Elaborar métodos estadísticos aplicados a distintos problemas de aprendizaje de máquina.','Desarrollar técnicas para nuevos problemas implementando e innovando sobre estos métodos.'],
+ met:'Clases expositivas; lectura y discusión de textos; presentaciones de estudiantes; talleres; proyecto de aplicación.',
+ ev:[['Controles',40],['Talleres',40],['Proyecto',20]],
+ bib:{min:['Koller, D. & Friedman, N. Probabilistic Graphical Models. MIT Press, 2009.','Bishop, C. Pattern Recognition and Machine Learning. Springer, 2006.','Jordan, M. An Introduction to Probabilistic Graphical Models. 2007.','Hastie, Tibshirani & Friedman. The Elements of Statistical Learning. 2001.'],comp:['Wasserman, L. All of Statistics. 2004.','Wasserman, L. All of Nonparametric Statistics. 2005.','Murphy, K. Machine Learning: A Probabilistic Perspective. MIT Press, 2012.']},
+ q:[{p:'En una red bayesiana, ¿cómo se factoriza la distribución conjunta?',o:['Como suma de marginales','Como producto de P(Xᵢ | padres(Xᵢ))','Como producto de marginales independientes','Con una única tabla gigante'],c:1,e:'Cada nodo aporta su probabilidad condicional dado sus padres en el DAG.'},
+    {p:'¿Qué algoritmo se usa para aprender parámetros con variables latentes?',o:['K-means','Backpropagation','Expectation–Maximization (EM)','Bootstrap'],c:2,e:'EM alterna completar en esperanza los datos faltantes y maximizar la verosimilitud.'}]
+});
+C.push({
+ id:'INF3851', nombre:'Gobernanza de Datos', en:'Data Governance', car:'MÍNIMO', cred:'5', tipo:'Cátedra', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'dat', bim:4, dia:'Lunes', w:'dama',
+ desc:'Políticas, estándares, procesos, personas y tecnologías asociadas al gobierno de los datos: una disciplina orientada a tratar los datos como un activo estratégico, considerando aspectos tecnológicos, culturales y políticos.',
+ units:[
+  {t:'Introducción al gobierno de datos', x:'El <b>gobierno de datos</b> es el ejercicio de autoridad y control (planificación, monitoreo y cumplimiento) sobre la gestión de los datos. No es un proyecto de TI: define <b>quién decide qué</b> sobre los datos, con qué reglas y cómo se rinde cuenta.', k:['Datos como activo: tienen valor, costo y riesgo.','Diferencia entre gobierno (decidir) y gestión (ejecutar).','Motivadores: regulación, calidad, analítica, IA.']},
+  {t:'Componentes y disciplinas', x:'El marco <b>DAMA-DMBOK</b> organiza la gestión de datos en áreas de conocimiento alrededor del gobierno: arquitectura, modelado, almacenamiento, seguridad, integración, documentos, datos maestros y de referencia, data warehousing/BI, metadatos y calidad.', k:['Roles: dueño de datos (data owner), custodio, data steward.','Políticas, estándares y procedimientos.','Glosario de negocio y catálogo de datos.']},
+  {t:'Gobierno y calidad de datos', x:'La <b>calidad</b> se mide por dimensiones: exactitud, completitud, consistencia, oportunidad, unicidad y validez. El gobierno define umbrales, responsables y ciclos de mejora; sin él, la limpieza de datos se repite indefinidamente.', k:['Perfilado de datos para diagnosticar.','Reglas de calidad y KPIs.','Gestión de incidentes de calidad y causa raíz.']},
+  {t:'Programa de gobierno de datos', x:'Un programa se implementa por etapas: diagnóstico de madurez, definición de visión y alcance, organización (consejo de datos, stewards), políticas, herramientas y comunicación. Se recomienda empezar por dominios de alto valor y escalar.', k:['Modelos de madurez para medir avance.','Gestión del cambio y patrocinio ejecutivo.','Enfoque no invasivo: formalizar responsabilidades que ya existen.']},
+  {t:'Arquitecturas tradicionales y modernas', x:'El gobierno cambia según la arquitectura: en un <b>data warehouse</b> centralizado los controles están en el ETL; en un <b>data lake</b> se requiere catálogo y linaje; en un <b>data mesh</b> el gobierno es federado y los dominios publican “datos como producto”.', k:['Linaje de datos (data lineage).','Gobierno centralizado vs. federado.','Políticas como código.']},
+  {t:'Relación con otras disciplinas', x:'El gobierno de datos se conecta con la seguridad de la información, la gestión de riesgos, el cumplimiento normativo, la arquitectura empresarial y la gestión de TI. Comparte controles con marcos como ISO 27001.', k:['Clasificación de la información.','Privacidad y protección de datos personales.','Auditoría y cumplimiento.']},
+  {t:'Ética en el manejo de datos', x:'Usar datos de forma ética implica transparencia, finalidad legítima, minimización, equidad y responsabilidad. Con IA aparecen riesgos de sesgo y discriminación, por lo que el gobierno debe incluir revisión ética de usos y modelos.', k:['Principios: licitud, finalidad, proporcionalidad.','Sesgo algorítmico y explicabilidad.','Comités de ética de datos.']},
+  {t:'Casos de análisis', x:'El estudio de casos reales de implementación permite identificar factores de éxito (patrocinio, foco en valor, roles claros) y causas de fracaso (iniciativas solo tecnológicas, falta de adopción, alcance excesivo).', k:['Lecciones aprendidas.','Métricas de valor del programa.','Comparación de modelos de gobierno.']}
+ ],
+ ra:['Analizar la importancia de gobernar los datos considerando aspectos culturales y políticos.','Explicar el gobierno de los datos y sus componentes en una organización.','Identificar modelos de gobierno de datos implementables.','Analizar la relación del gobierno de datos con otras disciplinas.','Evaluar casos reales identificando éxitos y fracasos.','Aplicar principios éticos en el manejo de datos.'],
+ met:'Clases expositivas; profesionales invitados; análisis de casos; discusión en clases.',
+ ev:[['Controles',60],['Proyecto',40]],
+ bib:{min:['DAMA-DMBOK: Data Management Body of Knowledge (2nd Ed.), 2017.','John Ladley. Data Governance. 2012.','Robert S. Seiner. Non-Invasive Data Governance. 2014.'],comp:['Thomas C. Redman. Getting in Front on Data. 2016.','David Plotkin. Data Stewardship. 2013.','Robert F. Smallwood. Information Governance. Wiley, 2014.','Sunil Soares. Big Data Governance. 2013.']},
+ q:[{p:'¿Qué rol es responsable operativo de la calidad y definición de los datos de un dominio?',o:['Data steward','Administrador de red','Auditor externo','Usuario final'],c:0,e:'El data steward custodia definiciones, reglas de calidad y uso de los datos de su dominio.'},
+    {p:'En un data mesh, el gobierno de datos es típicamente…',o:['Inexistente','Totalmente centralizado en TI','Federado, con dominios que publican datos como producto','Delegado a proveedores'],c:2,e:'Data mesh propone gobierno federado computacional con estándares comunes.'}]
+});
+C.push({
+ id:'INF3813', nombre:'Deep Learning Avanzado', en:'Advanced Deep Learning', car:'MÍNIMO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'ia', bim:4, dia:'Martes', w:'dlarch',
+ desc:'Técnicas avanzadas de Deep Learning para resolver problemas antes inalcanzables y construir modelos complejos, base de los sistemas inteligentes del futuro, con gran volumen de trabajo práctico.',
+ units:[
+  {t:'Redes recurrentes', x:'Las <b>RNN</b> procesan secuencias manteniendo un estado oculto que se actualiza en cada paso: hₜ = f(W·hₜ₋₁ + U·xₜ). Al “desenrollarlas” en el tiempo se entrenan con backpropagation through time. Las variantes <b>LSTM</b> y <b>GRU</b> usan compuertas para conservar memoria de largo plazo.', k:['Problema: gradientes que se desvanecen o explotan.','LSTM: compuertas de entrada, olvido y salida.','Usos: texto, series de tiempo, voz.']},
+  {t:'Autoencoders', x:'Un <b>autoencoder</b> aprende a reconstruir su entrada pasando por un cuello de botella: el codificador comprime y el decodificador reconstruye. La representación intermedia (código latente) sirve para reducir dimensión, eliminar ruido o detectar anomalías por error de reconstrucción alto.', k:['Variantes: denoising, sparse, variacional (VAE).','VAE: espacio latente probabilístico que permite generar muestras.','Detección de anomalías: error de reconstrucción > umbral.']},
+  {t:'Redes adversarias generativas (GAN)', x:'Una <b>GAN</b> enfrenta dos redes: el <b>generador</b> crea muestras falsas a partir de ruido y el <b>discriminador</b> intenta distinguirlas de las reales. Es un juego minimax; en el equilibrio, el generador produce datos indistinguibles de los reales.', k:['min_G max_D E[log D(x)] + E[log(1 − D(G(z)))].','Dificultades: inestabilidad y colapso de modos.','Usos: síntesis de imágenes, aumento de datos.']},
+  {t:'Memory Networks', x:'Las <b>redes con memoria</b> agregan un componente de memoria externa que el modelo puede leer y escribir mediante mecanismos de <b>atención</b>. Fueron precursoras de la arquitectura Transformer, donde la atención reemplaza por completo a la recurrencia.', k:['Atención: pesos softmax sobre posiciones de memoria.','Razonamiento en varios saltos (multi-hop).','Relación con Neural Turing Machines y Transformers.']},
+  {t:'Combinación de modelos', x:'Los sistemas complejos combinan bloques: CNN para extraer rasgos de imágenes + RNN/Transformer para generar texto (subtitulado), ensambles de modelos para robustez, o arquitecturas multimodales que integran texto, imagen y señales.', k:['Ensambles: promediar o apilar modelos.','Encoder–decoder y aprendizaje multitarea.','Diseño de arquitecturas complejas a partir de bloques básicos.']}
+ ],
+ ra:['Analizar modelos complejos de Deep Learning, sus características y áreas de aplicación.','Usar TensorFlow o PyTorch para entrenar y evaluar redes profundas avanzadas.','Diseñar sistemas con arquitecturas complejas que combinen modelos básicos y avanzados.'],
+ met:'Clases expositivas y prácticas; talleres de laboratorio.',
+ ev:[['Controles',50],['Actividades prácticas en laboratorio',50]],
+ bib:{min:['I. Goodfellow, Y. Bengio, A. Courville. Deep Learning. MIT Press, 2016.'],comp:['F. Chollet. Deep Learning with Python. Manning, 2017.']},
+ q:[{p:'¿Qué componente de una GAN intenta distinguir datos reales de falsos?',o:['Generador','Discriminador','Codificador','Decodificador'],c:1,e:'El discriminador es un clasificador real/falso entrenado contra el generador.'},
+    {p:'Un autoencoder entrenado con datos normales detecta anomalías porque…',o:['Las anomalías tienen error de reconstrucción alto','Las anomalías tienen menos dimensiones','Clasifica con etiquetas','Usa compuertas de olvido'],c:0,e:'El modelo reconstruye bien lo que conoce; lo atípico se reconstruye mal.'}]
+});
+C.push({
+ id:'IMT3870', nombre:'Computación de Alto Rendimiento', en:'High Performance Computing', car:'MÍNIMO', cred:'5 UC', tipo:'Cátedra, Taller', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'dat', bim:4, dia:'Jueves', w:'amdahl',
+ desc:'Técnicas y conceptos para desarrollar, analizar e implementar algoritmos paralelos escalables y usar tecnologías modernas de cómputo de alto rendimiento.',
+ units:[
+  {t:'Plataformas de alto rendimiento', x:'Un <b>supercomputador</b> o <b>clúster</b> une muchos nodos (cada uno con CPU multinúcleo y, a menudo, GPU) mediante una red de baja latencia. Un <b>grid</b> federa recursos de distintas instituciones. El almacenamiento paralelo (p. ej., Lustre) evita que el disco sea el cuello de botella.', k:['Memoria compartida (dentro del nodo) vs. distribuida (entre nodos).','Red de interconexión: InfiniBand.','Sistemas de archivos paralelos.']},
+  {t:'Uso de plataformas: scheduling y SLURM', x:'Los recursos se comparten mediante un <b>gestor de colas</b>. En <b>SLURM</b> el usuario describe su trabajo (nodos, núcleos, memoria, tiempo) en un script y lo envía con <code>sbatch</code>; el planificador decide cuándo y dónde se ejecuta.', k:['Comandos: sbatch, squeue, scancel, srun.','Particiones y prioridades.','Trabajos en arreglo (job arrays) para barridos de parámetros.']},
+  {t:'Modelos para cómputo de alto rendimiento', x:'El rendimiento se analiza con métricas como <b>speedup</b> S = T₁/Tₚ y <b>eficiencia</b> E = S/p. El modelo <b>work-span</b> mide el trabajo total T₁ y el camino crítico T∞; el paralelismo máximo es T₁/T∞. La <b>ley de Amdahl</b> limita el speedup por la fracción secuencial.', k:['Amdahl: S(p) = 1 / ((1−f) + f/p).','Gustafson: escalar el problema con p.','Paralelismo de control vs. de datos.']},
+  {t:'Programación con memoria compartida', x:'<b>OpenMP</b> paraleliza bucles con directivas (<code>#pragma omp parallel for</code>) sobre hilos que comparten memoria. <b>CilkPlus</b> usa paralelismo de tareas (spawn/sync). Los riesgos son las condiciones de carrera y la falsa compartición de caché.', k:['Reducciones y secciones críticas.','Balance de carga: schedule static/dynamic.','Medir antes de optimizar.']},
+  {t:'Programación con paso de mensajes', x:'<b>MPI</b> ejecuta procesos independientes, cada uno con su memoria, que se comunican con mensajes explícitos (Send/Recv) y operaciones colectivas (Bcast, Reduce, Allreduce). Es el estándar para escalar a miles de nodos.', k:['Comunicación punto a punto y colectiva.','Costo: latencia + tamaño/ancho de banda.','Solapar cómputo y comunicación.']},
+  {t:'Programación en GPU', x:'Una <b>GPU</b> tiene miles de núcleos simples que ejecutan la misma instrucción sobre muchos datos. Con <b>CUDA</b> u <b>OpenCL</b> se escriben kernels organizados en bloques e hilos; el desempeño depende del acceso coalescente a memoria y de minimizar transferencias CPU↔GPU.', k:['Jerarquía: grid → bloques → hilos.','Memoria global, compartida y registros.','Ideal para álgebra lineal densa y deep learning.']},
+  {t:'Programación en manycore', x:'Las arquitecturas <b>manycore</b> (como Intel Xeon Phi, MIC) ofrecen decenas de núcleos con unidades vectoriales anchas. Exigen vectorización y paralelismo de hilos a la vez para aprovecharse.', k:['Vectorización SIMD.','Afinidad de hilos.','Análisis de ejecución y perfiles.']},
+  {t:'Aplicaciones en aprendizaje de máquina', x:'El entrenamiento de redes profundas (Keras, TensorFlow) es intensivo en multiplicaciones de matrices, por lo que se acelera con GPU y se distribuye con <b>paralelismo de datos</b> (cada GPU procesa un lote y se promedian gradientes) o de modelo.', k:['Data parallel vs. model parallel.','All-reduce de gradientes.','Precisión mixta.']},
+  {t:'Aplicaciones en big data', x:'La analítica de grandes volúmenes combina HPC con bibliotecas de Python como NumPy, Numba, Dask o mpi4py, que permiten paralelizar código científico sin abandonar el ecosistema de data science.', k:['Dask: arreglos y dataframes distribuidos.','Numba: compilación JIT.','mpi4py: MPI desde Python.']}
+ ],
+ ra:['Describir las arquitecturas de plataformas de alto rendimiento y sus mecanismos.','Utilizar modelos para describir y analizar el rendimiento de algoritmos paralelos.','Implementar programas con memoria compartida, paso de mensajes y manycore.','Aplicar técnicas HPC en data science, aprendizaje de máquina o cómputo científico.'],
+ met:'Clases expositivas; actividades prácticas.',
+ ev:[['Controles',20],['Actividades prácticas',80]],
+ bib:{min:['Matloff, N. Programming on Parallel Machines (Creative Commons).'],comp:['Grama, Gupta, Karypis, Kumar. Introduction to Parallel Computing. 2003.','McCool, Robinson, Reinders. Structured Parallel Programming. 2012.','Matloff, N. Parallel Computing for Data Science. 2015.','Eijkhout, V. Introduction to High-Performance Scientific Computing. 2011.']},
+ q:[{p:'Si el 90 % de un programa es paralelizable, ¿cuál es el speedup máximo con infinitos procesadores (Amdahl)?',o:['90×','10×','∞','1,1×'],c:1,e:'S∞ = 1/(1−f) = 1/0,1 = 10.'},
+    {p:'¿Qué modelo de programación usa procesos con memoria propia que intercambian mensajes?',o:['OpenMP','CUDA','MPI','CilkPlus'],c:2,e:'MPI (Message Passing Interface) es el estándar de memoria distribuida.'}]
+});
+C.push({
+ id:'EPG4007', nombre:'Análisis de Tiempos de Falla', en:'Failure Time Analysis', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'tmp', bim:5, dia:'Lunes', grupo:3, w:'survival',
+ desc:'Fundamentos para crear modelos que aprenden de los factores asociados a los tiempos de falla de sistemas y productos, con estimación y pruebas de hipótesis sobre sus parámetros.',
+ units:[
+  {t:'Conceptos fundamentales', x:'El tiempo hasta la falla T se describe con la <b>función de supervivencia</b> S(t) = P(T &gt; t) y la <b>función de riesgo</b> h(t) = f(t)/S(t), que es la tasa instantánea de falla dado que el equipo ha sobrevivido hasta t. La forma de h(t) indica mortalidad infantil (decreciente), fallas aleatorias (constante) o desgaste (creciente): la “curva de la bañera”.', k:['S(t) = exp(−H(t)), con H el riesgo acumulado.','Vida media y percentiles de vida (B10).','Confiabilidad = probabilidad de funcionar sin falla en un periodo.']},
+  {t:'Censura y tipos de censura', x:'Un dato está <b>censurado</b> cuando no se observa el tiempo exacto de falla: el equipo seguía funcionando al terminar el estudio (censura a derecha), ya había fallado al inspeccionarlo (a izquierda) o falló entre dos inspecciones (por intervalo). Ignorar la censura sesga los resultados.', k:['Censura tipo I (tiempo fijo) y tipo II (número de fallas fijo).','Censura no informativa: no depende del riesgo de falla.','Los censurados aportan S(t), no f(t), a la verosimilitud.']},
+  {t:'Modelos paramétricos', x:'Se asume una distribución para T: <b>exponencial</b> (riesgo constante), <b>Weibull</b> (riesgo monótono según el parámetro de forma k), lognormal o log-logística. Se estiman por máxima verosimilitud incorporando la censura.', k:['Weibull: S(t) = exp(−(t/λ)ᵏ); k&lt;1 decreciente, k=1 exponencial, k&gt;1 desgaste.','Modelos de tiempo de vida acelerado (AFT).','Gráficos de probabilidad para validar la distribución.']},
+  {t:'Modelos semiparamétricos', x:'El <b>modelo de Cox</b> de riesgos proporcionales expresa h(t|x) = h₀(t)·exp(β·x): el efecto de las covariables multiplica un riesgo base que no se especifica. exp(β) es la <b>razón de riesgos</b> (hazard ratio).', k:['Verosimilitud parcial: no requiere estimar h₀(t).','Verificar el supuesto de proporcionalidad (residuos de Schoenfeld).','Covariables: temperatura, carga, lote, fabricante.']},
+  {t:'Modelos no paramétricos', x:'El estimador de <b>Kaplan–Meier</b> construye S(t) como producto de probabilidades condicionales de sobrevivir en cada tiempo de falla: Ŝ(t) = Π (1 − dᵢ/nᵢ). La <b>prueba log-rank</b> compara curvas entre grupos.', k:['Nelson–Aalen para el riesgo acumulado.','Intervalos con la fórmula de Greenwood.','Curva escalonada que baja solo en fallas observadas.']}
+ ],
+ ra:['Analizar los conceptos fundamentales del análisis de confiabilidad.','Distinguir los problemas y desafíos del modelamiento de datos de tiempo a la falla.','Identificar ventajas y desventajas de los diferentes modelos.','Aplicar métricas de evaluación para aprendizaje supervisado y no supervisado sobre datos de tiempo a la falla.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Klein, J.P., Moeschberger, M.L. (2005). Survival Analysis. Springer.'],comp:['Ibrahim, Chen, Sinha. Bayesian Survival Analysis. Springer.','Moore, D.F. (2016). Applied Survival Analysis Using R. Springer.']},
+ q:[{p:'En una Weibull con parámetro de forma k > 1, el riesgo es…',o:['Decreciente','Constante','Creciente (desgaste)','Nulo'],c:2,e:'k > 1 modela envejecimiento: la tasa de falla aumenta con el tiempo.'},
+    {p:'Un equipo que sigue operando al terminar el estudio es un dato…',o:['Atípico','Censurado a derecha','Perdido al azar','Censurado a izquierda'],c:1,e:'Solo sabemos que T es mayor que el tiempo de observación.'}]
+});
+C.push({
+ id:'INF3801', nombre:'Minería de Medios Sociales y Ciencia de Redes', en:'Social Media Mining and Network Science', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'min', bim:5, dia:'Martes', grupo:4, w:'graph',
+ desc:'Conceptos y algoritmos fundamentales para investigar datos masivos de medios sociales, combinando ciencia de la computación, ciencia de redes, minería de datos, aprendizaje de máquina, sociología, etnografía, estadística y matemáticas.',
+ units:[
+  {t:'Introducción', x:'La minería de medios sociales estudia datos generados por usuarios (publicaciones, interacciones, seguidores). A diferencia de la minería tradicional, los datos son masivos, ruidosos, vinculados entre sí y dinámicos, y plantean desafíos éticos de privacidad.', k:['Datos relacionales: quién interactúa con quién.','Problema de “big data paradox”: muchos datos, pocos por individuo.','Muestreo y sesgo de plataforma.']},
+  {t:'Fundamentos de grafos', x:'Una red se representa como grafo G = (V, E). Puede ser dirigida (seguir), ponderada (número de interacciones) o bipartita (usuarios–temas). Se almacena como matriz o lista de adyacencia. Algoritmos base: BFS, DFS, caminos más cortos, componentes conexas.', k:['Grado, camino, distancia, diámetro.','Componentes fuertemente conexas en grafos dirigidos.','Árboles de expansión.']},
+  {t:'Medidas de redes', x:'La <b>centralidad</b> identifica nodos importantes: de grado (cuántos vecinos), de <b>intermediación</b> (cuántos caminos más cortos pasan por el nodo), de <b>cercanía</b> (qué tan cerca está de todos) y de vector propio/PageRank (conectado a nodos importantes).', k:['Transitividad: coeficiente de clustering.','Reciprocidad en redes dirigidas.','Balance y estatus en redes con signo.']},
+  {t:'Modelos de red', x:'Las redes reales tienen distribución de grado de <b>cola pesada</b>, clustering alto y distancias cortas. Los grafos aleatorios de Erdős–Rényi no reproducen esto; el modelo <b>Small-World</b> (Watts–Strogatz) explica distancias cortas con clustering, y el <b>Preferential Attachment</b> (Barabási–Albert) genera hubs.', k:['Ley de potencia: P(k) ∝ k^−γ.','“Seis grados de separación”.','Robustez ante fallas aleatorias, fragilidad ante ataques a hubs.']},
+  {t:'Fundamentos de minería de datos', x:'Antes de modelar se preprocesan los datos: limpieza, agregación, muestreo, reducción de dimensión. Luego se aplican métodos supervisados (clasificación de usuarios o mensajes) y no supervisados (clustering).', k:['Extracción de características de texto y red.','Evaluación con validación cruzada.','Desbalance de clases.']},
+  {t:'Análisis de comunidades', x:'Una <b>comunidad</b> es un grupo de nodos más conectados entre sí que con el resto. Se detecta con métodos como Girvan–Newman (quitando aristas de alta intermediación), optimización de <b>modularidad</b> (Louvain) o propagación de etiquetas.', k:['Modularidad Q.','Comunidades superpuestas.','Evolución temporal de comunidades.']},
+  {t:'Difusión de información', x:'La información se propaga como cascadas. Modelos: umbral lineal, cascada independiente, difusión de innovaciones (Rogers) y modelos epidemiológicos <b>SI, SIS, SIR</b>, donde la tasa de contagio y la estructura de red determinan el alcance.', k:['Maximización de influencia.','Comportamiento de manada.','Número reproductivo básico R₀.']},
+  {t:'Homofilia e influencia', x:'La <b>homofilia</b> es la tendencia a conectarse con similares; la <b>influencia</b> es que los vecinos cambian nuestro comportamiento. Ambas producen correlación entre vecinos, por lo que distinguirlas requiere pruebas como aleatorización temporal (shuffle test).', k:['Asortatividad.','Confusión entre selección e influencia.','Experimentos naturales.']},
+  {t:'Aplicaciones', x:'Sistemas recomendadores sociales, análisis de comportamiento individual y colectivo, detección de bots y desinformación, y análisis de opinión pública.', k:['Recomendación de amigos (link prediction).','Analítica de comportamiento.','Detección de cuentas coordinadas.']}
+ ],
+ ra:['Analizar datos de medios sociales por medio de teorías sociales y computacionales.','Relacionar teorías sociales y computacionales con el mundo de los medios sociales mediante herramientas computacionales.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Zafarani, Abbasi, Liu (2014). Social Media Mining. Cambridge UP.','Barabási, A. (2016). Network Science. Cambridge UP.','Easley & Kleinberg (2010). Networks, Crowds, and Markets.'],comp:['Jackson, M. O. (2010). Social and Economic Networks.','Kraut, R. E., et al. (2012). Building Successful Online Communities.','Liu, Salerno, Young (2009). Social Computing and Behavioral Modeling.']},
+ q:[{p:'¿Qué centralidad mide cuántos caminos más cortos pasan por un nodo?',o:['Grado','Intermediación','Cercanía','Clustering'],c:1,e:'La intermediación (betweenness) identifica “puentes” entre grupos.'},
+    {p:'El modelo de Barabási–Albert explica principalmente…',o:['La aparición de hubs por conexión preferencial','Redes sin ciclos','Grafos bipartitos','Redes con distancias largas'],c:0,e:'Los nodos nuevos se conectan con mayor probabilidad a nodos de alto grado.'}]
+});
+C.push({
+ id:'EPG4004', nombre:'Series de Tiempo', en:'Time Series', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'tmp', bim:5, dia:'Martes', grupo:4, w:'ts',
+ desc:'Herramientas para el análisis de series de tiempo: estimación y construcción de modelos mediante componentes como tendencia y estacionalidad, para identificar el modelo adecuado y predecir.',
+ units:[
+  {t:'Introducción a series de tiempo y predicción', x:'Una serie de tiempo es una secuencia de observaciones ordenadas en el tiempo, donde las observaciones cercanas suelen estar correlacionadas. Se descompone en <b>tendencia</b>, <b>estacionalidad</b> y un componente irregular. La <b>autocorrelación (ACF)</b> mide la dependencia entre yₜ y yₜ₋ₖ.', k:['Descomposición aditiva vs. multiplicativa.','ACF y PACF para identificar modelos.','Evaluación del pronóstico fuera de muestra.']},
+  {t:'Modelos estacionarios ARMA', x:'Una serie es <b>estacionaria</b> si su media, varianza y autocorrelación no cambian en el tiempo. Un <b>AR(p)</b> explica yₜ con sus p valores pasados; un <b>MA(q)</b>, con los q errores pasados; ARMA combina ambos. Condición de estacionariedad del AR(1): |φ| &lt; 1.', k:['AR(1): yₜ = φ·yₜ₋₁ + εₜ.','ACF de un AR decae; la PACF se corta en p.','ACF de un MA se corta en q.']},
+  {t:'Modelos integrados ARIMA', x:'Si la serie tiene tendencia, se <b>diferencia</b>: Δyₜ = yₜ − yₜ₋₁. Un <b>ARIMA(p,d,q)</b> aplica ARMA a la serie diferenciada d veces. La versión estacional SARIMA agrega diferencias y términos en el periodo estacional. Se identifica con la metodología de Box–Jenkins.', k:['Pruebas de raíz unitaria (Dickey–Fuller).','Selección por AIC/BIC.','Diagnóstico: residuos como ruido blanco (Ljung–Box).']},
+  {t:'Predicción con modelos de regresión', x:'Se puede pronosticar con regresión usando variables explicativas, tendencia y dummies estacionales, cuidando que los errores no estén autocorrelacionados. Los intervalos de pronóstico se ensanchan con el horizonte.', k:['Regresión con errores ARMA.','Variables rezagadas.','Validación con ventana móvil (rolling origin).']},
+  {t:'Aplicaciones en finanzas', x:'Los retornos financieros tienen media casi impredecible pero <b>volatilidad agrupada</b>: periodos tranquilos y turbulentos. Los modelos <b>ARCH/GARCH</b> modelan la varianza condicional y son base del cálculo de riesgo (VaR).', k:['Retornos logarítmicos.','Colas pesadas.','Simulación de escenarios.']}
+ ],
+ ra:['Analizar rigurosamente modelos de series de tiempo desde un punto de vista temporal o espectral para predecir.','Distinguir la estructura matemática y estadística de los modelos más adecuados.','Realizar simulaciones y aplicaciones de los modelos para predecir en finanzas.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Tsay, R. S. (2010). Analysis of Financial Time Series. Wiley.','Brockwell & Davis (1991). Time Series: Theory and Methods. Springer.'],comp:['Brockwell & Davis (2002). Introduction to Time Series and Forecasting. Springer.']},
+ q:[{p:'¿Qué transformación se aplica para eliminar una tendencia en ARIMA?',o:['Logaritmo','Diferenciación','Normalización','Suavizado'],c:1,e:'La “I” de ARIMA es el orden de integración: número de diferencias.'},
+    {p:'Para un AR(1) estacionario se requiere…',o:['φ = 1','|φ| < 1','φ > 1','φ = 0'],c:1,e:'Con |φ| ≥ 1 la serie no vuelve a su media (raíz unitaria o explosiva).'}]
+});
+C.push({
+ id:'INF3862', nombre:'Plataformas de Big Data para Data Science', en:'Big Data Platforms for Data Science', car:'MÍNIMO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'dat', bim:5, dia:'Jueves', w:'mapreduce', prof:'Prof. Iván Lillo',
+ desc:'El framework Hadoop como base explicativa y práctica de un ecosistema de Big Data, junto con otras plataformas para procesar grandes volúmenes de datos: técnicas para almacenar, extraer y procesar información.',
+ units:[
+  {t:'Paradigma de Big Data', x:'Big Data se caracteriza por las <b>V</b>: volumen, velocidad, variedad (y veracidad y valor). Cuando los datos no caben en una máquina, se <b>lleva el cómputo a los datos</b>: se distribuyen en muchos nodos de bajo costo y se procesan en paralelo tolerando fallas.', k:['Escalamiento horizontal vs. vertical.','Procesamiento batch vs. streaming.','Teorema CAP en sistemas distribuidos.']},
+  {t:'Hadoop: MapReduce, HDFS, YARN, Tez', x:'<b>HDFS</b> divide archivos en bloques (128 MB) replicados en varios nodos. <b>MapReduce</b> procesa en dos fases: <i>map</i> transforma cada registro en pares clave–valor, se agrupan por clave (shuffle) y <i>reduce</i> agrega. <b>YARN</b> administra los recursos del clúster; <b>Tez</b> ejecuta grafos de tareas más eficientes.', k:['NameNode (metadatos) y DataNodes (bloques).','Localidad de datos.','Replicación 3× para tolerancia a fallas.']},
+  {t:'Ecosistema Hadoop', x:'<b>Hive</b> permite consultas SQL sobre HDFS; <b>HBase</b> es una base NoSQL columnar de acceso aleatorio; <b>Pig</b> es un lenguaje de flujos de datos; <b>Sqoop</b> importa/exporta desde bases relacionales; <b>Flume</b> ingiere logs; <b>Oozie</b> orquesta flujos de trabajo.', k:['Esquema al leer (schema-on-read).','Formatos columnares: Parquet, ORC.','Ingesta batch y continua.']},
+  {t:'Apache Spark', x:'<b>Spark</b> procesa en memoria mediante un grafo dirigido acíclico de transformaciones perezosas sobre datos distribuidos (RDD/DataFrames). Es hasta órdenes de magnitud más rápido que MapReduce en algoritmos iterativos e integra SQL, streaming, MLlib y grafos.', k:['Transformaciones (perezosas) vs. acciones.','Particiones y shuffle.','PySpark para data science.']},
+  {t:'Plataformas de software y servicios', x:'Hoy el big data se ofrece como servicio en la nube (almacenamiento de objetos, data warehouses en la nube, clústeres administrados de Spark) y arquitecturas tipo lakehouse que unen data lake y warehouse.', k:['Separación de almacenamiento y cómputo.','Costos por uso.','Seguridad y gobierno en la nube.']},
+  {t:'Solvers de optimización', x:'Muchos problemas de data science terminan en optimización (programación lineal, entera, convexa). Existen solvers comerciales y abiertos, y bibliotecas distribuidas que los integran con datos masivos.', k:['Programación lineal y entera mixta.','Optimización convexa en ML.','Escalabilidad de solvers.']}
+ ],
+ ra:['Distinguir elementos de datos relacionados con Big Data en su entorno.','Analizar la necesidad de un plan de infraestructura de Big Data en una organización.','Diferenciar un sistema de datos tradicional de uno de Big Data.','Diseñar un sistema de información para grandes volúmenes de datos.','Aplicar bases de arquitectura y modelos de programación para grandes volúmenes.','Proponer soluciones con herramientas de Big Data.','Describir problemas éticos y de privacidad en el manejo de datos.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Este curso no requiere bibliografía mínima.'],comp:['Owens, Femiano, Lentz. Hadoop Real World Solutions Cookbook. Packt, 2013.','Documentación oficial de Apache Hadoop y Apache Spark.']},
+ q:[{p:'En MapReduce, ¿qué ocurre entre map y reduce?',o:['Compilación','Shuffle: agrupar pares por clave','Replicación de bloques','Entrenamiento'],c:1,e:'El shuffle envía todos los valores de una misma clave al mismo reducer.'},
+    {p:'¿Por qué Spark es más rápido que MapReduce en algoritmos iterativos?',o:['Usa discos más rápidos','Mantiene datos en memoria entre etapas','No distribuye datos','Usa SQL'],c:1,e:'MapReduce escribe a disco entre trabajos; Spark reutiliza datos en memoria.'}]
+});
+C.push({
+ id:'INF3821', nombre:'Aplicaciones', en:'Applications', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Taller', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'apl', bim:6, dia:'Lunes', grupo:5, w:'cases',
+ desc:'Revisión de casos exitosos de aplicación de herramientas de Ciencia de Datos e IA presentados por invitados, complementados con trabajo práctico que recrea condiciones similares.',
+ units:[
+  {t:'Reconocimiento visual con Deep Learning', x:'Uso de redes convolucionales para clasificar, detectar y segmentar objetos en imágenes: control de calidad industrial, imágenes médicas, conteo y monitoreo con cámaras.', k:['Transfer learning con modelos preentrenados.','Anotación de datos.','Métricas: precisión, recall, mAP.']},
+  {t:'Minería de procesos', x:'Descubrir cómo se ejecutan realmente los procesos de negocio a partir de los registros (logs) de los sistemas, detectar desvíos y cuellos de botella.', k:['Log de eventos: caso, actividad, tiempo.','Descubrimiento y conformidad.','Mejora de procesos.']},
+  {t:'Data Science en educación', x:'Analítica del aprendizaje: predecir deserción, personalizar rutas y retroalimentar a docentes con datos de plataformas educativas.', k:['Alertas tempranas.','Equidad y privacidad de estudiantes.','Visualización para docentes.']},
+  {t:'Plataformas de análisis masivo en la industria', x:'Arquitecturas de datos en empresas: ingesta, data lake, procesamiento distribuido y servicio de modelos en producción (MLOps).', k:['Pipelines reproducibles.','Monitoreo de modelos.','Costos de operación.']},
+  {t:'Detección de fraudes en transacciones', x:'Clasificación con clases muy desbalanceadas y detección de anomalías en tiempo real sobre pagos y transferencias, combinando reglas y modelos.', k:['Desbalance: sobremuestreo, costo asimétrico.','Precisión vs. recall.','Deriva de concepto (concept drift).']},
+  {t:'Recomendación de documentos médicos', x:'Sistemas que sugieren literatura o casos clínicos relevantes usando procesamiento de lenguaje natural y similitud semántica.', k:['Representaciones de texto (embeddings).','Evaluación por expertos.','Explicabilidad.']},
+  {t:'Retail: segmentación de clientes', x:'Agrupar clientes por comportamiento de compra (por ejemplo RFM: recencia, frecuencia, monto) con clustering para campañas y surtido.', k:['K-means y clustering jerárquico.','Interpretación de segmentos.','Medición del impacto (A/B).']},
+  {t:'Análisis de fenómenos naturales', x:'Ciencia de datos aplicada a sismos, clima, incendios y recursos hídricos: series de tiempo, imágenes satelitales y modelos espaciales.', k:['Datos geoespaciales.','Pronóstico y alerta temprana.','Incertidumbre de modelos.']}
+ ],
+ ra:['Identificar casos exitosos de aplicación de herramientas de Ciencia de Datos e IA en la academia y la industria.','Distinguir situaciones reales donde estas herramientas pueden resolver problemas.'],
+ met:'Profesionales invitados; estudio de casos; talleres prácticos.',
+ ev:[['Controles',30],['Actividades prácticas',70]],
+ bib:{min:['Russell & Norvig. Artificial Intelligence: A Modern Approach, 3rd ed., 2010.','Goodfellow, Bengio, Courville. Deep Learning. 2016.','Hastie, Tibshirani, Friedman. The Elements of Statistical Learning, 2nd ed., 2009.'],comp:['T. White. Hadoop: The Definitive Guide, 4th ed., 2015.','K. Murphy. Machine Learning: A Probabilistic Perspective.','J. VanderPlas. Python Data Science Handbook, 2016.']},
+ q:[{p:'En detección de fraude, el principal desafío de los datos suele ser…',o:['Exceso de variables categóricas','Fuerte desbalance de clases','Falta de fechas','Datos de imagen'],c:1,e:'Los fraudes son una fracción muy pequeña de las transacciones.'},
+    {p:'RFM en retail significa…',o:['Recencia, frecuencia, monto','Riesgo, fraude, margen','Ranking, filtro, modelo','Retorno, flujo, mercado'],c:0,e:'Es una forma clásica de describir el comportamiento de compra.'}]
+});
+
+C.push({
+ id:'INF3571', nombre:'Aspectos Legales de Ciberseguridad y Protección de Datos', en:'Legal Aspects of Cybersecurity and Data Protection', car:'OPTATIVO', cred:'5', tipo:'Cátedra', fac:'Escuela de Ingeniería', fecha:'Noviembre 2021', fam:'seg', bim:6, dia:'Lunes', grupo:5, w:'law', nota:'En la malla aparece con la sigla INF3570; en el programa, INF3571.',
+ desc:'Marco regulatorio de la ciberseguridad y principales aspectos legales de las tecnologías de información en Chile, en el contexto de la transformación digital.',
+ units:[
+  {t:'Derecho y tecnología', x:'El derecho regula la tecnología de dos formas: adaptando instituciones existentes (contratos, propiedad, responsabilidad) y creando normas específicas. El <b>gobierno de Internet</b> es multiactor: Estados, organismos técnicos, empresas y sociedad civil.', k:['Neutralidad tecnológica de las normas.','Jurisdicción en un entorno global.','Panorama regulatorio chileno.']},
+  {t:'La tecnología en ambientes laborales', x:'El uso de tecnología en el trabajo tensiona el poder de control del empleador con la privacidad del trabajador (correo, monitoreo, dispositivos). El <b>teletrabajo</b> tiene regulación propia en Chile desde 2020 (Ley 21.220).', k:['Límites al monitoreo laboral.','Uso y abuso de recursos TI.','Derecho a desconexión.']},
+  {t:'Delitos informáticos', x:'La <b>Ley 19.223</b> (1993) tipificó los primeros delitos informáticos. Fue reemplazada por la <b>Ley 21.459</b> (2022), que adecúa la legislación al Convenio de Budapest: acceso ilícito, interceptación, ataque a la integridad de datos y sistemas, falsificación y fraude informático, abuso de dispositivos.', k:['Ingeniería social como vector principal.','Convenio de Budapest sobre ciberdelincuencia.','Evidencia digital y cadena de custodia.']},
+  {t:'Contratación en Internet', x:'El contrato electrónico se perfecciona por medios digitales; la <b>firma electrónica</b> (Ley 19.799) le da validez. La protección del consumidor (Ley 19.496) aplica al comercio electrónico: derecho a retracto, información clara y seguridad en el pago.', k:['Firma electrónica simple y avanzada.','Términos y condiciones (contratos de adhesión).','Reglamento de comercio electrónico.']},
+  {t:'Protección de datos', x:'La <b>Ley 19.628</b> (1999) fue la primera norma chilena de datos personales. La <b>Ley 21.719</b> (publicada en dic. 2024) la reforma a fondo inspirada en el <b>GDPR</b> europeo: principios, derechos ARCO+portabilidad, deber de seguridad, notificación de brechas y una Agencia de Protección de Datos. La <b>Ley 21.855</b> (nov. 2026) postergó su entrada en vigencia al 15 de octubre de 2027.', k:['Principios: licitud, finalidad, proporcionalidad, calidad, seguridad, responsabilidad.','Datos sensibles y consentimiento.','Uso de IA y decisiones automatizadas.']},
+  {t:'Propiedad intelectual', x:'El software se protege por <b>derecho de autor</b> (Ley 17.336). Las licencias definen qué puede hacer el usuario: propietarias, libres (GPL) o permisivas (MIT, Apache). En Internet surgen problemas de reproducción, enlaces y obras generadas con IA.', k:['Derechos morales y patrimoniales.','Licencias de software libre.','Bases de datos y obras derivadas.']},
+  {t:'Aspectos legales de la ciberseguridad', x:'El Estado define la <b>Política Nacional de Ciberseguridad</b> (2017; actualizada 2023) y la <b>Ley Marco de Ciberseguridad 21.663</b> (2024), que crea la ANCI y obliga a servicios esenciales y operadores de importancia vital a gestionar riesgos y reportar incidentes. Hay además regulación sectorial (CMF, RAN bancaria, superintendencias) y una Política Nacional de IA (2021, actualizada 2024).', k:['Reporte de incidentes en plazos breves.','Operadores de importancia vital (OIV).','Normas sectoriales de riesgo operacional.']},
+  {t:'Tendencias regulatorias', x:'Nuevas tecnologías exigen nuevas reglas: <b>blockchain</b> y contratos inteligentes, <b>criptoactivos</b> (Ley Fintec 21.521, 2023) y <b>cloud computing</b>, donde los contratos deben definir roles, responsabilidades, ubicación de datos y continuidad.', k:['Smart contracts y validez jurídica.','Regulación fintech.','Cláusulas cloud: SLA, auditoría, salida.']}
+ ],
+ ra:['Evaluar regulaciones y estrategias nacionales en TI, ciberseguridad y protección de datos, considerando la legislación vigente y sus reformas.','Analizar el rol de los datos y la seguridad de la información en la transformación digital de empresas y Estado.','Aplicar la mirada legal para detectar problemas, necesidades y requerimientos en el entorno laboral.'],
+ met:'Cátedra; aprendizaje basado en problemas; estudio de casos.',
+ ev:[['Exposiciones grupales',50],['Control de lectura',50]],
+ bib:{min:['Sainz, A. Compliance. Thomson Reuters, 2016.','Ecija, A. Compliance. Thomson Reuters, 2010.','Barrios, M. Criptoactivos. Wolters Kluwer, 2021.','Lizama, L. y D. El Derecho del Trabajo en las nuevas tecnologías. DER, 2020.','Normativa chilena: Ley 19.628, Ley 19.223, PNCS (2017), PNIA (2021), Reglamento de Comercio Electrónico (2021).'],comp:['Martínez, A. Big Data, Cloud computing y otros retos jurídicos. 2019.','Mallada, C. Nuevos retos de la ciberseguridad. 2019.','Gurrea & Remolina. Fintech, Regtech y Legaltech. 2020.','Memento Ciberseguridad. Francis Lefebvre, 2021.','Roselló, F. Cloud Computing. 2018.','Llaneza, P. Seguridad y responsabilidad en IoT. 2018.']},
+ q:[{p:'¿Qué ley chilena reemplazó a la Ley 19.223 de delitos informáticos?',o:['Ley 21.663','Ley 21.459','Ley 19.628','Ley 21.719'],c:1,e:'La Ley 21.459 (2022) adecuó el ordenamiento al Convenio de Budapest.'},
+    {p:'¿Qué institución crea la Ley Marco de Ciberseguridad 21.663?',o:['La CMF','La Agencia Nacional de Ciberseguridad (ANCI)','La Agencia de Protección de Datos','El CSIRT bancario'],c:1,e:'La ANCI regula, fiscaliza y coordina la respuesta a incidentes.'}]
+});
+C.push({
+ id:'EPG4006', nombre:'Modelos Lineales Generalizados', en:'Generalized Linear Models', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:6, dia:'Martes', grupo:6, w:'glm',
+ desc:'Fundamentos para construir y aplicar modelos lineales generalizados: componentes comunes de los modelos de regresión para datos continuos y categóricos, y herramientas de validación.',
+ units:[
+  {t:'Introducción a los GLM', x:'Un <b>GLM</b> generaliza la regresión lineal con tres componentes: una distribución de la <b>familia exponencial</b> para y (normal, binomial, Poisson, gamma), un <b>predictor lineal</b> η = Xβ y una <b>función de enlace</b> g que conecta la media con el predictor: g(μ) = η. Se estima por máxima verosimilitud (IRLS).', k:['Regresión lineal = GLM normal con enlace identidad.','Devianza como medida de ajuste.','Pruebas de Wald y de razón de verosimilitud.']},
+  {t:'Respuestas binomiales', x:'Para respuestas sí/no se usa la <b>regresión logística</b>: logit(p) = ln(p/(1−p)) = Xβ. exp(β) es la <b>razón de odds</b>. Alternativas de enlace: probit y log-log complementario.', k:['p = 1/(1 + e^−η).','Clasificación con umbral; curva ROC y AUC.','Sobredispersión y cuasi-binomial.']},
+  {t:'Respuestas multinomiales', x:'Con más de dos categorías se usa el <b>logit multinomial</b> (categorías nominales, una de referencia) o modelos de <b>odds proporcionales</b> (categorías ordinales, como niveles de satisfacción).', k:['K−1 ecuaciones frente a la referencia.','Supuesto de odds proporcionales.','Interpretación por probabilidades predichas.']},
+  {t:'Modelos loglineales', x:'Para conteos en tablas de contingencia, el modelo <b>loglineal</b> de Poisson modela ln(μ) como suma de efectos principales e interacciones; permite estudiar asociación e independencia entre variables categóricas.', k:['Regresión de Poisson: ln(μ) = Xβ.','Offset para tasas (exposición).','Binomial negativa ante sobredispersión.']},
+  {t:'Respuestas positivas', x:'Para variables continuas positivas y asimétricas (tiempos, montos, costos) se usan distribuciones <b>gamma</b> o inversa gaussiana, con enlace log o inverso. La varianza crece con la media.', k:['Gamma con enlace log.','Varianza ∝ μ².','Alternativa a transformar log(y).']},
+  {t:'Respuestas acotadas', x:'Para proporciones continuas en (0,1), como porcentajes o tasas, se usa la <b>regresión beta</b> con enlace logit, que respeta los límites y modela heterocedasticidad.', k:['Distribución beta parametrizada por media y precisión.','Tratamiento de 0 y 1 exactos.','Comparación con logística sobre proporciones.']}
+ ],
+ ra:['Distinguir los problemas del modelamiento de datos categóricos y continuos.','Aplicar GLM para predicción en clasificación y regresión.','Identificar ventajas y desventajas de los GLM.','Aplicar técnicas de evaluación y rendimiento de GLM.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['McCullagh & Nelder (1989). Generalized Linear Models, 2nd Ed. Chapman & Hall/CRC.'],comp:['Agresti, A. (2002). Categorical Data Analysis. Wiley.','Christensen, R. (1997). Log-linear Models and Logistic Regression. Springer.']},
+ q:[{p:'En regresión logística, exp(β₁) se interpreta como…',o:['Diferencia de medias','Razón de odds por unidad de x','Probabilidad de éxito','Varianza residual'],c:1,e:'Cada unidad de x multiplica los odds por exp(β₁).'},
+    {p:'¿Qué GLM es adecuado para conteos de eventos?',o:['Normal-identidad','Poisson con enlace log','Beta-logit','Gamma-inverso'],c:1,e:'Los conteos son enteros no negativos; Poisson-log es el modelo base.'}]
+});
+C.push({
+ id:'INF3823', nombre:'Proyecto Aplicado II', en:'Applied Project II', car:'OPTATIVO', cred:'5', tipo:'Taller', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'apl', bim:6, dia:'Martes', grupo:6, w:'agile',
+ desc:'Desarrollo de un proyecto individual que integra experimentación, recolección de datos, análisis de resultados y rediseño de la solución. Se evalúa la implementación de un prototipo previamente diseñado.',
+ units:[
+  {t:'Desarrollo del prototipo con metodologías ágiles', x:'El prototipo se construye en <b>iteraciones cortas</b> (sprints) que entregan incrementos funcionales. Cada ciclo planifica, construye, prueba con datos reales y retroalimenta el diseño. Un <b>backlog</b> priorizado ordena el trabajo y un tablero visual (Kanban) muestra el avance.', k:['Producto mínimo viable (MVP).','Historias de usuario y criterios de aceptación.','Experimentos y métricas de éxito definidas antes de construir.']},
+  {t:'Preparación de informes técnicos', x:'Un informe técnico comunica problema, requerimientos, alternativas evaluadas, diseño implementado, resultados e impacto. Debe tener estructura clara, lenguaje preciso, figuras con leyenda y citas correctas para evitar plagio.', k:['Estructura: resumen, introducción, método, resultados, discusión, conclusiones.','Una idea por párrafo; cifras con unidad e incertidumbre.','Referencias consistentes.']}
+ ],
+ ra:['Construir un prototipo de solución a un problema de análisis de datos.','Elaborar informes técnicos con problema, alternativas, diseño e impacto.','Definir requerimientos y restricciones del problema.','Comunicar eficazmente resultados con lenguaje técnico adecuado.','Usar requerimientos y restricciones para desarrollar software evaluando diseños alternativos.','Identificar y describir el potencial impacto social de la solución.'],
+ met:'Clases expositivas y prácticas; aprendizaje basado en proyectos; presentaciones de estudiantes.',
+ ev:[['Informes escritos',50],['Presentaciones orales',50]],
+ bib:{min:['No hay bibliografía mínima.'],comp:['Harvey, G. Writing with Sources. 1995.','Sáez, C. Manual para elaborar documentos en Ingeniería UC: Evitando el Plagio. 2008.']},
+ q:[{p:'¿Qué es un MVP?',o:['Un informe final','La versión mínima que permite validar la hipótesis con usuarios','Un modelo estadístico','Un diagrama de Gantt'],c:1,e:'El producto mínimo viable busca aprender rápido con el menor esfuerzo.'},
+    {p:'En un informe técnico, los resultados deben…',o:['Mezclarse con opiniones','Presentarse con unidades, incertidumbre y figuras con leyenda','Ir solo en anexos','Omitir comparaciones'],c:1,e:'La trazabilidad y claridad de los resultados es central.'}]
+});
+C.push({
+ id:'INF3842', nombre:'Visualización de Información y Analítica Visual', en:'Information Visualization and Visual Analytics', car:'MÍNIMO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'dat', bim:6, dia:'Jueves', w:'vis',
+ desc:'Técnicas y algoritmos para crear visualizaciones efectivas basadas en principios de diseño gráfico, artes visuales y psicología cognitiva. Orientado a alumnos con experiencia previa en programación.',
+ units:[
+  {t:'Fundamentos: abstracción, marcas y canales, percepción', x:'Toda visualización codifica <b>atributos de datos</b> en <b>canales visuales</b> aplicados a <b>marcas</b> (puntos, líneas, áreas). Según Munzner, para datos cuantitativos el canal más preciso es la <b>posición en una escala común</b>, seguido de longitud, ángulo, área, luminosidad y color; para categorías, el tono y la forma.', k:['Tipos de datos: tablas, redes, campos, geometría.','Atributos: categóricos, ordinales, cuantitativos.','Atributos preatentivos: se perciben sin esfuerzo.']},
+  {t:'Representaciones estáticas y sus algoritmos', x:'<b>Datos tabulados</b>: barras, dispersión, mapas de calor, coordenadas paralelas. <b>Jerarquías</b>: árboles nodo–enlace, treemaps, sunburst. <b>Grafos</b>: layouts de fuerzas o matrices de adyacencia (mejores para redes densas).', k:['Elegir la idiom según la tarea.','Treemap: área ∝ valor.','Layout force-directed.']},
+  {t:'Tareas, interacción y evaluación', x:'Se diseña según la <b>tarea</b> del usuario (comparar, encontrar extremos, ver tendencias). La interacción sigue el mantra de Shneiderman: <i>overview first, zoom and filter, then details on demand</i>. Las técnicas foco+contexto mantienen la vista global mientras se amplía un detalle.', k:['Vistas coordinadas y brushing.','Evaluación con usuarios y métricas de tarea.','Evitar el “chartjunk”.']},
+  {t:'Aplicaciones', x:'Visualización de <b>series de tiempo</b>, <b>mapas</b> (coropletas, símbolos proporcionales), <b>texto</b> (nubes, temas), <b>datos sociales</b> (redes) y <b>visual analytics</b>, que integra modelos analíticos con interfaces interactivas para razonar sobre datos complejos.', k:['Coropletas normalizadas por población.','Small multiples.','Dashboards analíticos.']}
+ ],
+ ra:['Diseñar y justificar la representación visual de un conjunto de datos.','Evaluar una visualización según los datos, el público y el propósito.','Usar herramientas de bajo y alto nivel para crear visualizaciones efectivas.','Comunicar verbalmente y por escrito el proceso y los resultados.'],
+ met:'Clases expositivas; actividades prácticas de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Munzner, T. Visualization Analysis and Design. CRC, 2014.','Ware, C. Information Visualization: Perception for Design. 2012.'],comp:['Tufte, E. The Visual Display of Quantitative Information. 2001.','Few, S. Now You See It. 2009.','Cairo, A. The Functional Art. 2013.','Yau, N. Visualize This. 2011.','Tamassia, R. Handbook of Graph Drawing and Visualization. 2013.','Card, Mackinlay, Shneiderman. Readings in Information Visualization. 1999.']},
+ q:[{p:'¿Cuál es el canal más preciso para comparar valores cuantitativos?',o:['Área','Color (tono)','Posición en una escala común','Ángulo'],c:2,e:'Por eso un gráfico de barras o puntos supera a un gráfico de torta.'},
+    {p:'El mantra de Shneiderman empieza con…',o:['Details on demand','Overview first','Zoom and filter','Brush and link'],c:1,e:'Primero una vista general, luego zoom y filtro, y detalles a demanda.'}]
+});
+C.push({
+ id:'INF3820', nombre:'Procesamiento y Entendimiento de Lenguaje Natural', en:'Natural Language Processing and Understanding', car:'OPTATIVO', cred:'5', tipo:'Cátedra', fac:'Escuela de Ingeniería', fecha:'Mayo 2024', fam:'ia', bim:7, dia:'Lunes', grupo:6, w:'nlp',
+ desc:'Estado del arte en tratamiento, procesamiento y entendimiento de lenguaje natural: desde el preprocesamiento y la vectorización de texto hasta los grandes modelos generativos de lenguaje.',
+ units:[
+  {t:'Desafíos del NLP', x:'El lenguaje es ambiguo, depende del contexto y varía por región, registro y canal. En casos de negocio el texto llega con errores, abreviaciones y mezclas de idiomas. La <b>calidad de los ejemplos</b> etiquetados determina el techo del modelo.', k:['Fuentes: correos, tickets, redes, documentos.','Diversidad lingüística y jerga.','Costo de etiquetar y validar.']},
+  {t:'Preprocesamiento y normalización', x:'Se <b>tokeniza</b> el texto, se normaliza (minúsculas, tildes, lematización o stemming) y se eliminan palabras vacías si conviene. Luego se convierte en vectores: <b>bolsa de palabras</b> y <b>TF-IDF</b> (frecuencia ponderada por rareza), o <b>word embeddings</b> (word2vec, GloVe), donde palabras similares quedan cercanas en el espacio.', k:['TF-IDF = tf × log(N/df).','Reducción dimensional: SVD/LSA.','Embeddings: “rey − hombre + mujer ≈ reina”.']},
+  {t:'Clasificación de texto', x:'Asignar categorías a documentos (spam, sentimiento, tipo de reclamo) con modelos de ML (Naive Bayes, regresión logística, SVM) o redes neuronales. Se evalúa con precisión, recall y F1, cuidando el desbalance entre clases.', k:['Matriz de confusión.','F1 macro vs. micro.','Validación cruzada estratificada.']},
+  {t:'Extracción de entidades (NER)', x:'El <b>reconocimiento de entidades nombradas</b> identifica personas, organizaciones, lugares, fechas o montos dentro del texto. Se modela como etiquetado de secuencias (esquema BIO) y se ajusta con datos del dominio.', k:['Etiquetas B-, I-, O.','CRF, BiLSTM-CRF y Transformers.','Ajuste fino (fine-tuning) al dominio.']},
+  {t:'Modelos generativos', x:'Las redes secuenciales (<b>RNN, LSTM, GRU</b>) procesan palabra a palabra. La arquitectura <b>Transformer</b> usa <b>autoatención</b>: cada palabra pondera a todas las demás para construir su representación, lo que permite entrenar en paralelo y escalar a grandes modelos de lenguaje (LLM).', k:['Atención: softmax(QKᵀ/√d)·V.','Preentrenamiento + ajuste fino.','Desafíos: alucinaciones, sesgo, evaluación.']}
+ ],
+ ra:['Reconocer los desafíos del tratamiento de lenguaje natural.','Describir los objetivos de NLP (clasificación, extracción, comparación y generación) en contextos de negocio.','Reconocer los desafíos de recolectar y gestionar datos de referencia.','Analizar los modelos y herramientas actuales, desde ML tradicional hasta redes profundas.'],
+ met:'Clases teóricas; análisis interactivo de casos; talleres prácticos de aplicación.',
+ ev:[['Actividades prácticas en grupo',50],['Control individual',20],['Examen individual',30]],
+ bib:{min:['Leskovec, J., et al. (2014). Mining of Massive Datasets. Stanford.','Taher, M. R. S. (2022). Embeddings in Natural Language Processing. Morgan & Claypool.'],comp:['Rothman, D. (2021). Transformers for Natural Language Processing. Packt.']},
+ q:[{p:'TF-IDF da más peso a palabras que…',o:['Aparecen en todos los documentos','Son frecuentes en el documento pero raras en el corpus','Son palabras vacías','Tienen más letras'],c:1,e:'El factor IDF penaliza términos comunes a todo el corpus.'},
+    {p:'¿Qué mecanismo es central en la arquitectura Transformer?',o:['Convolución','Autoatención','Pooling','Compuerta de olvido'],c:1,e:'La autoatención relaciona cada token con todos los demás en paralelo.'}]
+});
+C.push({
+ id:'INF3250', nombre:'Seguridad Computacional', en:'Computational Security', car:'OPTATIVO', cred:'5', tipo:'Cátedra', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'seg', bim:7, dia:'Lunes', grupo:6, w:'risk',
+ desc:'Introducción a la seguridad computacional: conceptos y herramientas para distinguir vulnerabilidades, ataques y fallas de políticas en las organizaciones.',
+ units:[
+  {t:'Introducción y preliminares', x:'La seguridad de la información protege la <b>confidencialidad</b>, <b>integridad</b> y <b>disponibilidad</b> (tríada CIA). El <b>riesgo</b> combina la probabilidad de que una amenaza explote una vulnerabilidad y el impacto que produciría.', k:['Activo, amenaza, vulnerabilidad, control.','Riesgo = probabilidad × impacto.','Defensa en profundidad.']},
+  {t:'Malware y vulnerabilidades', x:'El <b>malware</b> incluye virus, gusanos, troyanos, ransomware y spyware. Las <b>vulnerabilidades</b> son debilidades explotables en software o configuración; se catalogan como CVE y se priorizan con CVSS. La gestión de parches reduce la superficie de ataque.', k:['Ciclo de vida de una vulnerabilidad.','Zero-day.','Amenaza interna (insider threat).']},
+  {t:'Criptografía', x:'La <b>criptografía simétrica</b> (AES) usa una misma clave para cifrar y descifrar; la <b>asimétrica</b> (RSA, curvas elípticas) usa un par pública/privada y permite firma digital e intercambio de claves. Las <b>funciones hash</b> (SHA-256) garantizan integridad.', k:['Confidencialidad, integridad, autenticación, no repudio.','PKI y certificados.','Cifrado clásico (César) como intuición: sustitución y desplazamiento.']},
+  {t:'Seguridad de redes', x:'Se protege el tráfico con segmentación, <b>firewalls</b>, sistemas de detección/prevención de intrusos (IDS/IPS), VPN y TLS. Ataques típicos: escaneo, suplantación, hombre en el medio, denegación de servicio.', k:['Segmentación y zonas.','Monitoreo de red.','Principio de mínimo privilegio.']},
+  {t:'Seguridad de software', x:'Errores de programación generan vulnerabilidades: inyección SQL, XSS, desbordamientos, autenticación rota. El <b>OWASP Top 10</b> resume los riesgos web más críticos; el <b>modelado de amenazas</b> (STRIDE) los anticipa en el diseño.', k:['Desarrollo seguro (SDLC).','Validación de entradas.','Pruebas: SAST, DAST, pentesting.']},
+  {t:'Gestión de seguridad empresarial', x:'La seguridad se gestiona con un <b>SGSI</b> (ISO/IEC 27001), controles (CIS Controls), políticas, concienciación y respuesta a incidentes. Las certificaciones y estándares ordenan la madurez de la organización.', k:['Análisis y tratamiento de riesgos.','Plan de respuesta a incidentes.','Continuidad del negocio.']},
+  {t:'Privacidad y protección de datos personales', x:'La privacidad exige tratar datos personales con finalidad legítima, minimización, seguridad y respeto de los derechos de los titulares. Técnicas: anonimización, seudonimización y privacidad desde el diseño.', k:['Privacy by design.','Evaluación de impacto (EIPD).','Notificación de brechas.']}
+ ],
+ ra:['Explicar conceptos básicos de seguridad de la información en una organización.','Distinguir vulnerabilidades, riesgos y controles aplicables.','Identificar herramientas para controlar riesgos de seguridad.','Valorar certificaciones, estándares y procedimientos de seguridad.','Proponer soluciones ante riesgos a la confidencialidad, integridad y disponibilidad.'],
+ met:'Clases expositivas; discusión en clases.',
+ ev:[['Controles',60],['Examen',40]],
+ bib:{min:['Silowash et al. Common Sense Guide to Mitigating Insider Threats, 4th Ed., CMU-SEI, 2012.','Cisco 2014 Annual Security Report.','PwC. Global State of Information Security Survey 2015.','Verizon. 2014 Data Breach Investigations Report.'],comp:['Critical Security Controls v5.0, 2014.','Imperva. The Anatomy of an Anonymous Attack, 2012.','Shostack. Threat Modeling: Designing for Security. Wiley, 2014.','OWASP Top 10, 2013.']},
+ q:[{p:'¿Qué propiedad de la tríada CIA afecta un ataque de denegación de servicio?',o:['Confidencialidad','Integridad','Disponibilidad','No repudio'],c:2,e:'El DoS impide el acceso legítimo al servicio.'},
+    {p:'En criptografía asimétrica, para enviar un mensaje confidencial a Ana se cifra con…',o:['La clave privada de Ana','La clave pública de Ana','Una función hash','La clave privada del emisor'],c:1,e:'Solo la clave privada de Ana podrá descifrarlo.'}]
+});
+C.push({
+ id:'EPG4009', nombre:'Análisis Multivariado', en:'Multivariate Analysis', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:7, dia:'Martes', grupo:7, w:'pca',
+ desc:'Fundamentos del análisis conjunto de un vector de variables por unidad experimental, revisión de los métodos multivariados y evaluación de su rendimiento.',
+ units:[
+  {t:'Componentes principales', x:'El <b>ACP</b> rota los ejes para encontrar direcciones ortogonales de máxima varianza: los <b>vectores propios</b> de la matriz de covarianzas. Cada valor propio es la varianza de un componente; se retienen los que explican la mayor parte (Kaiser, sedimentación o 80–90 % acumulado).', k:['Estandarizar si las escalas difieren.','Cargas: peso de cada variable.','Biplot para interpretar.']},
+  {t:'Análisis factorial', x:'Supone que las variables observadas dependen de pocos <b>factores latentes</b> no observables más un error específico: X = ΛF + ε. Las <b>rotaciones</b> (varimax, oblimin) facilitan la interpretación.', k:['Comunalidades y unicidades.','Factorial exploratorio vs. confirmatorio.','KMO y prueba de Bartlett.']},
+  {t:'Correlación canónica', x:'Estudia la relación entre <b>dos conjuntos</b> de variables buscando pares de combinaciones lineales (una de cada conjunto) con correlación máxima.', k:['Correlaciones canónicas sucesivas.','Redundancia.','Generaliza la correlación múltiple.']},
+  {t:'Análisis discriminante', x:'Busca combinaciones lineales que mejor <b>separan grupos</b> conocidos (LDA de Fisher). Supone normalidad y covarianzas iguales; con covarianzas distintas, QDA.', k:['Maximiza varianza entre / dentro.','Clasificación de nuevos casos.','Matriz de confusión.']},
+  {t:'Análisis de conglomerados', x:'Agrupa observaciones similares sin etiquetas: <b>jerárquico</b> (aglomerativo, dendrograma) o <b>particional</b> (k-means). La elección de la distancia y la escala de variables determina el resultado.', k:['Distancias: euclídea, Mahalanobis.','Enlace: simple, completo, Ward.','Validación: silueta, codo.']},
+  {t:'Análisis de correspondencias', x:'Representa en un plano la asociación entre categorías de dos (o más) variables cualitativas a partir de una tabla de contingencia, descomponiendo la inercia χ².', k:['Perfiles fila y columna.','Inercia total = χ²/n.','Correspondencias múltiples.']},
+  {t:'Análisis de conjuntos', x:'Métodos para comparar y combinar múltiples tablas o configuraciones de datos (por ejemplo, análisis de Procrustes o de tablas múltiples) cuando las mismas unidades se describen con distintos grupos de variables.', k:['Comparación de configuraciones.','Integración de bloques de variables.','Interpretación conjunta.']}
+ ],
+ ra:['Analizar los conceptos fundamentales del análisis multivariado.','Distinguir sus problemas y desafíos.','Aplicar métodos de reducción de información.','Identificar ventajas y desventajas de los métodos.','Aplicar métricas para evaluar el aprendizaje no supervisado.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Johnson & Wichern. Applied Multivariate Analysis, 2nd Ed. 1994.'],comp:['Flury, B. A First Course in Multivariate Statistics. 1997.','Kshirsagar, A.M. Multivariate Analysis. 1974.','Mardia, K.V. Multivariate Analysis. 1980.']},
+ q:[{p:'En ACP, la varianza explicada por cada componente es…',o:['Su vector propio','Su valor propio','Su carga máxima','Su media'],c:1,e:'λₖ/Σλ es la proporción de varianza explicada.'},
+    {p:'¿Qué método agrupa observaciones sin etiquetas previas?',o:['Discriminante','Conglomerados','Correlación canónica','Regresión'],c:1,e:'El clustering es aprendizaje no supervisado.'}]
+});
+C.push({
+ id:'EPG4005', nombre:'Métodos Bayesianos', en:'Bayesian Methods', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:7, dia:'Jueves', w:'beta', nota:'En la malla figura como curso Mínimo; en el programa, como Optativo.',
+ desc:'Fundamentos de la inferencia bayesiana, comparación con la inferencia clásica y herramientas para calcular y aproximar la distribución a posteriori en modelos paramétricos.',
+ units:[
+  {t:'Modelo estadístico bayesiano', x:'En el enfoque bayesiano los parámetros son variables aleatorias. Se combina una distribución <b>a priori</b> p(θ), que expresa el conocimiento previo, con la <b>verosimilitud</b> p(y|θ) de los datos para obtener la <b>posterior</b>: p(θ|y) ∝ p(y|θ)·p(θ).', k:['Priors informativos, débilmente informativos y no informativos.','Priors conjugados: la posterior es de la misma familia.','Ejemplo: Beta-Binomial, Normal-Normal, Gamma-Poisson.']},
+  {t:'Inferencia bayesiana', x:'Toda la inferencia sale de la posterior: estimación puntual (media o moda posterior), <b>intervalos de credibilidad</b> (con probabilidad directa de contener θ), contraste de hipótesis y la <b>distribución predictiva</b> para nuevas observaciones.', k:['Intervalo creíble vs. intervalo de confianza.','Factor de Bayes para comparar modelos.','Regresión bayesiana para predicción.']},
+  {t:'Aproximaciones numéricas', x:'Cuando la posterior no tiene forma cerrada se aproxima: métodos de <b>Monte Carlo por cadenas de Markov (MCMC)</b> como Metropolis–Hastings y Gibbs, Hamiltonian Monte Carlo (Stan), o aproximaciones de Laplace e inferencia variacional.', k:['Convergencia: R-hat, traza, tamaño efectivo de muestra.','Calentamiento (burn-in).','Software: Stan, PyMC, JAGS.']}
+ ],
+ ra:['Analizar los conceptos fundamentales de la inferencia bayesiana.','Distinguir problemas y desafíos del modelamiento bayesiano paramétrico.','Aplicar métodos bayesianos para predicción basada en modelos de regresión.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Gelman, Carlin, Stern, Dunson, Vehtari, Rubin (2013). Bayesian Data Analysis, 3rd Ed. CRC.'],comp:['Box & Tiao (1992). Bayesian Inference in Statistical Analysis. Wiley.','Robert, C. P. (2007). The Bayesian Choice, 2nd Ed. Springer.']},
+ q:[{p:'Con prior Beta(a,b) y s éxitos en n ensayos, la posterior es…',o:['Beta(a+s, b+n−s)','Normal(s/n, 1)','Beta(a, b)','Binomial(n, s)'],c:0,e:'La Beta es conjugada de la Binomial: se suman éxitos y fracasos.'},
+    {p:'¿Qué método aproxima posteriores sin forma cerrada?',o:['Mínimos cuadrados','MCMC','ANOVA','Bootstrap paramétrico'],c:1,e:'MCMC genera muestras de la posterior mediante una cadena de Markov.'}]
+});
+C.push({
+ id:'INF3803', nombre:'Minería de Procesos', en:'Process Mining', car:'OPTATIVO', cred:'5 UC / 3 SCT', tipo:'Cátedra, Taller', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'min', bim:8, dia:'Lunes', grupo:8, w:'process',
+ desc:'Estado del arte en Minería de Procesos (“Data Science para Procesos”): análisis de datos generados por sistemas de información sobre procesos de negocio para entenderlos, monitorearlos, analizarlos y mejorarlos.',
+ units:[
+  {t:'Introducción a la minería de procesos', x:'La minería de procesos une el análisis de datos con la gestión de procesos de negocio (BPM). Parte de lo que <b>realmente ocurrió</b>, registrado en los sistemas, en vez de lo que dice el manual. Tres tipos: <b>descubrimiento</b>, <b>conformidad</b> y <b>mejora</b>.', k:['Process mining vs. data mining.','Procesos reales vs. modelados.','Casos de uso: compras, atención, salud.']},
+  {t:'Logs orientados a procesos', x:'El insumo es un <b>log de eventos</b>: cada evento tiene al menos un <b>identificador de caso</b>, una <b>actividad</b> y una <b>marca de tiempo</b> (y opcionalmente recurso y costos). Se extrae de ERP, CRM o bases de datos y se estandariza en formato XES u OCEL.', k:['Calidad de logs: eventos faltantes, tiempos imprecisos.','Trazas: secuencia de actividades de un caso.','Variantes de proceso.']},
+  {t:'Descubrimiento de procesos', x:'Algoritmos que construyen un modelo a partir del log. El más simple es el <b>grafo de seguimiento directo</b> (DFG): una arista A→B cuenta cuántas veces B siguió inmediatamente a A. Algoritmos más robustos: Alpha, Heuristic Miner, Inductive Miner, que producen redes de Petri o BPMN.', k:['Filtrar por frecuencia para reducir el “espagueti”.','Redes de Petri: lugares, transiciones, fichas.','Balance entre ajuste, precisión, generalización y simplicidad.']},
+  {t:'Chequeo de conformidad', x:'Compara el comportamiento registrado con un modelo normativo para detectar <b>desviaciones</b>: actividades omitidas, repetidas o fuera de orden. Técnicas: replay de fichas y <b>alineamientos</b>, que miden el costo de ajustar cada traza al modelo.', k:['Fitness: qué tanto del log reproduce el modelo.','Auditoría y cumplimiento.','Causa raíz de desviaciones.']},
+  {t:'Análisis y mejora de procesos', x:'Con tiempos y recursos se identifican <b>cuellos de botella</b>, esperas, retrabajo y redes sociales de traspaso de trabajo; luego se proponen y simulan mejoras.', k:['Tiempos de ciclo y de espera.','Análisis por recurso.','Monitoreo predictivo de casos.']}
+ ],
+ ra:['Identificar los fundamentos teóricos de las técnicas de minería de procesos.','Describir técnicas y algoritmos, sus condiciones y limitaciones.','Extraer y preparar datos de sistemas organizacionales.','Aplicar técnicas e interpretar resultados para proponer mejoras.','Proponer mejoras al proceso a partir del análisis.','Utilizar software de minería de procesos.'],
+ met:'Clases expositivas; actividades prácticas; aprendizaje basado en proyectos.',
+ ev:[['Proyectos',80],['Control',20]],
+ bib:{min:['van der Aalst, W. Process Mining: Data Science in Action, 2nd Ed. Springer, 2016.','Munoz-Gama, J. Conformance Checking and Diagnosis in Process Mining. Springer, 2016.','Dumas, La Rosa, Mendling, Reijers. Fundamentals of BPM. Springer, 2013.'],comp:['van der Aalst & Stahl. Modeling Business Processes: A Petri Net-Oriented Approach. MIT Press, 2011.','Mans, van der Aalst, Vanwersch. Process Mining in Healthcare. Springer, 2015.']},
+ q:[{p:'¿Qué tres atributos mínimos requiere un log de eventos?',o:['Usuario, IP, puerto','Caso, actividad, marca de tiempo','Costo, recurso, prioridad','Fecha, monto, cliente'],c:1,e:'Con ellos se reconstruyen las trazas de cada caso.'},
+    {p:'El chequeo de conformidad sirve para…',o:['Descubrir un modelo desde cero','Comparar lo ejecutado con un modelo normativo','Predecir ventas','Comprimir logs'],c:1,e:'Detecta desviaciones entre la realidad y el proceso esperado.'}]
+});
+C.push({
+ id:'INF3863', nombre:'Sistemas Recomendadores', en:'Recommender Systems', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'min', bim:8, dia:'Lunes', grupo:8, w:'recsys',
+ desc:'Principales algoritmos para generar recomendaciones personalizadas desde grandes volúmenes de datos, sus fuentes de datos, métricas de evaluación y desafíos futuros.',
+ units:[
+  {t:'Datos para recomendar', x:'La <b>retroalimentación explícita</b> son calificaciones (estrellas); la <b>implícita</b> son clics, compras o tiempo de visualización, más abundante pero ruidosa. También se usan ubicación, tiempo y redes sociales.', k:['Matriz usuario–ítem muy dispersa.','Arranque en frío (cold start).','Sesgo de popularidad.']},
+  {t:'Métodos de recomendación', x:'<b>No personalizados</b> (lo más popular), <b>filtrado colaborativo</b> (usuarios parecidos gustan de lo mismo; o ítems parecidos), <b>basados en contenido</b> (atributos del ítem), <b>contextuales</b> e <b>híbridos</b>. La <b>factorización matricial</b> (SVD) representa usuarios e ítems en un espacio latente común.', k:['Similitud coseno o Pearson.','Predicción: promedio ponderado de vecinos.','R ≈ P·Qᵀ (factores latentes).']},
+  {t:'Evaluación', x:'Se mide el <b>error de predicción</b> (RMSE, MAE), la calidad del <b>ranking</b> (precision@k, nDCG, MAP) y propiedades más allá de la exactitud: <b>novedad</b>, <b>diversidad</b>, cobertura y serendipia, además de la evaluación centrada en el usuario.', k:['División temporal de datos.','Pruebas A/B en línea.','“Being accurate is not enough”.']},
+  {t:'Métodos avanzados', x:'<b>Learning to Rank</b> optimiza directamente el orden; las <b>redes neuronales profundas</b> combinan múltiples señales; el <b>aprendizaje reforzado</b> con bandits equilibra explorar ítems nuevos y explotar los conocidos.', k:['Pointwise, pairwise, listwise.','Bandits: ε-greedy, UCB, Thompson.','Recomendación secuencial.']},
+  {t:'Particularidades por dominio', x:'Películas, música, marcadores sociales, contactos en redes sociales y recomendaciones a grupos tienen dinámicas distintas: duración del consumo, repetición, contexto social y necesidad de consenso.', k:['Música: consumo repetido.','Grupos: estrategias de agregación.','Ética y privacidad.']}
+ ],
+ ra:['Distinguir los principales algoritmos y fuentes de datos para recomendar.','Analizar algoritmos existentes, sus fortalezas y debilidades.','Diseñar e implementar componentes de un recomendador.','Identificar formas de evaluación factibles.','Evaluar un recomendador con diversas métricas.','Describir problemas éticos y de privacidad.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio; aprendizaje basado en proyectos.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Ricci, Rokach, Shapira, Kantor. Recommender Systems Handbook. Springer, 2015.','Agarwal & Chen. Statistical Methods for Recommender Systems. Cambridge, 2015.','Jannach, Zanker, Felfernig, Friedrich. Recommender Systems: An Introduction. 2010.'],comp:['Bennett, J. “The Netflix Prize”. KDD Cup, 2007.','McNee, Konstan, Riedl. “Being accurate is not enough”. CHI ’06.','Parra & Sahebi. Recommender Systems: Sources of Knowledge and Evaluation Metrics. 2012.']},
+ q:[{p:'El filtrado colaborativo basado en usuarios recomienda…',o:['Lo más vendido','Lo que gustó a usuarios con gustos similares','Ítems con atributos parecidos','Ítems al azar'],c:1,e:'Usa la similitud entre usuarios en la matriz de calificaciones.'},
+    {p:'¿Qué métrica evalúa la calidad de un ranking?',o:['RMSE','nDCG','R²','Log-loss'],c:1,e:'nDCG premia poner los ítems relevantes en las primeras posiciones.'}]
+});
+C.push({
+ id:'EPG4011', nombre:'Métodos Bayesianos Avanzados', en:'Advanced Bayesian Methods', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:8, dia:'Martes', grupo:9, w:'hier',
+ desc:'Modelos bayesianos complejos: modelos jerárquicos paramétricos y no paramétricos, sus propiedades y técnicas eficientes para explorar numéricamente la distribución a posteriori.',
+ units:[
+  {t:'Modelos jerárquicos gaussianos', x:'Cuando hay grupos (escuelas, plantas, sensores), un <b>modelo jerárquico</b> supone que los parámetros de cada grupo provienen de una distribución común: θⱼ ~ N(μ, τ²). Así los grupos “toman prestada fuerza” entre sí: las estimaciones se <b>contraen</b> hacia la media global, más cuanto menos datos tenga el grupo (pooling parcial).', k:['No pooling (cada grupo solo) vs. pooling completo vs. parcial.','τ controla cuánto se parecen los grupos.','Ejemplo clásico: ocho escuelas.']},
+  {t:'Modelos jerárquicos no gaussianos', x:'La estructura jerárquica se extiende a respuestas binarias, conteos o tiempos (GLM jerárquicos o mixtos): por ejemplo, tasas de falla por planta con efectos aleatorios Poisson-Gamma o logística con interceptos por grupo.', k:['Efectos aleatorios en GLM.','Priors para varianzas (half-Cauchy, half-normal).','Parametrización no centrada para mejorar MCMC.']},
+  {t:'Modelos bayesianos no paramétricos', x:'En lugar de fijar el número de parámetros, se usan priors sobre espacios infinitos: el <b>proceso de Dirichlet</b> para mezclas con número de grupos desconocido (proceso del restaurante chino) y los <b>procesos gaussianos</b> para funciones de regresión flexibles.', k:['Mezclas DP: los datos deciden cuántos clusters.','GP: prior sobre funciones definido por un kernel.','Incertidumbre en la estructura del modelo.']}
+ ],
+ ra:['Aplicar modelos bayesianos jerárquicos con errores normales.','Aplicar modelos bayesianos jerárquicos con errores no gaussianos.','Aplicar modelos bayesianos no paramétricos.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Gelman et al. (2013). Bayesian Data Analysis, 3rd Ed. CRC.'],comp:['Müller, Quintana, Jara, Hanson (2015). Bayesian Nonparametric Data Analysis. Springer.']},
+ q:[{p:'En un modelo jerárquico, un grupo con pocos datos…',o:['Se excluye','Se contrae más hacia la media global','Se contrae menos','Define la media global'],c:1,e:'Con poca información propia, el modelo confía más en la distribución común.'},
+    {p:'¿Qué prior permite que el número de clusters lo decidan los datos?',o:['Normal','Proceso de Dirichlet','Beta','Uniforme'],c:1,e:'El proceso de Dirichlet es la base de las mezclas no paramétricas.'}]
+});
+C.push({
+ id:'EPG4008', nombre:'Análisis Estadístico con Datos Faltantes', en:'Statistical Analysis with Missing Data', car:'OPTATIVO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Facultad de Matemáticas', fecha:'Enero 2020', fam:'est', bim:8, dia:'Jueves', grupo:10, w:'missing',
+ desc:'Tipos y orígenes de los datos faltantes y su efecto sobre el aprendizaje; métodos para abordarlos y sus consecuencias bajo mecanismos ignorables o no ignorables.',
+ units:[
+  {t:'Mecanismos de generación de datos faltantes', x:'Según Rubin: <b>MCAR</b> (completamente al azar: la falta no depende de nada), <b>MAR</b> (al azar condicional: depende de variables observadas) y <b>MNAR</b> (no al azar: depende del propio valor faltante, como ingresos altos que no se reportan).', k:['MCAR y MAR son “ignorables” bajo supuestos de verosimilitud.','MNAR requiere modelar el mecanismo.','Los datos no permiten distinguir MAR de MNAR por sí solos.']},
+  {t:'Métodos con datos incompletos', x:'El <b>análisis de casos completos</b> elimina filas con faltantes: pierde potencia y sesga si no es MCAR. La <b>imputación simple por la media</b> conserva el tamaño pero subestima la varianza y distorsiona correlaciones.', k:['Eliminación por lista vs. por pares.','Imputación por regresión o hot-deck.','Indicadores de faltante.']},
+  {t:'Métodos para mecanismos ignorables', x:'Bajo MAR, la <b>máxima verosimilitud</b> (algoritmo EM) usa toda la información observada, y la <b>imputación múltiple</b> genera m bases completas con incertidumbre, analiza cada una y combina resultados con las <b>reglas de Rubin</b>.', k:['MICE: imputación por ecuaciones encadenadas.','Varianza total = dentro + (1 + 1/m)·entre.','Incluir variables auxiliares en el modelo de imputación.']},
+  {t:'Métodos para mecanismos no ignorables', x:'Bajo MNAR se modela conjuntamente datos y mecanismo: <b>modelos de selección</b> (Heckman), <b>modelos de mezcla de patrones</b> y <b>análisis de sensibilidad</b> que muestran cómo cambian las conclusiones según supuestos sobre lo no observado.', k:['Supuestos no verificables.','Delta-adjustment en sensibilidad.','Reportar transparentemente.']}
+ ],
+ ra:['Distinguir los problemas y desafíos de la existencia de datos faltantes.','Aplicar métodos para analizar datos con faltantes.','Identificar ventajas y desventajas de los métodos para mecanismos ignorables y no ignorables.'],
+ met:'Clases expositivas; talleres prácticos de laboratorio.',
+ ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
+ bib:{min:['Little & Rubin (2002). Statistical Analysis with Missing Data, 2nd Ed. Wiley.'],comp:['Allison, P. (2002). Missing Data. SAGE.','Daniels & Hogan (2007). Missing Data in Longitudinal Studies. CRC.','Molenberghs & Kenward (2007). Missing Data in Clinical Studies. Wiley.']},
+ q:[{p:'Si los ingresos altos tienden a no reportarse, el mecanismo es…',o:['MCAR','MAR','MNAR','Ignorable siempre'],c:2,e:'La falta depende del propio valor no observado.'},
+    {p:'¿Qué problema principal tiene imputar con la media?',o:['Aumenta la varianza','Subestima la varianza y atenúa correlaciones','Elimina filas','Requiere MCMC'],c:1,e:'Todos los imputados quedan en el mismo valor, reduciendo la dispersión.'}]
+});
+/* Malla completa (incluye cursos de primer año sin programa en el documento) */
+const MALLA = [
+ {b:1,c:[['IMT3850','Fundamentos Matemáticos para IA','Lunes','Mínimo'],['INF3831','Bases de Datos','Martes','Mínimo'],['IMT3860','Introducción a Data Science','Jueves','Mínimo']]},
+ {b:2,c:[['EPG4001','Aprendizaje Supervisado','Lunes','Mínimo'],['EPG4002','Aprendizaje no Supervisado','Martes','Mínimo'],['FIL2000','Ética aplicada a IA','Jueves','Mínimo']]},
+ {b:3,c:[['INF3841','Recuperación de Información','Lunes','Mínimo'],['INF3812','','Martes','Mínimo'],['EPG4003','','Jueves','Mínimo']]},
+ {b:4,c:[['INF3851','','Lunes','Mínimo'],['INF3813','','Martes','Mínimo'],['IMT3870','','Jueves','Mínimo']]},
+ {b:5,c:[['EPG4007','','Lunes','Opt. G3'],['INF3801','','Martes','Opt. G4'],['EPG4004','','Martes','Opt. G4'],['INF3862','','Jueves','Mínimo']]},
+ {b:6,c:[['INF3821','','Lunes','Opt. G5'],['INF3571','','Lunes','Opt. G5'],['EPG4006','','Martes','Opt. G6'],['INF3823','','Martes','Opt. G6'],['INF3842','','Jueves','Mínimo']]},
+ {b:7,c:[['INF3820','','Lunes','Opt. G6'],['INF3250','','Lunes','Opt. G6'],['EPG4009','','Martes','Opt. G7'],['EPG4005','','Jueves','Mínimo*']]},
+ {b:8,c:[['INF3803','','Lunes','Opt. G8'],['INF3863','','Lunes','Opt. G8'],['EPG4011','','Martes','Opt. G9'],['EPG4008','','Jueves','Opt. G10']]}
+];
+
+/* ===== Visuales interactivos por curso ===== */
+const W = {};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const fmt = (v, d = 2) => (Math.round(v * 10 ** d) / 10 ** d).toFixed(d).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+/* control deslizante: devuelve HTML; data-k = clave */
+function sl(k, label, min, max, step, val) {
+  return `<div class="ctl wsl"><span class="cl">${label} <b data-o="${k}"></b></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+}
+function segb(k, opts, val) {
+  return `<div class="seg" data-seg="${k}">${opts.map(o => `<button type="button" data-v="${o[0]}" class="${o[0] == val ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
+}
+/* enlaza controles; draw(estado) se llama en cada cambio; fm: formateadores */
+function bind(host, draw, fm = {}) {
+  const st = {};
+  const upd = () => { $$('input[data-k]', host).forEach(i => { st[i.dataset.k] = +i.value; const o = $(`[data-o="${i.dataset.k}"]`, host); if (o) o.textContent = fm[i.dataset.k] ? fm[i.dataset.k](+i.value) : i.value.replace('.', ','); });
+    $$('[data-seg]', host).forEach(s => { const b = $('button.on', s); st[s.dataset.seg] = b ? b.dataset.v : null; });
+    draw(st); };
+  $$('input[data-k]', host).forEach(i => i.addEventListener('input', upd));
+  $$('[data-seg]', host).forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', s).forEach(x => x.classList.toggle('on', x === b)); upd(); }));
+  upd(); return upd;
+}
+/* gráfico de líneas/puntos en SVG */
+function plot(o) {
+  const W0 = o.w || 640, H0 = o.h || 300, L = 52, R = 16, T = 14, B = 40;
+  const sx = x => L + (x - o.x0) / (o.x1 - o.x0) * (W0 - L - R), sy = y => H0 - B - (y - o.y0) / (o.y1 - o.y0) * (H0 - T - B);
+  let s = `<svg class="wplot" viewBox="0 0 ${W0} ${H0}" role="img" aria-label="${esc(o.title || 'gráfico')}">`;
+  const nt = o.nt || 5;
+  for (let i = 0; i <= nt; i++) { const y = o.y0 + (o.y1 - o.y0) * i / nt, Y = sy(y); s += `<line class="gl" x1="${L}" x2="${W0 - R}" y1="${Y}" y2="${Y}"/><text class="tk" x="${L - 6}" y="${Y + 4}" text-anchor="end">${o.fy ? o.fy(y) : fmt(y, o.dy ?? 1)}</text>`; }
+  for (let i = 0; i <= nt; i++) { const x = o.x0 + (o.x1 - o.x0) * i / nt, X = sx(x); s += `<text class="tk" x="${X}" y="${H0 - B + 16}" text-anchor="middle">${o.fx ? o.fx(x) : fmt(x, o.dx ?? 0)}</text>`; }
+  s += `<line class="ax" x1="${L}" x2="${W0 - R}" y1="${H0 - B}" y2="${H0 - B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H0 - B}"/>`;
+  if (o.xl) s += `<text class="al" x="${(L + W0 - R) / 2}" y="${H0 - 6}" text-anchor="middle">${o.xl}</text>`;
+  if (o.yl) s += `<text class="al" transform="translate(13 ${(T + H0 - B) / 2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  (o.areas || []).forEach(a => { const p = a.pts.map(q => `${sx(q[0])},${sy(q[1])}`).join(' '); s += `<polygon points="${sx(a.pts[0][0])},${sy(o.y0)} ${p} ${sx(a.pts[a.pts.length - 1][0])},${sy(o.y0)}" fill="${a.c}" opacity="${a.op || .18}"/>`; });
+  (o.lines || []).forEach(l => {
+    let pts = l.pts;
+    if (l.step) { const q = []; pts.forEach((p, i) => { if (i) q.push([p[0], pts[i - 1][1]]); q.push(p); }); pts = q; }
+    s += `<polyline fill="none" stroke="${l.c}" stroke-width="${l.w || 2.2}" ${l.dash ? `stroke-dasharray="${l.dash}"` : ''} stroke-linejoin="round" points="${pts.map(p => `${sx(p[0]).toFixed(1)},${sy(Math.max(o.y0 - (o.y1 - o.y0) * .05, Math.min(o.y1 + (o.y1 - o.y0) * .05, p[1]))).toFixed(1)}`).join(' ')}"/>`;
+  });
+  (o.pts || []).forEach(p => { s += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="${p[3] || 3.5}" fill="${p[2] || 'var(--c1)'}" ${p[4] ? `stroke="${p[4]}" stroke-width="1.6"` : ''} opacity=".85"/>`; });
+  (o.vl || []).forEach(v => { s += `<line x1="${sx(v[0])}" x2="${sx(v[0])}" y1="${T}" y2="${H0 - B}" stroke="${v[1]}" stroke-width="1.6" stroke-dasharray="5 4"/>${v[2] ? `<text class="tk" x="${sx(v[0]) + 4}" y="${T + 12}" fill="${v[1]}">${v[2]}</text>` : ''}`; });
+  (o.hl || []).forEach(v => { s += `<line x1="${L}" x2="${W0 - R}" y1="${sy(v[0])}" y2="${sy(v[0])}" stroke="${v[1]}" stroke-width="1.6" stroke-dasharray="5 4"/>`; });
+  if (o.extra) s += o.extra(sx, sy);
+  if (o.leg) { let x = L + 8; s += o.leg.map(g => { const t = `<rect x="${x}" y="${T + 2}" width="12" height="4" rx="2" fill="${g[1]}"/><text class="lg2" x="${x + 16}" y="${T + 8}">${g[0]}</text>`; x += 26 + g[0].length * 6.6; return t; }).join(''); }
+  return s + '</svg>';
+}
+const box = (title, ctl, note) => `<div class="wctl">${ctl}</div><div class="wout"></div>${note ? `<p class="wnote">${note}</p>` : ''}`;
+
+/* 1. Red neuronal: arquitectura + activación */
+W.nn = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('l', 'Capas ocultas', 1, 4, 1, 2)}${sl('n', 'Neuronas por capa', 2, 8, 1, 5)}${sl('i', 'Entradas', 2, 6, 1, 3)}<div class="ctl"><span class="cl">Activación</span>${segb('a', [['relu', 'ReLU'], ['sig', 'Sigmoide'], ['tanh', 'tanh']], 'relu')}</div></div>`, 'Cada línea es un peso entrenable. El número de parámetros crece con el producto de neuronas de capas consecutivas.');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const layers = [s.i, ...Array(s.l).fill(s.n), 2], Wd = 640, Hd = 280, gx = Wd / (layers.length + 1);
+    let svg = `<svg class="wplot" viewBox="0 0 ${Wd} ${Hd}">`, pos = [], par = 0;
+    layers.forEach((n, li) => { pos.push(Array.from({length: n}, (_, j) => [gx * (li + 1), Hd / 2 + (j - (n - 1) / 2) * Math.min(30, (Hd - 40) / n)])); });
+    for (let li = 0; li < layers.length - 1; li++) { par += layers[li] * layers[li + 1] + layers[li + 1]; pos[li].forEach(a => pos[li + 1].forEach(b => { svg += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--mut)" stroke-opacity=".35" stroke-width="1"/>`; })); }
+    pos.forEach((L, li) => L.forEach(p => { const c = li === 0 ? 'var(--c1)' : li === pos.length - 1 ? 'var(--c3)' : 'var(--ac)'; svg += `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${c}" stroke="var(--panel)" stroke-width="2"><animate attributeName="r" values="9;10.5;9" dur="${1.6 + li * .2}s" repeatCount="indefinite"/></circle>`; }));
+    svg += `<text class="tk" x="${gx}" y="${Hd - 6}" text-anchor="middle">Entrada</text><text class="tk" x="${gx * layers.length}" y="${Hd - 6}" text-anchor="middle">Salida</text></svg>`;
+    const f = {relu: x => Math.max(0, x), sig: x => 1 / (1 + Math.exp(-x)), tanh: Math.tanh}[s.a];
+    const pts = []; for (let x = -5; x <= 5.001; x += .1) pts.push([x, f(x)]);
+    out.innerHTML = `<div class="wgrid2"><div>${svg}<p class="kpis"><span><b>${par}</b> parámetros</span><span><b>${layers.length - 1}</b> matrices W</span></p></div><div>${plot({x0: -5, x1: 5, y0: s.a === 'relu' ? 0 : -1, y1: s.a === 'relu' ? 5 : 1, lines: [{pts, c: 'var(--ac)', w: 3}], xl: 'z = Wx + b', yl: 'f(z)', title: 'Activación', dx: 0, dy: 1, w: 420})}</div></div>`;
+  });
+};
+
+/* 2. Red bayesiana: lluvia, aspersor, pasto mojado */
+W.bayesnet = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('r', 'P(Lluvia)', .01, .99, .01, .2)}${sl('s', 'P(Aspersor | no llueve)', .01, .99, .01, .4)}${sl('s2', 'P(Aspersor | llueve)', .01, .99, .01, .01)}</div>`, 'P(Pasto mojado | A, L): ambos 0,99 · solo aspersor 0,90 · solo lluvia 0,80 · ninguno 0,00. Inferencia exacta por enumeración.');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const pw = (a, l) => a && l ? .99 : a ? .9 : l ? .8 : 0;
+    let pW = 0, pRW = 0, pSW = 0;
+    for (const l of [0, 1]) for (const a of [0, 1]) { const pl = l ? s.r : 1 - s.r, pa = l ? (a ? s.s2 : 1 - s.s2) : (a ? s.s : 1 - s.s), j = pl * pa * pw(a, l); pW += j; if (l) pRW += j; if (a) pSW += j; }
+    const node = (x, y, t, p, c) => `<g><rect x="${x - 78}" y="${y - 26}" width="156" height="52" rx="12" fill="color-mix(in srgb,${c} 14%,var(--panel))" stroke="${c}" stroke-width="2"/><text class="nt" x="${x}" y="${y - 4}" text-anchor="middle">${t}</text><text class="np" x="${x}" y="${y + 15}" text-anchor="middle">${p}</text></g>`;
+    const svg = `<svg class="wplot" viewBox="0 0 640 250"><defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+      <path d="M290 62 L210 158" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar1)"/><path d="M350 62 L430 158" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar1)"/><path d="M234 186 L240 186" /><path d="M210 192 L250 192" stroke="none"/><path d="M226 188 Q320 230 404 192" fill="none" stroke="none"/>
+      <path d="M190 192 L270 214" stroke="none"/><path d="M200 196 L268 214" stroke="none"/>
+      ${node(320, 40, 'Lluvia', 'P = ' + fmt(s.r), 'var(--c1)')}${node(180, 186, 'Aspersor', 'P = ' + fmt(s.r * s.s2 + (1 - s.r) * s.s), 'var(--c2)')}${node(460, 186, 'Pasto mojado', 'P = ' + fmt(pW, 3), 'var(--c3)')}
+      <path d="M258 186 L378 186" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar1)"/><path d="M360 40 Q520 40 470 156" fill="none" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar1)"/></svg>`;
+    out.innerHTML = `${svg}<div class="kpis"><span>P(Lluvia | pasto mojado) = <b>${fmt(pRW / pW, 3)}</b></span><span>P(Aspersor | pasto mojado) = <b>${fmt(pSW / pW, 3)}</b></span></div><p class="wnote">Observar el pasto mojado eleva la probabilidad de ambas causas. Si además supiéramos que el aspersor estuvo encendido, la lluvia “se explicaría” menos (<i>explaining away</i>).</p>`;
+  });
+};
+
+/* 3. Rueda DAMA */
+W.dama = h => {
+  const A = [['Arquitectura de datos', 'Define el plano de los datos de la organización alineado con la estrategia.'], ['Modelado y diseño', 'Descubre, analiza y representa requerimientos de datos en modelos.'], ['Almacenamiento y operaciones', 'Diseño, implementación y soporte de los datos almacenados.'], ['Seguridad de datos', 'Asegura privacidad, confidencialidad y acceso apropiado.'], ['Integración e interoperabilidad', 'Movimiento y consolidación de datos entre sistemas.'], ['Documentos y contenido', 'Gestión del ciclo de vida de datos no estructurados.'], ['Datos maestros y de referencia', 'Versión única y compartida de entidades clave (clientes, productos).'], ['Data warehousing y BI', 'Datos integrados para análisis y toma de decisiones.'], ['Metadatos', 'Datos sobre los datos: definiciones, linaje, catálogos.'], ['Calidad de datos', 'Planificación y control para que los datos sean aptos para su uso.']];
+  h.innerHTML = `<div class="wgrid2"><div class="wout"></div><div class="dinfo panel note"><h3>Gobierno de datos</h3><p>En el centro de la rueda DAMA-DMBOK: orienta y supervisa todas las demás áreas. Pulse un sector.</p></div></div>`;
+  const cx = 160, cy = 160, r1 = 62, r2 = 150, n = A.length; let s = `<svg class="wplot dama" viewBox="0 0 320 320">`;
+  A.forEach((a, i) => { const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2, p = (r, t) => [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+    const [x0, y0] = p(r2, a0), [x1, y1] = p(r2, a1), [x2, y2] = p(r1, a1), [x3, y3] = p(r1, a0), am = (a0 + a1) / 2, [tx, ty] = p((r1 + r2) / 2, am);
+    s += `<g class="sec" data-i="${i}" tabindex="0"><path d="M${x0} ${y0}A${r2} ${r2} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 0 0 ${x3} ${y3}Z" fill="hsl(${i * 36} 60% 55% / .75)" stroke="var(--panel)" stroke-width="2"/><text x="${tx}" y="${ty}" text-anchor="middle" class="dt">${i + 1}</text></g>`; });
+  s += `<circle cx="${cx}" cy="${cy}" r="${r1 - 4}" fill="var(--ac)"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" class="dc">Gobierno</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" class="dc">de datos</text></svg>`;
+  $('.wout', h).innerHTML = s + `<ol class="dlist">${A.map(a => `<li>${a[0]}</li>`).join('')}</ol>`;
+  $$('.sec', h).forEach(g => { const f = () => { $$('.sec', h).forEach(x => x.classList.toggle('on', x === g)); const a = A[g.dataset.i]; $('.dinfo', h).innerHTML = `<h3>${+g.dataset.i + 1}. ${a[0]}</h3><p>${a[1]}</p><p class="wnote">Responsable típico: data steward del dominio, bajo las políticas del consejo de datos.</p>`; }; g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+};
+
+/* 4. Arquitecturas avanzadas */
+W.dlarch = h => {
+  h.innerHTML = box('', `${segb('m', [['rnn', 'RNN desenrollada'], ['ae', 'Autoencoder'], ['gan', 'GAN'], ['mem', 'Atención / memoria']], 'rnn')}`, '');
+  const out = $('.wout', h);
+  const bx = (x, y, w, hh, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="color-mix(in srgb,${c} 16%,var(--panel))" stroke="${c}" stroke-width="2"/><text class="nt" x="${x + w / 2}" y="${y + hh / 2 + 5}" text-anchor="middle">${t}</text>`;
+  const ar = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar2)"/>`;
+  const D = `<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+  const V = {
+    rnn: () => { let s = ''; for (let t = 0; t < 4; t++) { const x = 40 + t * 150; s += bx(x, 100, 90, 50, 'h' + ['₁', '₂', '₃', '₄'][t], 'var(--ac)') + bx(x + 15, 200, 60, 36, 'x' + ['₁', '₂', '₃', '₄'][t], 'var(--c1)') + bx(x + 15, 20, 60, 36, 'y' + ['₁', '₂', '₃', '₄'][t], 'var(--c3)') + ar(x + 45, 200, x + 45, 152) + ar(x + 45, 100, x + 45, 58); if (t < 3) s += ar(x + 90, 125, x + 148, 125); } return [s, 'El mismo bloque (mismos pesos) se aplica en cada paso; el estado hₜ transporta la memoria. Entrenar = backpropagation a través del tiempo.']; },
+    ae: () => { let s = ''; const L = [6, 4, 2, 4, 6]; L.forEach((n, i) => { const x = 80 + i * 120; for (let j = 0; j < n; j++) s += `<circle cx="${x}" cy="${130 + (j - (n - 1) / 2) * 30}" r="10" fill="${i === 2 ? 'var(--c2)' : i < 2 ? 'var(--c1)' : 'var(--c3)'}"/>`; if (i < 4) { const m = L[i + 1]; for (let a = 0; a < n; a++) for (let b = 0; b < m; b++) s += `<line x1="${x}" y1="${130 + (a - (n - 1) / 2) * 30}" x2="${x + 120}" y2="${130 + (b - (m - 1) / 2) * 30}" stroke="var(--mut)" stroke-opacity=".3"/>`; } });
+      s += `<text class="tk" x="140" y="250" text-anchor="middle">Codificador</text><text class="tk" x="320" y="250" text-anchor="middle">Código latente z</text><text class="tk" x="500" y="250" text-anchor="middle">Decodificador</text>`; return [s, 'La red se obliga a comprimir la entrada en z y reconstruirla: x̂ ≈ x. El error ‖x − x̂‖² sirve como puntaje de anomalía.']; },
+    gan: () => [bx(20, 110, 90, 44, 'Ruido z', 'var(--c5)') + ar(110, 132, 160, 132) + bx(160, 100, 140, 64, 'Generador G', 'var(--c2)') + ar(300, 132, 370, 132) + bx(370, 30, 110, 44, 'Datos reales', 'var(--c1)') + ar(425, 74, 455, 104) + bx(400, 104, 150, 64, 'Discriminador D', 'var(--c4)') + ar(550, 136, 590, 136) + `<text class="tk" x="600" y="128">¿real?</text><text class="tk" x="600" y="146">¿falso?</text><path d="M475 168 Q330 250 230 166" fill="none" stroke="var(--bad)" stroke-dasharray="6 4" stroke-width="2" marker-end="url(#ar2)"/><text class="tk" x="350" y="236" text-anchor="middle">gradiente: G aprende a engañar a D</text>`, 'Juego minimax: D maximiza su acierto y G minimiza la capacidad de D de distinguir lo falso.'],
+    mem: () => { const w = ['el', 'robot', 'lee', 'el', 'texto'], q = 2; let s = ''; const att = [.08, .52, .1, .05, .25]; w.forEach((t, i) => { s += bx(40 + i * 115, 190, 90, 40, t, i === q ? 'var(--ac)' : 'var(--c1)'); s += `<line x1="${85 + q * 115}" y1="70" x2="${85 + i * 115}" y2="188" stroke="var(--c4)" stroke-width="${1 + att[i] * 14}" stroke-opacity=".7"/><text class="tk" x="${85 + i * 115}" y="250" text-anchor="middle">α=${fmt(att[i])}</text>`; }); s += bx(85 + q * 115 - 70, 26, 140, 44, 'consulta: “lee”', 'var(--ac)'); return [s, 'La atención calcula pesos α (softmax) sobre las posiciones de la memoria y combina sus valores. Es el núcleo de memory networks y Transformers.']; }
+  };
+  bind(h, s => { const [g, t] = V[s.m](); out.innerHTML = `<svg class="wplot" viewBox="0 0 680 270">${D}${g}</svg><p class="wnote">${t}</p>`; });
+};
+
+/* 5. Ley de Amdahl */
+W.amdahl = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('f', 'Fracción paralelizable f', .5, .999, .001, .95)}${sl('p', 'Procesadores p', 1, 1024, 1, 64)}</div>`, '');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const A = p => 1 / ((1 - s.f) + s.f / p), G = p => (1 - s.f) + s.f * p, pts = [], pg = [], id = [];
+    for (let e = 0; e <= 10; e += .1) { const p = 2 ** e; pts.push([e, A(p)]); pg.push([e, Math.min(G(p), 1100)]); id.push([e, p]); }
+    const ymax = Math.min(1024, Math.max(16, 1 / (1 - s.f) * 1.3));
+    out.innerHTML = plot({x0: 0, x1: 10, y0: 0, y1: ymax, lines: [{pts: id, c: 'var(--c5)', dash: '4 4', w: 1.5}, {pts: pg, c: 'var(--c2)', w: 2}, {pts, c: 'var(--ac)', w: 3}], hl: [[1 / (1 - s.f), 'var(--bad)']], fx: x => 2 ** Math.round(x), dy: 0, xl: 'Procesadores (escala log₂)', yl: 'Speedup', leg: [['Amdahl', 'var(--ac)'], ['Gustafson', 'var(--c2)'], ['Ideal', 'var(--c5)']]}) +
+      `<div class="kpis"><span>Speedup con ${s.p} procesadores: <b>${fmt(A(s.p), 1)}×</b></span><span>Eficiencia: <b>${fmt(A(s.p) / s.p * 100, 1)} %</b></span><span>Límite (p→∞): <b>${fmt(1 / (1 - s.f), 1)}×</b></span></div><p class="wnote">La parte secuencial (1 − f) domina al crecer p. Gustafson muestra que si el problema crece con los procesadores, el speedup escalado sí aumenta casi linealmente.</p>`;
+  }, {f: v => fmt(v, 3), p: v => String(v)});
+};
+
+/* 6. Supervivencia: Weibull + Kaplan–Meier */
+W.survival = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('k', 'Forma k (Weibull)', .5, 4, .1, 1.5)}${sl('l', 'Escala λ (horas ×1000)', 1, 10, .5, 5)}${sl('c', '% de censura', 0, 60, 5, 25)}${sl('n', 'Equipos en prueba', 10, 200, 10, 60)}</div>`, '');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const r = rng(7 + s.n), T = [];
+    for (let i = 0; i < s.n; i++) { const t = s.l * Math.pow(-Math.log(1 - r()), 1 / s.k); const cen = r() < s.c / 100; T.push([cen ? t * r() : t, cen ? 0 : 1]); }
+    T.sort((a, b) => a[0] - b[0]);
+    let S = 1, at = T.length; const km = [[0, 1]], cens = [];
+    T.forEach(([t, d]) => { if (d) { S *= (1 - 1 / at); km.push([t, S]); } else cens.push([t, S]); at--; });
+    const xm = s.l * 2.5, wb = [], hz = [];
+    for (let t = 0; t <= xm; t += xm / 120) { wb.push([t, Math.exp(-Math.pow(t / s.l, s.k))]); hz.push([t, s.k / s.l * Math.pow(Math.max(t, 1e-3) / s.l, s.k - 1)]); }
+    km.push([xm, S]);
+    const hmax = Math.max(...hz.map(p => p[1]).filter(isFinite).slice(2)) * 1.1;
+    out.innerHTML = `<div class="wgrid2"><div>${plot({x0: 0, x1: xm, y0: 0, y1: 1, lines: [{pts: wb, c: 'var(--c2)', w: 2.5, dash: '6 4'}, {pts: km, c: 'var(--ac)', w: 2.5, step: 1}], pts: cens.map(p => [p[0], p[1], 'var(--bad)', 3]), xl: 'Tiempo (miles de horas)', yl: 'S(t)', leg: [['Kaplan–Meier', 'var(--ac)'], ['Weibull teórica', 'var(--c2)']], w: 420, dx: 0})}</div><div>${plot({x0: 0, x1: xm, y0: 0, y1: Math.min(hmax, 5), lines: [{pts: hz, c: 'var(--c4)', w: 2.5}], xl: 'Tiempo', yl: 'h(t)', w: 420, dx: 0, dy: 2})}</div></div>
+      <div class="kpis"><span>Fallas observadas: <b>${T.filter(t => t[1]).length}</b></span><span>Censurados (puntos rojos): <b>${T.filter(t => !t[1]).length}</b></span><span>Riesgo: <b>${s.k < .95 ? 'decreciente (mortalidad infantil)' : s.k > 1.05 ? 'creciente (desgaste)' : 'constante (exponencial)'}</b></span></div>`;
+  });
+};
+
+/* 7. Red social y centralidad */
+W.graph = h => {
+  const N = ['Ana', 'Beto', 'Caro', 'Dani', 'Eli', 'Fran', 'Gabi', 'Hugo', 'Ines', 'Juan', 'Kim', 'Leo'];
+  const E = [[0, 1], [0, 2], [1, 2], [2, 3], [1, 3], [3, 4], [4, 5], [5, 6], [4, 6], [6, 7], [7, 8], [8, 9], [7, 9], [9, 10], [10, 11], [9, 11], [5, 7], [0, 3]];
+  const P = [[90, 80], [60, 180], [180, 130], [200, 230], [300, 180], [380, 90], [390, 230], [490, 160], [560, 70], [600, 200], [680, 120], [690, 250]];
+  h.innerHTML = box('', `<div class="ctl"><span class="cl">Medida de centralidad</span>${segb('m', [['g', 'Grado'], ['b', 'Intermediación'], ['c', 'Cercanía']], 'b')}</div>`, 'El tamaño y color del nodo muestran la centralidad. Los nodos “puente” entre comunidades tienen alta intermediación aunque su grado sea bajo.');
+  const n = N.length, adj = Array.from({length: n}, () => []); E.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  const bfs = s => { const d = Array(n).fill(-1), sg = Array(n).fill(0), Pr = Array.from({length: n}, () => []), Q = [s], St = []; d[s] = 0; sg[s] = 1; while (Q.length) { const v = Q.shift(); St.push(v); adj[v].forEach(w => { if (d[w] < 0) { d[w] = d[v] + 1; Q.push(w); } if (d[w] === d[v] + 1) { sg[w] += sg[v]; Pr[w].push(v); } }); } return {d, sg, Pr, St}; };
+  const bc = Array(n).fill(0), cc = Array(n).fill(0);
+  for (let s = 0; s < n; s++) { const {d, sg, Pr, St} = bfs(s); cc[s] = (n - 1) / d.reduce((a, b) => a + b, 0); const dl = Array(n).fill(0); while (St.length) { const w = St.pop(); Pr[w].forEach(v => dl[v] += sg[v] / sg[w] * (1 + dl[w])); if (w !== s) bc[w] += dl[w]; } }
+  const M = {g: adj.map(a => a.length), b: bc.map(x => x / 2), c: cc};
+  const out = $('.wout', h);
+  bind(h, s => {
+    const v = M[s.m], mx = Math.max(...v), mn = Math.min(...v);
+    let g = `<svg class="wplot" viewBox="0 0 760 300">`; E.forEach(([a, b]) => g += `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="var(--mut)" stroke-opacity=".5" stroke-width="2"/>`);
+    N.forEach((t, i) => { const z = (v[i] - mn) / (mx - mn || 1); g += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${10 + z * 16}" fill="color-mix(in srgb,var(--c4) ${Math.round(20 + z * 80)}%,var(--c1))" stroke="var(--panel)" stroke-width="2"/><text class="nt" x="${P[i][0]}" y="${P[i][1] - 18 - z * 16}" text-anchor="middle">${t}</text>`; });
+    const top = v.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 3);
+    out.innerHTML = g + `</svg><div class="kpis">${top.map((t, k) => `<span>${k + 1}. <b>${N[t[1]]}</b> (${fmt(t[0], 2)})</span>`).join('')}</div>`;
+  });
+};
+
+/* 8. Series de tiempo */
+W.ts = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('t', 'Tendencia', -1, 1, .05, .3)}${sl('a', 'Amplitud estacional', 0, 10, .5, 4)}${sl('p', 'Periodo', 4, 24, 1, 12)}${sl('f', 'φ del AR(1)', -.95, .95, .05, .6)}${sl('s', 'Ruido σ', 0, 5, .25, 1.5)}</div>`, '');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const r = rng(42), n = 120, y = [], e = []; let a = 0;
+    for (let t = 0; t < n; t++) { a = s.f * a + s.s * gauss(r); e.push(a); y.push(10 + s.t * t + s.a * Math.sin(2 * Math.PI * t / s.p) + a); }
+    const m = y.reduce((p, q) => p + q, 0) / n, v = y.reduce((p, q) => p + (q - m) ** 2, 0);
+    const acf = []; for (let k = 1; k <= 24; k++) { let c = 0; for (let t = k; t < n; t++) c += (y[t] - m) * (y[t - k] - m); acf.push([k, c / v]); }
+    const lo = Math.min(...y), hi = Math.max(...y), ci = 1.96 / Math.sqrt(n);
+    const bars = (sx, sy) => acf.map(([k, c]) => `<line x1="${sx(k)}" x2="${sx(k)}" y1="${sy(0)}" y2="${sy(c)}" stroke="var(--ac)" stroke-width="7"/>`).join('');
+    out.innerHTML = `<div class="wgrid2"><div>${plot({x0: 0, x1: n, y0: Math.floor(lo - 1), y1: Math.ceil(hi + 1), lines: [{pts: y.map((q, t) => [t, q]), c: 'var(--ac)', w: 2}, {pts: y.map((_, t) => [t, 10 + s.t * t]), c: 'var(--c2)', dash: '6 4', w: 2}], xl: 'Tiempo t', yl: 'yₜ', leg: [['Serie', 'var(--ac)'], ['Tendencia', 'var(--c2)']], w: 460, dy: 0})}</div><div>${plot({x0: 0, x1: 25, y0: -1, y1: 1, extra: bars, hl: [[ci, 'var(--bad)'], [-ci, 'var(--bad)'], [0, 'var(--mut)']], xl: 'Rezago k', yl: 'ACF', w: 380, dy: 1})}</div></div>
+      <p class="wnote">${Math.abs(s.t) > .1 ? 'Con tendencia la ACF decae muy lento: la serie no es estacionaria → diferenciar (d = 1). ' : ''}${s.a > 1 ? `La estacionalidad produce picos en la ACF cada ${s.p} rezagos → considerar SARIMA. ` : ''}Bandas rojas: ±1,96/√n.</p>`;
+  });
+};
+
+/* 9. MapReduce: conteo de palabras */
+W.mapreduce = h => {
+  h.innerHTML = `<div class="fld wide"><span class="cl">Texto de entrada (cada línea = un bloque en un nodo distinto)</span><textarea rows="4" class="mrt">datos grandes datos rápidos
+spark procesa datos en memoria
+hadoop guarda datos en bloques</textarea></div><div class="wout"></div>`;
+  const ta = $('.mrt', h), out = $('.wout', h);
+  const run = () => {
+    const lines = ta.value.split('\n').filter(l => l.trim()).slice(0, 5);
+    const maps = lines.map(l => l.toLowerCase().split(/[^a-záéíóúñü0-9]+/).filter(Boolean).map(w => [w, 1]));
+    const sh = {}; maps.flat().forEach(([w]) => { sh[w] = (sh[w] || 0) + 1; });
+    const keys = Object.keys(sh).sort((a, b) => sh[b] - sh[a] || a.localeCompare(b));
+    const col = (t, c, body) => `<div class="mrc"><div class="mrh" style="--g:${c}">${t}</div>${body}</div>`;
+    out.innerHTML = `<div class="mrg">${col('1 · Split (HDFS)', 'var(--c5)', lines.map((l, i) => `<div class="mri"><small>nodo ${i + 1}</small>${esc(l)}</div>`).join(''))}${col('2 · Map → (clave, 1)', 'var(--c1)', maps.map((m, i) => `<div class="mri"><small>nodo ${i + 1}</small>${m.map(p => `<span class="kv">${esc(p[0])},1</span>`).join(' ')}</div>`).join(''))}${col('3 · Shuffle (agrupar por clave)', 'var(--c2)', keys.map(k => `<div class="mri"><span class="kv">${esc(k)}</span> → [${Array(sh[k]).fill(1).join(',')}]</div>`).join(''))}${col('4 · Reduce (sumar)', 'var(--c3)', keys.map(k => `<div class="mri"><b>${esc(k)}</b> <span class="bar" style="width:${sh[k] * 26}px"></span> ${sh[k]}</div>`).join(''))}</div><p class="wnote">Cada fase corre en paralelo en muchos nodos; solo el shuffle mueve datos por la red. Edite el texto para ver el flujo.</p>`;
+  };
+  ta.addEventListener('input', run); run();
+};
+
+/* 10. Casos de aplicación × técnicas */
+W.cases = h => {
+  const T = ['Deep Learning', 'Clasificación', 'Clustering', 'NLP', 'Series de tiempo', 'Big Data', 'Minería de procesos', 'Anomalías'];
+  const K = [['Reconocimiento visual', [0, 1]], ['Minería de procesos', [6, 5]], ['Educación', [1, 2, 4]], ['Plataformas industriales', [5, 4]], ['Fraude en transacciones', [1, 7, 5]], ['Documentos médicos', [3, 0]], ['Retail: segmentación', [2, 5]], ['Fenómenos naturales', [4, 0, 7]]];
+  let s = `<div class="cmx"><table><thead><tr><th>Caso</th>${T.map(t => `<th><span>${t}</span></th>`).join('')}</tr></thead><tbody>`;
+  K.forEach(k => s += `<tr><th>${k[0]}</th>${T.map((_, j) => `<td>${k[1].includes(j) ? `<i style="--o:${k[1][0] === j ? 1 : .55}"></i>` : ''}</td>`).join('')}</tr>`);
+  h.innerHTML = s + `</tbody></table></div><p class="wnote">Matriz de casos del curso vs. técnicas que movilizan. Círculo intenso: técnica principal; tenue: técnica de apoyo.</p>`;
+};
+
+/* 11. Línea de tiempo legal */
+W.law = h => {
+  const L = [[1970, 'Ley 17.336', 'Propiedad intelectual (derecho de autor, incluye software).', 'var(--c5)'], [1993, 'Ley 19.223', 'Primera ley de delitos informáticos.', 'var(--c4)'], [1999, 'Ley 19.628', 'Protección de la vida privada y datos personales.', 'var(--c1)'], [2002, 'Ley 19.799', 'Documentos y firma electrónica.', 'var(--c5)'], [2017, 'PNCS', 'Primera Política Nacional de Ciberseguridad.', 'var(--c3)'], [2020, 'Ley 21.220', 'Teletrabajo y trabajo a distancia.', 'var(--c5)'], [2021, 'PNIA', 'Política Nacional de Inteligencia Artificial (actualizada 2024).', 'var(--c3)'], [2022, 'Ley 21.459', 'Nueva ley de delitos informáticos (Convenio de Budapest).', 'var(--c4)'], [2023, 'Ley 21.521', 'Ley Fintec: criptoactivos y servicios financieros tecnológicos.', 'var(--c2)'], [2024, 'Ley 21.663', 'Ley Marco de Ciberseguridad; crea la ANCI.', 'var(--c3)'], [2024.9, 'Ley 21.719', 'Reforma integral de protección de datos; crea la Agencia.', 'var(--c1)'], [2026.9, 'Ley 21.855', 'Posterga la vigencia de la Ley 21.719 al 15-10-2027.', 'var(--c1)']];
+  const x = y => 30 + (y - 1968) / (2028 - 1968) * 700;
+  let s = `<svg class="wplot" viewBox="0 0 760 210"><line x1="20" x2="740" y1="110" y2="110" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
+  L.forEach((l, i) => { const up = i % 2 === 0, X = x(l[0]); s += `<g class="lw" data-i="${i}" tabindex="0"><line x1="${X}" x2="${X}" y1="110" y2="${up ? 60 - (i % 4) * 8 : 160 + (i % 4) * 8}" stroke="${l[3]}" stroke-width="2"/><circle cx="${X}" cy="110" r="7" fill="${l[3]}" stroke="var(--panel)" stroke-width="2"/><text class="tk" x="${X}" y="${up ? 52 - (i % 4) * 8 : 176 + (i % 4) * 8}" text-anchor="middle" font-weight="700">${l[1]}</text></g>`; });
+  [1970, 1990, 2010, 2026].forEach(y => s += `<text class="tk" x="${x(y)}" y="128" text-anchor="middle" opacity=".6">${y}</text>`);
+  h.innerHTML = s + `</svg><div class="dinfo panel note"><h3>Marco normativo chileno</h3><p>Pulse un hito para ver su alcance.</p></div><p class="wnote">Colores: azul = datos personales · verde = políticas y ciberseguridad · naranjo = delitos · amarillo = fintech.</p>`;
+  $$('.lw', h).forEach(g => { const f = () => { const l = L[g.dataset.i]; $$('.lw', h).forEach(z => z.classList.toggle('on', z === g)); $('.dinfo', h).innerHTML = `<h3>${l[1]} · ${Math.floor(l[0])}</h3><p>${l[2]}</p>`; }; g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+};
+
+/* 12. GLM: enlace y familia */
+W.glm = h => {
+  h.innerHTML = box('', `<div class="frow"><div class="ctl"><span class="cl">Familia / enlace</span>${segb('f', [['bin', 'Binomial · logit'], ['poi', 'Poisson · log']], 'bin')}</div>${sl('b0', 'β₀ (intercepto)', -4, 4, .1, -1)}${sl('b1', 'β₁ (pendiente)', -2, 2, .05, .8)}</div>`, '');
+  const out = $('.wout', h); const r = rng(11);
+  const X = Array.from({length: 60}, () => -4 + 8 * r()), U = X.map(() => r()), G = X.map(() => r());
+  bind(h, s => {
+    const eta = x => s.b0 + s.b1 * x, mu = s.f === 'bin' ? x => 1 / (1 + Math.exp(-eta(x))) : x => Math.exp(eta(x));
+    const c = []; for (let x = -4; x <= 4.001; x += .1) c.push([x, mu(x)]);
+    let pts, ymax;
+    if (s.f === 'bin') { pts = X.map((x, i) => [x, U[i] < mu(x) ? 1 : 0, U[i] < mu(x) ? 'var(--c3)' : 'var(--c4)', 4]); ymax = 1; }
+    else { pts = X.map((x, i) => { const m = Math.min(mu(x), 60); let k = 0, p = Math.exp(-m), F = p; while (G[i] > F && k < 200) { k++; p *= m / k; F += p; } return [x, k, 'var(--c1)', 3.5]; }); ymax = Math.max(5, Math.min(60, Math.max(...pts.map(p => p[1])) * 1.1)); }
+    out.innerHTML = plot({x0: -4, x1: 4, y0: 0, y1: ymax, lines: [{pts: c, c: 'var(--ac)', w: 3}], pts, xl: 'x', yl: s.f === 'bin' ? 'P(y = 1)' : 'E[y] (conteo)', dy: s.f === 'bin' ? 1 : 0}) +
+      `<div class="kpis"><span>Enlace: <b>${s.f === 'bin' ? 'logit(p) = β₀ + β₁x' : 'log(μ) = β₀ + β₁x'}</b></span><span>${s.f === 'bin' ? 'Razón de odds' : 'Razón de tasas'} por unidad de x: <b>exp(β₁) = ${fmt(Math.exp(s.b1), 2)}</b></span></div><p class="wnote">${s.f === 'bin' ? 'La curva logística mantiene la probabilidad entre 0 y 1; los puntos son respuestas 0/1 simuladas.' : 'El enlace log garantiza medias positivas; cada unidad de x multiplica la tasa esperada por exp(β₁).'}</p>`;
+  });
+};
+
+/* 13. Ciclo ágil del proyecto */
+W.agile = h => {
+  const S = [['Requerimientos', 'Definir problema, usuarios, restricciones y métrica de éxito.'], ['Diseño', 'Evaluar alternativas y elegir arquitectura del prototipo.'], ['Construcción', 'Implementar el incremento del sprint (MVP primero).'], ['Experimentación', 'Recolectar datos y probar con usuarios o datos reales.'], ['Análisis', 'Medir resultados contra la métrica definida.'], ['Rediseño', 'Ajustar la solución según lo aprendido y repriorizar el backlog.'], ['Informe y defensa', 'Documentar decisiones, resultados e impacto social; presentar.']];
+  const cx = 200, cy = 150, R = 110; let s = `<svg class="wplot" viewBox="0 0 400 300"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ac)" stroke-width="10" stroke-dasharray="40 30" class="spin"/>`;
+  S.forEach((t, i) => { const a = i / S.length * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); s += `<g class="ag" data-i="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="20" fill="var(--panel)" stroke="var(--ac)" stroke-width="3"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="nt">${i + 1}</text></g>`; });
+  s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" class="nt">Sprint</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" class="tk">1–2 semanas</text></svg>`;
+  h.innerHTML = `<div class="wgrid2"><div>${s}</div><div><div class="dinfo panel note"><h3>Ciclo iterativo del prototipo</h3><p>Pulse una etapa. El ciclo se repite en cada sprint hasta cumplir los criterios de aceptación.</p></div><div class="kanban"></div></div></div>`;
+  const kb = $('.kanban', h), K = ['Por hacer', 'En curso', 'Hecho']; let st = S.map((_, i) => i < 2 ? 2 : i < 3 ? 1 : 0);
+  const drawK = () => { kb.innerHTML = K.map((k, c) => `<div class="kcol"><b>${k}</b>${S.map((t, i) => st[i] === c ? `<button class="kc" data-i="${i}" type="button">${t[0]}</button>` : '').join('')}</div>`).join(''); $$('.kc', kb).forEach(b => b.onclick = () => { st[b.dataset.i] = (st[b.dataset.i] + 1) % 3; drawK(); }); };
+  drawK();
+  $$('.ag', h).forEach(g => { const f = () => { $$('.ag', h).forEach(z => z.classList.toggle('on', z === g)); const t = S[g.dataset.i]; $('.dinfo', h).innerHTML = `<h3>${+g.dataset.i + 1}. ${t[0]}</h3><p>${t[1]}</p>`; }; g.onclick = f; g.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+};
+
+/* 14. Visualización: efectividad de canales */
+W.vis = h => {
+  const D = [['A', 23], ['B', 19], ['C', 21], ['D', 17], ['E', 20]];
+  h.innerHTML = box('', `<div class="ctl"><span class="cl">Mismo dato, distinto canal visual</span>${segb('m', [['pos', 'Posición (barras)'], ['ang', 'Ángulo (torta)'], ['area', 'Área (burbujas)'], ['col', 'Luminosidad']], 'pos')}</div>`, '');
+  const out = $('.wout', h), tot = D.reduce((a, b) => a + b[1], 0), pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c6)'];
+  const rank = [['Posición en escala común', 100], ['Posición no alineada', 88], ['Longitud', 78], ['Ángulo / inclinación', 60], ['Área', 45], ['Profundidad (3D)', 30], ['Luminosidad / saturación', 26], ['Curvatura / volumen', 18]];
+  bind(h, s => {
+    let g = `<svg class="wplot" viewBox="0 0 400 260">`;
+    if (s.m === 'pos') D.forEach((d, i) => g += `<rect x="${40 + i * 70}" y="${230 - d[1] * 9}" width="44" height="${d[1] * 9}" fill="${pal[i]}" rx="3"/><text class="tk" x="${62 + i * 70}" y="250" text-anchor="middle">${d[0]}</text>`);
+    if (s.m === 'ang') { let a = -Math.PI / 2; D.forEach((d, i) => { const b = a + d[1] / tot * 2 * Math.PI; g += `<path d="M200 125L${200 + 105 * Math.cos(a)} ${125 + 105 * Math.sin(a)}A105 105 0 0 1 ${200 + 105 * Math.cos(b)} ${125 + 105 * Math.sin(b)}Z" fill="${pal[i]}" stroke="var(--panel)" stroke-width="2"/><text class="nt" x="${200 + 70 * Math.cos((a + b) / 2)}" y="${130 + 70 * Math.sin((a + b) / 2)}" text-anchor="middle" fill="#fff">${d[0]}</text>`; a = b; }); }
+    if (s.m === 'area') D.forEach((d, i) => g += `<circle cx="${50 + i * 75}" cy="125" r="${Math.sqrt(d[1]) * 7}" fill="${pal[i]}" opacity=".85"/><text class="tk" x="${50 + i * 75}" y="230" text-anchor="middle">${d[0]}</text>`);
+    if (s.m === 'col') D.forEach((d, i) => g += `<rect x="${30 + i * 72}" y="60" width="64" height="120" fill="var(--ac)" opacity="${(d[1] - 14) / 10}" rx="4"/><text class="tk" x="${62 + i * 72}" y="200" text-anchor="middle">${d[0]}</text>`);
+    g += '</svg>';
+    const rk = `<svg class="wplot" viewBox="0 0 400 260">${rank.map((r, i) => `<text class="tk" x="0" y="${24 + i * 29}">${r[0]}</text><rect x="180" y="${12 + i * 29}" width="${r[1] * 2}" height="16" rx="4" fill="var(--ac)" opacity="${.35 + r[1] / 160}"/>`).join('')}</svg>`;
+    out.innerHTML = `<div class="wgrid2"><div>${g}<p class="wnote">Valores: ${D.map(d => d[0] + '=' + d[1]).join(', ')}. ¿Puede ordenar A, C y E sin leer los números?</p></div><div>${rk}<p class="wnote">Ranking de efectividad para datos cuantitativos (adaptado de Munzner/Cleveland–McGill).</p></div></div>`;
+  });
+};
+
+/* 15. NLP: pipeline de preprocesamiento + TF-IDF */
+W.nlp = h => {
+  h.innerHTML = `<div class="fld wide"><span class="cl">Documentos (uno por línea)</span><textarea rows="4" class="nlt">El sensor reporta una falla en la bomba principal.
+La bomba fue reparada y el sensor volvió a reportar normal.
+Reclamo: la factura llegó con un error en el monto.</textarea></div><div class="wout"></div>`;
+  const SW = new Set('el la los las un una unos unas de del y o a en con por para que se fue al lo su sus es son como más'.split(' '));
+  const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const ta = $('.nlt', h), out = $('.wout', h);
+  const run = () => {
+    const docs = ta.value.split('\n').filter(l => l.trim()).slice(0, 5);
+    const tok = docs.map(d => d.split(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9]+/).filter(Boolean));
+    const nrm = tok.map(t => t.map(w => norm(w.toLowerCase())).filter(w => !SW.has(w) && w.length > 1));
+    const df = {}; nrm.forEach(t => new Set(t).forEach(w => df[w] = (df[w] || 0) + 1));
+    const N = docs.length, voc = Object.keys(df).sort();
+    const tf = nrm.map(t => { const c = {}; t.forEach(w => c[w] = (c[w] || 0) + 1); return c; });
+    const W_ = tf.map(c => voc.map(w => (c[w] || 0) * Math.log((1 + N) / (1 + df[w])) + (c[w] ? 0.0 : 0)));
+    const mx = Math.max(...W_.flat(), 1e-9);
+    const step = (n, t, body) => `<div class="nls"><span class="idx">${n}</span><div><b>${t}</b><div>${body}</div></div></div>`;
+    out.innerHTML = step(1, 'Tokenización', tok[0].map(w => `<span class="kv">${esc(w)}</span>`).join(' ')) +
+      step(2, 'Normalización (minúsculas, sin tildes, sin palabras vacías)', nrm[0].map(w => `<span class="kv">${esc(w)}</span>`).join(' ')) +
+      step(3, 'Matriz TF-IDF (más oscuro = más característico del documento)', `<div class="cmx"><table class="tfm"><thead><tr><th></th>${voc.map(w => `<th><span>${esc(w)}</span></th>`).join('')}</tr></thead><tbody>${W_.map((r, i) => `<tr><th>Doc ${i + 1}</th>${r.map(v => `<td style="background:color-mix(in srgb,var(--ac) ${Math.round(v / mx * 85)}%,transparent)">${v ? fmt(v, 2) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`) +
+      `<p class="wnote">Palabras compartidas por todos los documentos reciben IDF bajo; las propias de un documento, alto. Con embeddings, en vez de una columna por palabra se usa un vector denso donde términos similares quedan cerca.</p>`;
+  };
+  ta.addEventListener('input', run); run();
+};
+
+/* 16. Matriz de riesgo + cifrado César */
+W.risk = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('p', 'Probabilidad (1–5)', 1, 5, 1, 3)}${sl('i', 'Impacto (1–5)', 1, 5, 1, 4)}${sl('c', 'Efectividad del control %', 0, 90, 10, 40)}${sl('k', 'Desplazamiento César', 1, 25, 1, 3)}</div>`, '');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const lvl = v => v >= 15 ? ['Crítico', 'var(--bad)'] : v >= 8 ? ['Alto', 'var(--c4)'] : v >= 4 ? ['Medio', 'var(--warn)'] : ['Bajo', 'var(--good)'];
+    const inh = s.p * s.i, res = Math.max(1, Math.round(s.p * (1 - s.c / 100))) * s.i;
+    let g = `<svg class="wplot" viewBox="0 0 330 300">`;
+    for (let p = 1; p <= 5; p++) for (let i = 1; i <= 5; i++) { const v = p * i, [, c] = lvl(v); g += `<rect x="${40 + (i - 1) * 56}" y="${250 - p * 48}" width="54" height="46" rx="5" fill="${c}" opacity="${.25 + (p === s.p && i === s.i ? .7 : 0)}"/><text class="tk" x="${67 + (i - 1) * 56}" y="${280 - p * 48}" text-anchor="middle">${v}</text>`; }
+    const rp = Math.max(1, Math.round(s.p * (1 - s.c / 100)));
+    g += `<circle cx="${67 + (s.i - 1) * 56}" cy="${227 - rp * 48 + 0}" r="9" fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="3 3"/><text class="al2" x="180" y="292" text-anchor="middle">Impacto →</text><text class="al2" transform="translate(14 130) rotate(-90)" text-anchor="middle">Probabilidad →</text></svg>`;
+    const msg = 'ATAQUE AL AMANECER', enc = msg.replace(/[A-Z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 65 + s.k) % 26 + 65));
+    out.innerHTML = `<div class="wgrid2"><div>${g}</div><div><div class="kpis"><span>Riesgo inherente: <b style="color:${lvl(inh)[1]}">${inh} · ${lvl(inh)[0]}</b></span><span>Riesgo residual: <b style="color:${lvl(res)[1]}">${res} · ${lvl(res)[0]}</b></span></div><p class="wnote">Riesgo = probabilidad × impacto. Un control preventivo reduce la probabilidad (círculo punteado = posición residual).</p>
+      <div class="panel note"><h3>Cifrado por sustitución (César, k = ${s.k})</h3><p><code>${msg}</code><br>→ <code><b>${enc}</b></code></p><p class="wnote">Con solo 25 claves posibles, se rompe por fuerza bruta o análisis de frecuencias: por eso se usa AES (2¹²⁸ claves) y criptografía asimétrica.</p></div></div></div>`;
+  }, {p: String, i: String, c: v => v + ' %', k: String});
+};
+
+/* 17. ACP en 2D */
+W.pca = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('r', 'Correlación entre X₁ y X₂', -.95, .95, .05, .7)}${sl('s', 'Razón de escalas σ₂/σ₁', .3, 3, .1, 1)}</div>`, '');
+  const out = $('.wout', h), r0 = rng(5), Z = Array.from({length: 150}, () => [gauss(r0), gauss(r0)]);
+  bind(h, s => {
+    const P = Z.map(([a, b]) => [a, s.s * (s.r * a + Math.sqrt(1 - s.r * s.r) * b)]);
+    const mx = P.reduce((q, p) => q + p[0], 0) / P.length, my = P.reduce((q, p) => q + p[1], 0) / P.length;
+    let a = 0, b = 0, c = 0; P.forEach(([x, y]) => { a += (x - mx) ** 2; b += (x - mx) * (y - my); c += (y - my) ** 2; }); a /= P.length; b /= P.length; c /= P.length;
+    const tr = a + c, det = a * c - b * b, l1 = tr / 2 + Math.sqrt(tr * tr / 4 - det), l2 = tr / 2 - Math.sqrt(tr * tr / 4 - det);
+    const v1 = Math.abs(b) > 1e-9 ? [l1 - c, b] : (a >= c ? [1, 0] : [0, 1]), n1 = Math.hypot(...v1), u = [v1[0] / n1, v1[1] / n1], w = [-u[1], u[0]];
+    const L = 4.5, ext = (sx, sy) => `<line x1="${sx(mx - u[0] * Math.sqrt(l1) * 2.5)}" y1="${sy(my - u[1] * Math.sqrt(l1) * 2.5)}" x2="${sx(mx + u[0] * Math.sqrt(l1) * 2.5)}" y2="${sy(my + u[1] * Math.sqrt(l1) * 2.5)}" stroke="var(--c4)" stroke-width="4" stroke-linecap="round"/><line x1="${sx(mx - w[0] * Math.sqrt(l2) * 2.5)}" y1="${sy(my - w[1] * Math.sqrt(l2) * 2.5)}" x2="${sx(mx + w[0] * Math.sqrt(l2) * 2.5)}" y2="${sy(my + w[1] * Math.sqrt(l2) * 2.5)}" stroke="var(--c3)" stroke-width="4" stroke-linecap="round"/><text class="nt" x="${sx(mx + u[0] * Math.sqrt(l1) * 2.6)}" y="${sy(my + u[1] * Math.sqrt(l1) * 2.6)}" fill="var(--c4)">PC1</text><text class="nt" x="${sx(mx + w[0] * Math.sqrt(l2) * 2.6)}" y="${sy(my + w[1] * Math.sqrt(l2) * 2.6)}" fill="var(--c3)">PC2</text>`;
+    const R = Math.max(L, s.s * 3.5);
+    out.innerHTML = `<div class="wgrid2"><div>${plot({x0: -R, x1: R, y0: -R, y1: R, pts: P.map(p => [p[0], p[1], 'var(--c1)', 2.6]), extra: ext, xl: 'X₁', yl: 'X₂', w: 420, h: 380, dy: 0})}</div><div>${plot({x0: 0, x1: 3, y0: 0, y1: 100, extra: (sx, sy) => [[1, l1], [2, l2]].map(([k, l]) => `<rect x="${sx(k) - 30}" y="${sy(l / tr * 100)}" width="60" height="${sy(0) - sy(l / tr * 100)}" fill="${k === 1 ? 'var(--c4)' : 'var(--c3)'}" rx="4"/><text class="nt" x="${sx(k)}" y="${sy(l / tr * 100) - 6}" text-anchor="middle">${fmt(l / tr * 100, 1)} %</text>`).join(''), fx: x => ['', 'PC1', 'PC2', ''][Math.round(x)] || '', nt: 3, xl: 'Componente', yl: '% varianza', w: 380, dy: 0})}</div></div><p class="wnote">Con correlación alta, PC1 concentra casi toda la varianza y se puede reducir de 2 a 1 dimensión con poca pérdida. Si las escalas difieren mucho (σ₂/σ₁ ≠ 1), la variable de mayor escala domina: conviene estandarizar.</p>`;
+  });
+};
+
+/* 18. Beta-Binomial */
+W.beta = h => {
+  h.innerHTML = box('', `<div class="frow">${sl('a', 'Prior α', .5, 20, .5, 2)}${sl('b', 'Prior β', .5, 20, .5, 2)}${sl('n', 'Ensayos n', 0, 100, 1, 20)}${sl('k', 'Éxitos observados', 0, 100, 1, 14)}</div>`, '');
+  const out = $('.wout', h);
+  const lg = x => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; c.forEach(v => s += v / ++y); return -t + Math.log(2.5066282746310005 * s / x); };
+  const bd = (x, a, b) => x <= 0 || x >= 1 ? 0 : Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - (lg(a) + lg(b) - lg(a + b)));
+  bind(h, s => {
+    const k = Math.min(s.k, s.n), pa = s.a + k, pb = s.b + s.n - k, P = [], Q = [], V = [];
+    for (let x = .005; x < 1; x += .005) { P.push([x, bd(x, s.a, s.b)]); Q.push([x, bd(x, pa, pb)]); V.push([x, bd(x, k + 1, s.n - k + 1)]); }
+    const ym = Math.max(...P.map(p => p[1]), ...Q.map(p => p[1]), ...V.map(p => p[1])) * 1.1;
+    const cdf = []; let acc = 0; Q.forEach(p => { acc += p[1] * .005; cdf.push([p[0], acc]); }); const lo = cdf.find(c => c[1] >= .025)?.[0] ?? 0, hi = cdf.find(c => c[1] >= .975)?.[0] ?? 1;
+    out.innerHTML = plot({x0: 0, x1: 1, y0: 0, y1: Math.min(ym, 30), areas: [{pts: Q.filter(p => p[0] >= lo && p[0] <= hi), c: 'var(--ac)', op: .2}], lines: [{pts: P, c: 'var(--c2)', dash: '6 4'}, {pts: V, c: 'var(--c5)', w: 1.6}, {pts: Q, c: 'var(--ac)', w: 3}], xl: 'θ (probabilidad de éxito)', yl: 'Densidad', dx: 1, dy: 0, leg: [['Prior', 'var(--c2)'], ['Verosimilitud', 'var(--c5)'], ['Posterior', 'var(--ac)']]}) +
+      `<div class="kpis"><span>Posterior: <b>Beta(${fmt(pa, 1)}; ${fmt(pb, 1)})</b></span><span>Media posterior: <b>${fmt(pa / (pa + pb), 3)}</b></span><span>Intervalo creíble 95 %: <b>[${fmt(lo, 2)} ; ${fmt(hi, 2)}]</b></span><span>Estimador clásico k/n: <b>${s.n ? fmt(k / s.n, 3) : '—'}</b></span></div><p class="wnote">Con pocos datos la posterior se parece al prior; con muchos, la verosimilitud domina y el prior pierde influencia.</p>`;
+  }, {a: v => fmt(v, 1), b: v => fmt(v, 1)});
+};
+
+/* 19. Minería de procesos: DFG desde un log */
+W.process = h => {
+  h.innerHTML = `<div class="fld wide"><span class="cl">Log de eventos (caso; actividad) — una traza por línea con actividades separadas por “>”</span><textarea rows="6" class="pml">C1: Registrar > Revisar > Aprobar > Pagar
+C2: Registrar > Revisar > Rechazar
+C3: Registrar > Revisar > Solicitar info > Revisar > Aprobar > Pagar
+C4: Registrar > Aprobar > Pagar
+C5: Registrar > Revisar > Aprobar > Pagar
+C6: Registrar > Revisar > Solicitar info > Revisar > Rechazar</textarea></div><div class="wout"></div>`;
+  const ta = $('.pml', h), out = $('.wout', h);
+  const ref = ['Registrar', 'Revisar', 'Aprobar', 'Pagar'];
+  const run = () => {
+    const tr = ta.value.split('\n').map(l => l.split(':').slice(-1)[0].split('>').map(a => a.trim()).filter(Boolean)).filter(t => t.length);
+    const A = [], E = {}, F = {}; tr.forEach(t => { ['▶', ...t, '■'].forEach((a, i, arr) => { if (!A.includes(a)) A.push(a); F[a] = (F[a] || 0) + 1; if (i) { const k = arr[i - 1] + '→' + a; E[k] = (E[k] || 0) + 1; } }); });
+    const lv = {}; A.forEach(a => lv[a] = a === '▶' ? 0 : 99); for (let it = 0; it < 10; it++) Object.keys(E).forEach(k => { const [x, y] = k.split('→'); if (lv[x] + 1 < lv[y]) lv[y] = lv[x] + 1; });
+    lv['■'] = Math.max(...Object.values(lv).filter(v => v < 99)) + 1;
+    const cols = {}; A.forEach(a => { const l = lv[a] < 99 ? lv[a] : 1; (cols[l] = cols[l] || []).push(a); });
+    const pos = {}; Object.entries(cols).forEach(([l, as]) => as.forEach((a, j) => pos[a] = [60 + l * 130, 140 + (j - (as.length - 1) / 2) * 90]));
+    const Wd = 60 + (lv['■'] + 1) * 130, mxE = Math.max(...Object.values(E));
+    let g = `<svg class="wplot" viewBox="0 0 ${Wd} 300"><defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+    Object.entries(E).forEach(([k, n]) => { const [x, y] = k.split('→'), [x1, y1] = pos[x], [x2, y2] = pos[y]; const back = x2 <= x1, mxp = (x1 + x2) / 2, myp = (y1 + y2) / 2 + (back ? 60 : 0);
+      g += `<path d="M${x1} ${y1} Q${mxp} ${back ? myp + 30 : myp} ${x2 - (back ? 0 : 44)} ${y2}" fill="none" stroke="${back ? 'var(--c4)' : 'var(--mut)'}" stroke-width="${1 + n / mxE * 5}" stroke-opacity=".7" marker-end="url(#ar3)"/><text class="tk" x="${mxp}" y="${(back ? myp + 22 : myp) - 4}" text-anchor="middle">${n}</text>`; });
+    A.forEach(a => { const [x, y] = pos[a]; g += a === '▶' || a === '■' ? `<circle cx="${x}" cy="${y}" r="14" fill="${a === '▶' ? 'var(--good)' : 'var(--bad)'}"/>` : `<rect x="${x - 44}" y="${y - 18}" width="88" height="36" rx="8" fill="color-mix(in srgb,var(--ac) 14%,var(--panel))" stroke="var(--ac)" stroke-width="${1 + F[a] / tr.length * 1.5}"/><text class="nt" x="${x}" y="${y + 4}" text-anchor="middle" font-size="11">${esc(a)}</text>`; });
+    const conf = tr.filter(t => t.join('>') === ref.join('>')).length;
+    const vars = {}; tr.forEach(t => vars[t.join(' › ')] = (vars[t.join(' › ')] || 0) + 1);
+    out.innerHTML = `<div class="cmx">${g}</svg></div><div class="kpis"><span>Casos: <b>${tr.length}</b></span><span>Variantes: <b>${Object.keys(vars).length}</b></span><span>Conformes al modelo Registrar › Revisar › Aprobar › Pagar: <b>${conf} de ${tr.length}</b></span></div><p class="wnote">Grafo de seguimiento directo (DFG): el grosor indica frecuencia; las flechas naranjas son retrocesos (retrabajo). Edite el log para descubrir otro proceso.</p>`;
+  };
+  ta.addEventListener('input', run); run();
+};
+
+/* 20. Recomendador: filtrado colaborativo usuario-usuario */
+W.recsys = h => {
+  const U = ['Ana', 'Beto', 'Caro', 'Dani', 'Eli'], I = ['Matrix', 'Titanic', 'Alien', 'Amélie', 'Interstellar', 'Notting Hill'];
+  const R = [[5, 1, 4, 0, 5, 0], [4, 0, 5, 1, 4, 1], [1, 5, 0, 5, 0, 4], [0, 4, 1, 5, 2, 5], [5, 2, 4, 0, 0, 1]];
+  h.innerHTML = box('', `<div class="ctl"><span class="cl">Usuario activo</span>${segb('u', U.map((u, i) => [i, u]), 0)}</div>`, 'Celdas vacías = no calificado. Predicción = promedio de las notas de los vecinos ponderado por similitud coseno (sobre ítems en común).');
+  const out = $('.wout', h);
+  const cos = (a, b) => { let d = 0, na = 0, nb = 0; a.forEach((x, i) => { if (x && b[i]) { d += x * b[i]; na += x * x; nb += b[i] * b[i]; } }); return na && nb ? d / Math.sqrt(na * nb) : 0; };
+  bind(h, s => {
+    const u = +s.u, sim = R.map((r, i) => i === u ? null : cos(R[u], r));
+    const mean = r => { const v = r.filter(Boolean); return v.reduce((a, b) => a + b, 0) / v.length; };
+    const pred = I.map((_, j) => { if (R[u][j]) return null; let n = 0, d = 0; R.forEach((r, i) => { if (i !== u && r[j] && sim[i] > 0) { n += sim[i] * (r[j] - mean(r)); d += sim[i]; } }); return d ? Math.max(1, Math.min(5, mean(R[u]) + n / d)) : null; });
+    const best = pred.map((p, j) => [p, j]).filter(p => p[0] != null).sort((a, b) => b[0] - a[0])[0];
+    out.innerHTML = `<div class="cmx"><table class="rsm"><thead><tr><th></th>${I.map(i => `<th>${i}</th>`).join('')}<th>Similitud con ${U[u]}</th></tr></thead><tbody>${R.map((r, i) => `<tr class="${i === u ? 'me' : ''}"><th>${U[i]}</th>${r.map((v, j) => `<td>${v ? '★'.repeat(v) : i === u && pred[j] != null ? `<em>${fmt(pred[j], 1)}?</em>` : '·'}</td>`).join('')}<td>${i === u ? '—' : `<span class="bar" style="width:${Math.max(0, sim[i]) * 80}px"></span> ${fmt(sim[i], 2)}`}</td></tr>`).join('')}</tbody></table></div>
+      <div class="kpis"><span>Recomendación para ${U[u]}: <b>${best ? I[best[1]] + ' (≈ ' + fmt(best[0], 1) + ' ★)' : '—'}</b></span></div>`;
+  });
+};
+
+/* 21. Modelo jerárquico: pooling parcial */
+W.hier = h => {
+  const G = [['Planta A', 3, 9.8], ['Planta B', 25, 7.1], ['Planta C', 6, 4.2], ['Planta D', 40, 6.0], ['Planta E', 2, 11.5], ['Planta F', 15, 5.4], ['Planta G', 8, 8.6]];
+  h.innerHTML = box('', `<div class="frow">${sl('t', 'τ: dispersión entre grupos', .1, 6, .1, 1.2)}${sl('s', 'σ: ruido dentro del grupo', .5, 8, .5, 4)}</div>`, 'Cada fila: media observada de un grupo (●), estimación jerárquica (◆) y media global (línea). n = tamaño de muestra del grupo.');
+  const out = $('.wout', h);
+  bind(h, s => {
+    const tot = G.reduce((a, g) => a + g[1], 0), mu = G.reduce((a, g) => a + g[1] * g[2], 0) / tot;
+    const est = G.map(g => { const w = (g[1] / s.s ** 2) / (g[1] / s.s ** 2 + 1 / s.t ** 2); return [w * g[2] + (1 - w) * mu, 1 - w]; });
+    let g = `<svg class="wplot" viewBox="0 0 640 ${G.length * 36 + 50}">`, x = v => 120 + (v - 2) / 12 * 490;
+    [2, 4, 6, 8, 10, 12, 14].forEach(v => g += `<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="${G.length * 36 + 14}" stroke="var(--line)"/><text class="tk" x="${x(v)}" y="${G.length * 36 + 32}" text-anchor="middle">${v}</text>`);
+    g += `<line x1="${x(mu)}" x2="${x(mu)}" y1="10" y2="${G.length * 36 + 14}" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    G.forEach((gr, i) => { const y = 30 + i * 36; g += `<text class="tk" x="8" y="${y + 4}">${gr[0]} (n=${gr[1]})</text><line x1="${x(gr[2])}" x2="${x(est[i][0])}" y1="${y}" y2="${y}" stroke="var(--mut)" stroke-width="2"/><circle cx="${x(gr[2])}" cy="${y}" r="6" fill="var(--c1)"/><rect x="${x(est[i][0]) - 6}" y="${y - 6}" width="12" height="12" transform="rotate(45 ${x(est[i][0])} ${y})" fill="var(--c4)"/><text class="tk" x="${x(Math.max(gr[2], est[i][0])) + 12}" y="${y + 4}">contracción ${fmt(est[i][1] * 100, 0)} %</text>`; });
+    out.innerHTML = g + `<text class="tk" x="${x(mu)}" y="${G.length * 36 + 46}" text-anchor="middle" fill="var(--c2)">media global ${fmt(mu, 1)}</text></svg><p class="wnote">Factor de contracción = (1/τ²) / (n/σ² + 1/τ²). Con τ pequeño los grupos se parecen (pooling casi completo); con τ grande cada grupo usa su propia media (sin pooling). Los grupos con pocos datos (A, E) son los que más se contraen.</p>`;
+  });
+};
+
+/* 22. Datos faltantes */
+W.missing = h => {
+  h.innerHTML = box('', `<div class="frow"><div class="ctl"><span class="cl">Mecanismo</span>${segb('m', [['mcar', 'MCAR'], ['mar', 'MAR'], ['mnar', 'MNAR']], 'mar')}</div>${sl('p', '% de faltantes en Y', 5, 60, 5, 30)}</div>`, '');
+  const out = $('.wout', h), r = rng(21), n = 200, X = [], Y = [], U = [];
+  for (let i = 0; i < n; i++) { const x = gauss(r); X.push(x); Y.push(50 + 8 * x + 5 * gauss(r)); U.push(r()); }
+  const tm = Y.reduce((a, b) => a + b, 0) / n;
+  bind(h, s => {
+    const sc = s.m === 'mcar' ? U.map(u => u) : s.m === 'mar' ? X.map((x, i) => 1 - (1 / (1 + Math.exp(-2.2 * x))) * .9 - U[i] * .1) : Y.map((y, i) => 1 - (1 / (1 + Math.exp(-(y - 50) / 4))) * .9 - U[i] * .1);
+    const thr = [...sc].sort((a, b) => a - b)[Math.floor(n * s.p / 100)], miss = sc.map(v => v < thr);
+    const obs = Y.filter((_, i) => !miss[i]), cc = obs.reduce((a, b) => a + b, 0) / obs.length;
+    const Xo = X.filter((_, i) => !miss[i]), mx = Xo.reduce((a, b) => a + b, 0) / Xo.length;
+    let sxy = 0, sxx = 0; Xo.forEach((x, k) => { sxy += (x - mx) * (obs[k] - cc); sxx += (x - mx) ** 2; }); const b1 = sxy / sxx, b0 = cc - b1 * mx;
+    const ri = Y.map((y, i) => miss[i] ? b0 + b1 * X[i] : y), rm = ri.reduce((a, b) => a + b, 0) / n;
+    const sdo = Math.sqrt(obs.reduce((a, b) => a + (b - cc) ** 2, 0) / obs.length), sdm = Math.sqrt(obs.reduce((a, b) => a + (b - cc) ** 2, 0) / n), sdt = Math.sqrt(Y.reduce((a, b) => a + (b - tm) ** 2, 0) / n);
+    const bars = [['Verdadera', tm, 'var(--c5)'], ['Casos completos', cc, 'var(--c4)'], ['Imputación media', cc, 'var(--c2)'], ['Imputación regresión', rm, 'var(--c3)']];
+    out.innerHTML = `<div class="wgrid2"><div>${plot({x0: -3, x1: 3, y0: 20, y1: 80, pts: X.map((x, i) => [x, Y[i], miss[i] ? 'transparent' : 'var(--c1)', 3, miss[i] ? 'var(--bad)' : null]), xl: 'X (observada siempre)', yl: 'Y', w: 420, dy: 0})}<p class="wnote">Círculos rojos vacíos: valores de Y que faltan.</p></div><div>${plot({x0: 0, x1: 5, y0: 40, y1: 60, nt: 4, extra: (sx, sy) => bars.map((b, k) => `<rect x="${sx(k + 1) - 26}" y="${sy(b[1])}" width="52" height="${sy(40) - sy(b[1])}" fill="${b[2]}" rx="4"/><text class="nt" x="${sx(k + 1)}" y="${sy(b[1]) - 6}" text-anchor="middle">${fmt(b[1], 1)}</text>`).join('') + `<line x1="${sx(.4)}" x2="${sx(4.6)}" y1="${sy(tm)}" y2="${sy(tm)}" stroke="var(--fg)" stroke-dasharray="4 4"/>`, fx: x => ['', 'Real', 'Completos', 'Media', 'Regresión', ''][Math.round(x)] || '', xl: 'Estimación de la media de Y', yl: 'Media', w: 400, dy: 0})}</div></div>
+      <div class="kpis"><span>Sesgo casos completos: <b>${fmt(cc - tm, 2)}</b></span><span>Sesgo imputación regresión: <b>${fmt(rm - tm, 2)}</b></span><span>DE real ${fmt(sdt, 1)} · imputación media ${fmt(sdm, 1)} <small>(subestimada)</small></span></div>
+      <p class="wnote">${s.m === 'mcar' ? 'MCAR: los casos completos no se sesgan, solo pierden precisión.' : s.m === 'mar' ? 'MAR: la falta depende de X; los casos completos se sesgan, pero imputar con X (regresión, imputación múltiple) corrige casi todo el sesgo.' : 'MNAR: la falta depende del propio Y; ningún método basado solo en lo observado elimina el sesgo → análisis de sensibilidad.'}</p>`;
+  });
+};
+
+/* ===== Página Aprende IA ===== */
+const PK = 'aprende-ia-v1';
+const ld = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
+const sv = o => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) { } };
+let PR = ld(), VIEW = (() => { try { return localStorage.getItem(PK + '-v') || 'fam'; } catch (e) { return 'fam'; } })();
+const byId = id => C.find(c => c.id === id);
+const famOf = id => FAM.find(f => f.id === id);
+const done = c => (PR[c.id] || []).length;
+const pct = c => Math.round(done(c) / c.units.length * 100);
+const totU = () => C.reduce((a, c) => a + c.units.length, 0), totD = () => C.reduce((a, c) => a + done(c), 0);
+const min = c => Math.max(10, Math.round(c.units.reduce((a, u) => a + (u.x.length + u.k.join(' ').length) / 900 * 4, 0) + 8));
+const robot = cls => `<svg class="robot ${cls || ''}" viewBox="0 0 48 48" aria-hidden="true"><use href="#robot"/></svg>`;
+
+function card(c) {
+  const f = famOf(c.fam), p = pct(c);
+  return `<a class="aic" href="#aprende/${c.id}" style="--g:${f.g}"><span class="aic-h"><span class="aic-s">${c.id}</span><span class="aic-c ${c.car === 'MÍNIMO' ? 'min' : ''}">${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'}</span></span><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min · B${c.bim}</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
+}
+function listView() {
+  let body = '';
+  if (VIEW === 'fam') body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
+  else body = MALLA.map(m => `<section class="aig"><h3 class="aig-h"><span>${m.b <= 4 ? 'Primer' : 'Segundo'} año · Bimestre ${m.b}</span><span class="cnt">${m.c.length}</span></h3><div class="aigrid">${m.c.map(x => { const c = byId(x[0]); return c ? card(c) : `<div class="aic off"><span class="aic-h"><span class="aic-s">${x[0]}</span><span class="aic-c min">${x[3]}</span></span><b>${esc(x[1])}</b><span class="aic-m">Sin programa en el documento recibido</span></div>`; }).join('')}</div></section>`).join('');
+  const P = Math.round(totD() / totU() * 100);
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · Magíster en Ciencia de Datos e IA (PUC)</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
+    <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${C.filter(c => c.car === 'MÍNIMO').length}</b><span>cursos mínimos</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
+    <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="fam" class="${VIEW === 'fam' ? 'on' : ''}">Por área</button><button type="button" data-v="bim" class="${VIEW === 'bim' ? 'on' : ''}">Por bimestre</button></div><input id="aiQ" type="search" placeholder="Buscar curso, sigla o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
+    <div id="aiList">${body}</div>
+    <details class="panel note"><summary>Notas sobre el documento fuente</summary><div class="revb"><ul><li>El índice declara 18 programas, pero el documento detalla 22.</li><li>INF3571 (programa) aparece como INF3570 en la malla.</li><li>EPG4005 Métodos Bayesianos es Mínimo en la malla y Optativo en el programa.</li><li>Los 7 cursos de 1.<sup>er</sup> y 2.º bimestre (y INF3841) no tienen programa en el documento: se muestran en la vista por bimestre sin contenido.</li><li>Ley 21.719: su vigencia fue postergada al 15-10-2027 por la Ley 21.855 (nov. 2026); el contenido lo refleja.</li></ul></div></details>`;
+}
+function evBar(ev) {
+  const pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
+  return `<div class="evb">${ev.map((e, i) => `<span style="flex:${e[1]};background:${pal[i]}" title="${esc(e[0])}: ${e[1]} %"><b>${e[1]} %</b></span>`).join('')}</div><div class="legend">${ev.map((e, i) => `<span><i class="lg" style="background:${pal[i]}"></i>${esc(e[0])}</span>`).join('')}</div>`;
+}
+function courseView(c) {
+  const f = famOf(c.fam), i = C.indexOf(c), prev = C[i - 1], next = C[i + 1], d = PR[c.id] || [];
+  const unit = (u, k) => `<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
+    <div class="revb"><p class="aiu-x">${u.x}</p><h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
+  return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>
+   <header class="mh"><p class="eyebrow">${c.id} · ${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'} · Créditos: ${c.cred} · ${c.fac}</p><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
+    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">${c.tipo}</span><span class="pill">Bimestre ${c.bim} · ${c.dia}${c.grupo ? ' · Grupo ' + c.grupo : ''}</span><span class="pill">Programa: ${c.fecha}</span>${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>${c.nota ? `<p class="small ai-nota"><b class="warn">Nota:</b> ${c.nota}</p>` : ''}</header>
+   <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo ideas clave</span></label></div>
+    <ol class="ai-steps">${c.units.map((u, k) => `<li><button type="button" class="${d.includes(k) ? 'ok' : ''}" data-go="${k}"><span>${k + 1}</span>${esc(u.t)}</button></li>`).join('')}</ol>
+    <div class="ai-prog"><i style="width:${pct(c)}%"></i></div><p class="small mut">${d.length} de ${c.units.length} unidades aprendidas</p></section>
+   <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
+   <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
+   <section class="panel"><h3>Resultados de aprendizaje</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
+   <section class="panel"><h3>Metodología y evaluación</h3><p>${esc(c.met)}</p>${evBar(c.ev)}</section>
+   <section class="panel ai-quiz"><h3>Autoevaluación</h3>${c.q.map((q, k) => `<div class="aiq" data-q="${k}"><p><b>${k + 1}.</b> ${esc(q.p)}</p><div class="aiq-o">${q.o.map((o, j) => `<button type="button" class="btn sm ghost" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aiq-e" hidden></p></div>`).join('')}</section>
+   <section class="panel ai-bib"><h3>Bibliografía</h3><h4>Mínima</h4><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h4>Complementaria</h4><ul>${c.bib.comp.map(b => `<li>${esc(b)}</li>`).join('')}</ul><p class="small mut">Fuente: Programas de Cursos — Ciencia de Datos e Inteligencia Artificial, Pontificia Universidad Católica de Chile. El desarrollo explicativo es material de estudio complementario.</p></section>
+   <nav class="ai-pn">${prev ? `<a class="btn" href="#aprende/${prev.id}">‹ ${esc(prev.nombre)}</a>` : '<span></span>'}${next ? `<a class="btn pri" href="#aprende/${next.id}">${esc(next.nombre)} ›</a>` : ''}</nav>`;
+}
+function wireCourse(root, c) {
+  try { W[c.w]($('.ai-w', root)); } catch (e) { $('.ai-w', root).innerHTML = `<div class="empty">No se pudo dibujar el visual.</div>`; }
+  const mark = k => { const d = PR[c.id] = PR[c.id] || []; const i = d.indexOf(k); if (i < 0) d.push(k); else d.splice(i, 1); sv(PR);
+    const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
+    $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
+  $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
+  const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; u.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  $$('.aiu-n', root).forEach(b => b.onclick = () => { const k = +b.dataset.u; if (!(PR[c.id] || []).includes(k)) mark(k); $(`.aiu[data-u="${k}"]`, root).open = false; open(k + 1); });
+  $$('[data-go]', root).forEach(b => b.onclick = () => open(+b.dataset.go));
+  $('#aiKey', root).onchange = e => { root.classList.toggle('ai-key', e.target.checked); if (e.target.checked) $$('.aiu', root).forEach(u => u.open = true); };
+  $$('.aiq', root).forEach(q => { const Q = c.q[+q.dataset.q]; $$('.aiq-o button', q).forEach(b => b.onclick = () => { const ok = +b.dataset.j === Q.c; $$('.aiq-o button', q).forEach(x => { x.classList.remove('good', 'bad'); if (+x.dataset.j === Q.c && ok) x.classList.add('good'); }); b.classList.add(ok ? 'good' : 'bad'); const e = $('.aiq-e', q); e.hidden = false; e.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Correcto.' : 'Revise de nuevo.'}</b> ${ok ? esc(Q.e) : 'Pista: vuelva a la unidad relacionada y lea las ideas clave.'}`; }); });
+}
+function wireList(root) {
+  $$('#aiView button', root).forEach(b => b.onclick = () => { VIEW = b.dataset.v; try { localStorage.setItem(PK + '-v', VIEW); } catch (e) { } render('aprende'); });
+  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.querySelector('.aic-s').textContent); const extra = c ? c.units.map(u => u.t + ' ' + u.x).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
+  $('#aiReset', root).onclick = () => { if (!totD()) return; PR = {}; sv(PR); render('aprende'); };
+}
+function render(id) {
+  const root = document.getElementById('aprende'); if (!root) return;
+  const c = byId(id.split('/')[1] || '');
+  root.classList.remove('ai-key');
+  root.innerHTML = c ? courseView(c) : listView();
+  if (c) { wireCourse(root, c); document.title = `${c.nombre} · Aprende IA`; } else { wireList(root); document.title = 'Aprende IA'; }
+}
+window.renderAprende = render;
+window.aprendeTitle = id => { const c = byId(id.split('/')[1] || ''); return c ? c.nombre + ' · Aprende IA' : 'Aprende IA'; };
+
+})();
+</script>
 <script>
 /* ===== Internacionalización: idioma, catálogo EN y función de traducción ===== */
 const LANG = (() => { try { const v = localStorage.getItem('lang'); if (v === 'en' || v === 'es') return v; } catch (e) { } return 'es'; })();
@@ -3632,12 +4661,12 @@ function ensureMounted(id) {
 }
 function show(id) {
   current = id; $$('.page').forEach(p => p.hidden = true);
-  $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq';
+  $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq'; const isAI = id === 'aprende' || id.startsWith('aprende/'); $('#aprende').hidden = !isAI; const aib = $('#aiBtn'); if (aib) aib.classList.toggle('on', isAI); if (isAI && window.renderAprende) window.renderAprende(id);
   if (id === 'inicio' || id === 'bloques' || id === 'arq') { if (id === 'bloques') renderPanel(); if (id === 'arq') buildArq(); } else if (id === 'informe') { renderReportList(); renderPreview(); } else if (modById(id)) { const pg = ensureMounted(id); pg.el.hidden = false; }
   $$('#nav a').forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (window.navReveal) navReveal();
-  $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`;
+  $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`; if (/^aprende/.test(id) && window.aprendeTitle) document.title = `${window.aprendeTitle(id)} · ${PROFILE.producto}`;
 }
-function route() { navSync(); let id = (location.hash || '#inicio').slice(1); if (id === 'scada') { id = 'bloques'; history.replaceState(null, '', '#bloques'); } show(id === 'inicio' || id === 'informe' || id === 'bloques' || id === 'arq' || modById(id) ? id : 'inicio'); }
+function route() { navSync(); let id = (location.hash || '#inicio').slice(1); if (id === 'scada') { id = 'bloques'; history.replaceState(null, '', '#bloques'); } show(id === 'inicio' || id === 'informe' || id === 'bloques' || id === 'arq' || id === 'aprende' || id.startsWith('aprende/') || modById(id) ? id : 'inicio'); }
 
 /* ---------- inicio ---------- */
 function buildHome() {
