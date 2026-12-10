@@ -1478,7 +1478,7 @@ function courseView(c) {
    <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
    <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
    <section class="panel"><h3>Resultados de aprendizaje</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
-   <section class="panel"><h3>Metodología y evaluación</h3><p>${esc(c.met)}</p>${evBar(c.ev)}</section>
+   
    <section class="panel ai-quiz"><h3>Autoevaluación</h3>${c.q.map((q, k) => `<div class="aiq" data-q="${k}"><p><b>${k + 1}.</b> ${esc(q.p)}</p><div class="aiq-o">${q.o.map((o, j) => `<button type="button" class="btn sm ghost" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aiq-e" hidden></p></div>`).join('')}</section>
    <section class="panel ai-bib"><h3>Bibliografía</h3><h4>Mínima</h4><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h4>Complementaria</h4><ul>${c.bib.comp.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
