@@ -765,7 +765,7 @@ C.push({
  ra:['Distinguir elementos de datos relacionados con Big Data en su entorno.','Analizar la necesidad de un plan de infraestructura de Big Data en una organización.','Diferenciar un sistema de datos tradicional de uno de Big Data.','Diseñar un sistema de información para grandes volúmenes de datos.','Aplicar bases de arquitectura y modelos de programación para grandes volúmenes.','Proponer soluciones con herramientas de Big Data.','Describir problemas éticos y de privacidad en el manejo de datos.'],
  met:'Clases expositivas; talleres prácticos de laboratorio.',
  ev:[['Controles',30],['Actividades prácticas en laboratorio',30],['Proyecto',40]],
- bib:{min:['Este curso no requiere bibliografía mínima.'],comp:['Owens, Femiano, Lentz. Hadoop Real World Solutions Cookbook. Packt, 2013.','Documentación oficial de Apache Hadoop y Apache Spark.']},
+ bib:{min:['Sin bibliografía asignada en el programa.'],comp:['Owens, Femiano, Lentz. Hadoop Real World Solutions Cookbook. Packt, 2013.','Documentación oficial de Apache Hadoop y Apache Spark.']},
  q:[{p:'En MapReduce, ¿qué ocurre entre map y reduce?',o:['Compilación','Shuffle: agrupar pares por clave','Replicación de bloques','Entrenamiento'],c:1,e:'El shuffle envía todos los valores de una misma clave al mismo reducer.'},
     {p:'¿Por qué Spark es más rápido que MapReduce en algoritmos iterativos?',o:['Usa discos más rápidos','Mantiene datos en memoria entre etapas','No distribuye datos','Usa SQL'],c:1,e:'MapReduce escribe a disco entre trabajos; Spark reutiliza datos en memoria.'}]
 });
@@ -838,7 +838,7 @@ C.push({
  ra:['Construir un prototipo de solución a un problema de análisis de datos.','Elaborar informes técnicos con problema, alternativas, diseño e impacto.','Definir requerimientos y restricciones del problema.','Comunicar eficazmente resultados con lenguaje técnico adecuado.','Usar requerimientos y restricciones para desarrollar software evaluando diseños alternativos.','Identificar y describir el potencial impacto social de la solución.'],
  met:'Clases expositivas y prácticas; aprendizaje basado en proyectos; presentaciones de estudiantes.',
  ev:[['Informes escritos',50],['Presentaciones orales',50]],
- bib:{min:['No hay bibliografía mínima.'],comp:['Harvey, G. Writing with Sources. 1995.','Sáez, C. Manual para elaborar documentos en Ingeniería UC: Evitando el Plagio. 2008.']},
+ bib:{min:['Sin bibliografía asignada en el programa.'],comp:['Harvey, G. Writing with Sources. 1995.','Sáez, C. Manual para elaborar documentos en Ingeniería UC: Evitando el Plagio. 2008.']},
  q:[{p:'¿Qué es un MVP?',o:['Un informe final','La versión mínima que permite validar la hipótesis con usuarios','Un modelo estadístico','Un diagrama de Gantt'],c:1,e:'El producto mínimo viable busca aprender rápido con el menor esfuerzo.'},
     {p:'En un informe técnico, los resultados deben…',o:['Mezclarse con opiniones','Presentarse con unidades, incertidumbre y figuras con leyenda','Ir solo en anexos','Omitir comparaciones'],c:1,e:'La trazabilidad y claridad de los resultados es central.'}]
 });
@@ -1454,7 +1454,7 @@ function listView() {
   let body = '';
   body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
-  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
     <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
@@ -1477,10 +1477,10 @@ function courseView(c) {
     <div class="ai-prog"><i style="width:${pct(c)}%"></i></div><p class="small mut">${d.length} de ${c.units.length} unidades aprendidas</p></section>
    <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
    <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
-   <section class="panel"><h3>Resultados de aprendizaje</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
+   <section class="panel"><h3>Objetivo del curso</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
    
    <section class="panel ai-quiz"><h3>Autoevaluación</h3>${c.q.map((q, k) => `<div class="aiq" data-q="${k}"><p><b>${k + 1}.</b> ${esc(q.p)}</p><div class="aiq-o">${q.o.map((o, j) => `<button type="button" class="btn sm ghost" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aiq-e" hidden></p></div>`).join('')}</section>
-   <section class="panel ai-bib"><h3>Bibliografía</h3><h4>Mínima</h4><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h4>Complementaria</h4><ul>${c.bib.comp.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
+   <section class="panel ai-bib"><h3>Bibliografía</h3><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
 }
 function wireCourse(root, c) {
