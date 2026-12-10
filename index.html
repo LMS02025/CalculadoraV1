@@ -514,7 +514,18 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .aiq-o .btn.bad{background:var(--bad);color:#fff;--sh:color-mix(in srgb,var(--bad) 55%,#000)}
 #aprende .good{color:var(--good)}#aprende .bad{color:var(--bad)}#aprende .warn{color:var(--warn)}
 #aprende .ai-bib ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:.9rem}
-#aprende .ai-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+#aprende .ai-pn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:6px 0 22px}
+#aprende .ai-pn.ai-top{margin:0 0 16px}
+#aprende .ai-pos{font:700 .8rem var(--mono);color:var(--mut);padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#aprende .ai-nb{--sh:color-mix(in srgb,var(--ac) 55%,#000);display:flex;align-items:center;gap:12px;min-width:0;padding:12px 16px;border-radius:12px;text-decoration:none;color:var(--acfg);border:1px solid var(--sh);background:linear-gradient(180deg,color-mix(in srgb,#fff 24%,var(--ac)),var(--ac) 60%,color-mix(in srgb,#000 12%,var(--ac)));box-shadow:0 5px 0 var(--sh),0 10px 16px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .16s cubic-bezier(.2,.8,.3,1.4),box-shadow .2s;margin-bottom:5px}
+#aprende .ai-nb.prev{justify-self:start}#aprende .ai-nb.next{justify-self:end;text-align:right}
+#aprende .ai-nb:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--sh),0 14px 20px -6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#aprende .ai-nb:active{transform:translateY(5px);box-shadow:0 0 0 var(--sh),inset 0 2px 4px rgba(0,0,0,.25)}
+#aprende .ai-nb>span:not(.ai-ar){display:flex;flex-direction:column;min-width:0}
+#aprende .ai-nb small{font:700 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+#aprende .ai-nb b{font:700 .98rem/1.2 var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
+#aprende .ai-ar{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);font:700 1.5rem/1 var(--sans)}
+@media (max-width:640px){#aprende .ai-pn{grid-template-columns:1fr 1fr}#aprende .ai-pos{display:none}#aprende .ai-nb{padding:10px 12px}#aprende .ai-nb b{font-size:.85rem;white-space:normal}#aprende .ai-ar{width:28px;height:28px;font-size:1.2rem}}
 #aprende .small{font-size:.8rem}#aprende .mut{color:var(--mut)}
 /* visuales */
 #aprende .ai-w{min-width:0}
@@ -1446,7 +1457,7 @@ function listView() {
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${C.filter(c => c.car === 'MÍNIMO').length}</b><span>cursos mínimos</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
     <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="fam" class="${VIEW === 'fam' ? 'on' : ''}">Por área</button><button type="button" data-v="bim" class="${VIEW === 'bim' ? 'on' : ''}">Por bimestre</button></div><input id="aiQ" type="search" placeholder="Buscar curso, sigla o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
-    <details class="panel note"><summary>Notas sobre el documento fuente</summary><div class="revb"><ul><li>El índice declara 18 programas, pero el documento detalla 22.</li><li>INF3571 (programa) aparece como INF3570 en la malla.</li><li>EPG4005 Métodos Bayesianos es Mínimo en la malla y Optativo en el programa.</li><li>Los 7 cursos de 1.<sup>er</sup> y 2.º bimestre (y INF3841) no tienen programa en el documento: se muestran en la vista por bimestre sin contenido.</li><li>Ley 21.719: su vigencia fue postergada al 15-10-2027 por la Ley 21.855 (nov. 2026); el contenido lo refleja.</li></ul></div></details>`;
+    `;
 }
 function evBar(ev) {
   const pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
@@ -1456,8 +1467,9 @@ function courseView(c) {
   const f = famOf(c.fam), i = C.indexOf(c), prev = C[i - 1], next = C[i + 1], d = PR[c.id] || [];
   const unit = (u, k) => `<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
     <div class="revb"><p class="aiu-x">${u.x}</p><h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
-  return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>
-   <header class="mh"><p class="eyebrow">${c.id} · ${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'} · Créditos: ${c.cred} · ${c.fac}</p><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
+  const pn = w => `<div class="ai-pn ${w}" role="navigation" aria-label="Cursos anterior y siguiente">${prev ? `<a class="ai-nb prev" href="#aprende/${prev.id}"><span class="ai-ar">‹</span><span><small>Retroceder</small><b>${esc(prev.nombre)}</b></span></a>` : '<span></span>'}<span class="ai-pos">${i + 1} / ${C.length}</span>${next ? `<a class="ai-nb next" href="#aprende/${next.id}"><span><small>Avanzar</small><b>${esc(next.nombre)}</b></span><span class="ai-ar">›</span></a>` : '<span></span>'}</div>`;
+  return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>${pn('ai-top')}
+   <header class="mh"><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
     <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">${c.tipo}</span><span class="pill">Bimestre ${c.bim} · ${c.dia}${c.grupo ? ' · Grupo ' + c.grupo : ''}</span><span class="pill">Programa: ${c.fecha}</span>${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>${c.nota ? `<p class="small ai-nota"><b class="warn">Nota:</b> ${c.nota}</p>` : ''}</header>
    <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo ideas clave</span></label></div>
     <ol class="ai-steps">${c.units.map((u, k) => `<li><button type="button" class="${d.includes(k) ? 'ok' : ''}" data-go="${k}"><span>${k + 1}</span>${esc(u.t)}</button></li>`).join('')}</ol>
@@ -1467,8 +1479,8 @@ function courseView(c) {
    <section class="panel"><h3>Resultados de aprendizaje</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
    <section class="panel"><h3>Metodología y evaluación</h3><p>${esc(c.met)}</p>${evBar(c.ev)}</section>
    <section class="panel ai-quiz"><h3>Autoevaluación</h3>${c.q.map((q, k) => `<div class="aiq" data-q="${k}"><p><b>${k + 1}.</b> ${esc(q.p)}</p><div class="aiq-o">${q.o.map((o, j) => `<button type="button" class="btn sm ghost" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aiq-e" hidden></p></div>`).join('')}</section>
-   <section class="panel ai-bib"><h3>Bibliografía</h3><h4>Mínima</h4><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h4>Complementaria</h4><ul>${c.bib.comp.map(b => `<li>${esc(b)}</li>`).join('')}</ul><p class="small mut">Fuente: Programas de Cursos — Ciencia de Datos e Inteligencia Artificial, Pontificia Universidad Católica de Chile. El desarrollo explicativo es material de estudio complementario.</p></section>
-   <nav class="ai-pn">${prev ? `<a class="btn" href="#aprende/${prev.id}">‹ ${esc(prev.nombre)}</a>` : '<span></span>'}${next ? `<a class="btn pri" href="#aprende/${next.id}">${esc(next.nombre)} ›</a>` : ''}</nav>`;
+   <section class="panel ai-bib"><h3>Bibliografía</h3><h4>Mínima</h4><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul><h4>Complementaria</h4><ul>${c.bib.comp.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
+   ${pn('ai-bot')}`;
 }
 function wireCourse(root, c) {
   try { W[c.w]($('.ai-w', root)); } catch (e) { $('.ai-w', root).innerHTML = `<div class="empty">No se pudo dibujar el visual.</div>`; }
