@@ -1446,15 +1446,15 @@ const robot = cls => `<svg class="robot ${cls || ''}" viewBox="0 0 48 48" aria-h
 
 function card(c) {
   const f = famOf(c.fam), p = pct(c);
-  return `<a class="aic" href="#aprende/${c.id}" style="--g:${f.g}"><span class="aic-h"><span class="aic-s">${c.id}</span><span class="aic-c ${c.car === 'MÍNIMO' ? 'min' : ''}">${c.car === 'MÍNIMO' ? 'Mínimo' : 'Optativo'}</span></span><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
+  return `<a class="aic" href="#aprende/${c.id}" data-id="${c.id}" style="--g:${f.g}"><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
 }
 function listView() {
   let body = '';
   body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
   return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · Magíster en Ciencia de Datos e IA (PUC)</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
-    <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${C.filter(c => c.car === 'MÍNIMO').length}</b><span>cursos mínimos</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
-    <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso, sigla o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
+    <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
+    <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
     `;
 }
@@ -1494,7 +1494,7 @@ function wireCourse(root, c) {
   $$('.aiq', root).forEach(q => { const Q = c.q[+q.dataset.q]; $$('.aiq-o button', q).forEach(b => b.onclick = () => { const ok = +b.dataset.j === Q.c; $$('.aiq-o button', q).forEach(x => { x.classList.remove('good', 'bad'); if (+x.dataset.j === Q.c && ok) x.classList.add('good'); }); b.classList.add(ok ? 'good' : 'bad'); const e = $('.aiq-e', q); e.hidden = false; e.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Correcto.' : 'Revise de nuevo.'}</b> ${ok ? esc(Q.e) : 'Pista: vuelva a la unidad relacionada y lea las ideas clave.'}`; }); });
 }
 function wireList(root) {
-  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.querySelector('.aic-s').textContent); const extra = c ? c.units.map(u => u.t + ' ' + u.x).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
+  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? c.units.map(u => u.t + ' ' + u.x).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
   $('#aiReset', root).onclick = () => { if (!totD()) return; PR = {}; sv(PR); render('aprende'); };
 }
 function render(id) {
