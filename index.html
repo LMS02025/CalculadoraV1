@@ -1454,7 +1454,7 @@ function listView() {
   let body = '';
   body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
-  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · Magíster en Ciencia de Datos e IA (PUC)</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El programa de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
     <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
