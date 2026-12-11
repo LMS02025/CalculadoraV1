@@ -581,6 +581,11 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+#aprende .ai-ra{list-style:none;padding:0;gap:10px}
+#aprende .ai-ra li{padding:10px 12px 10px 14px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:0 9px 9px 0;background:var(--bg)}
+#aprende .ai-rt{display:block;font-weight:600}
+#aprende .ai-rex{display:block;margin-top:6px;padding:7px 10px;border-radius:7px;font-size:.9rem;background:color-mix(in srgb,var(--good) 9%,var(--panel));border:1px dashed color-mix(in srgb,var(--good) 40%,var(--line))}
+#aprende .ai-rex b{color:var(--good)}
 .top>.btn,.top>a.btn,.top>button{flex-shrink:0}.top .brand{min-width:0;flex-shrink:1}
 @media (max-width:1500px){.top .btn.sm{padding-left:8px;padding-right:8px;font-size:.76rem}.top{gap:6px}}
 @media (max-width:1440px) and (min-width:701px){.tb .tl{display:none}.tb button{min-width:34px}}
@@ -2026,6 +2031,120 @@ SIM.EPG4008 = h => sim(h, {
   status: (S, st) => `Imputaciones <b>${S.E.length}/${st.m}</b> · faltantes <b>${S.miss.filter(Boolean).length}</b> de ${S.n}`
 });
 
+const RAX = {
+ INF3812:[
+  'Explicar por qué una red con una capa oculta y activación ReLU puede separar datos en forma de anillo, algo que una regresión logística no logra.',
+  'Elegir una CNN para clasificar fotos de defectos en soldaduras y una red recurrente para predecir el consumo eléctrico hora a hora.',
+  'Entrenar en PyTorch una red con 50 000 imágenes por lotes de 64, en GPU, usando 20 % de los datos para validar y detener el entrenamiento cuando la pérdida de validación deja de bajar.',
+  'Para lecturas de 8 sensores cada segundo, combinar capas convolucionales 1D (patrones locales) con una capa densa final que indique “operación normal” o “falla”.'],
+ EPG4003:[
+  'Explicar por qué en un diagnóstico de fallas, al confirmar que el motor está caliente, cambia la probabilidad de que la causa sea la carga y no el ventilador.',
+  'Construir una red bayesiana con nodos Vibración, Temperatura y Falla de rodamiento, y estimar sus tablas de probabilidad con el historial de mantención.',
+  'Adaptar la red anterior a otra planta con pocos registros usando priors Dirichlet aprendidos en la planta original.'],
+ INF3851:[
+  'Mostrar que si cada área define “cliente activo” de forma distinta, los informes de ventas no cuadran y la discusión se vuelve política, no técnica.',
+  'Describir quién es dueño de los datos de clientes (gerencia comercial), quién los custodia (TI) y quién vela por su calidad (data steward).',
+  'Comparar un modelo centralizado (una oficina de datos define todo) con uno federado (cada dominio gobierna sus datos con estándares comunes).',
+  'Vincular la política de clasificación de datos con los controles de acceso de seguridad y con los requisitos de la ley de protección de datos.',
+  'Analizar un programa que fracasó por empezar con la compra de una herramienta de catálogo sin definir responsables ni prioridades.',
+  'Antes de usar datos de geolocalización de clientes para un modelo, verificar que la finalidad sea compatible con la autorizada y minimizar los campos usados.'],
+ INF3813:[
+  'Distinguir que un autoencoder sirve para detectar anomalías en señales de vibración y que una GAN sirve para generar imágenes sintéticas de defectos poco frecuentes.',
+  'Entrenar un autoencoder en PyTorch con datos de operación normal y fijar el umbral de alerta en el percentil 99 del error de reconstrucción.',
+  'Combinar una CNN que extrae rasgos de cada cuadro de video con una LSTM que analiza la secuencia, para reconocer maniobras inseguras.'],
+ IMT3870:[
+  'Describir un clúster de 16 nodos con 64 núcleos y 2 GPU cada uno, unidos por InfiniBand, y explicar por qué el tráfico entre nodos es más lento que dentro de un nodo.',
+  'Calcular con la ley de Amdahl que, si el 5 % del código es secuencial, con 64 núcleos el speedup máximo es de alrededor de 15×.',
+  'Paralelizar con OpenMP un bucle que procesa 10 millones de registros y con MPI repartir una simulación por zonas entre 8 nodos.',
+  'Repartir con Dask la limpieza de 200 archivos de sensores entre los núcleos disponibles y entrenar un modelo en GPU.'],
+ EPG4007:[
+  'Interpretar que una confiabilidad R(1 000 h) = 0,90 significa que el 90 % de las bombas debería operar sin falla durante 1 000 horas.',
+  'Reconocer que, si se ignoran las bombas que siguen funcionando al cierre del estudio (datos censurados), la vida media estimada queda subestimada.',
+  'Elegir Weibull cuando se necesita extrapolar la vida B10, o Kaplan–Meier cuando no se quiere suponer una distribución.',
+  'Evaluar un modelo de Cox que predice qué equipos fallarán primero con el índice de concordancia (C-index): 0,5 es azar y 1 es orden perfecto.'],
+ INF3801:[
+  'Medir la centralidad de intermediación en una red de cuentas para identificar qué usuarios conectan comunidades que de otro modo no se comunican.',
+  'Usar el concepto de homofilia para explicar por qué un mensaje circula dentro de un grupo afín y no llega a otros grupos, y comprobarlo con detección de comunidades.'],
+ EPG4004:[
+  'Usar la ACF de la demanda eléctrica para descubrir un ciclo de 24 horas y otro de 7 días antes de elegir el modelo.',
+  'Distinguir que una serie con tendencia requiere diferenciar (ARIMA con d = 1) y que una con picos cada 12 meses requiere un componente estacional (SARIMA).',
+  'Simular 1 000 trayectorias de retornos con un modelo GARCH para estimar la pérdida máxima esperada con 95 % de confianza (VaR).'],
+ INF3862:[
+  'Reconocer que 2 TB diarios de registros de sensores de una flota de camiones (volumen, velocidad y variedad) son un problema de Big Data.',
+  'Justificar un clúster cuando los informes nocturnos ya demoran 10 horas y los datos crecen 40 % al año.',
+  'Contrastar una base de datos relacional de un sistema de ventas (transacciones, esquema fijo) con un data lake que guarda registros, imágenes y texto sin esquema previo.',
+  'Diseñar el flujo: sensores → cola de mensajes → almacenamiento HDFS/Parquet → procesamiento con Spark → panel de indicadores.',
+  'Escribir un trabajo MapReduce o Spark que cuente alarmas por equipo y por hora sobre un año de registros.',
+  'Proponer Spark Streaming para detectar en minutos transacciones anómalas en lugar de esperar el proceso nocturno.',
+  'Detectar que cruzar datos de ubicación con compras puede revelar hábitos de personas identificables y aplicar seudonimización.'],
+ INF3821:[
+  'Identificar cómo una empresa de retail redujo quiebres de stock usando pronósticos de demanda por tienda y producto.',
+  'Reconocer que la revisión manual de 5 000 reclamos mensuales puede apoyarse con un clasificador de texto que los derive al área correcta.'],
+ INF3571:[
+  'Evaluar qué obligaciones de la Ley 21.663 aplican a una empresa sanitaria: gestión de riesgos, reporte de incidentes en plazos breves y designación de un delegado de ciberseguridad.',
+  'Analizar cómo la digitalización de trámites aumenta el valor de los datos personales y, con ello, el impacto de una filtración.',
+  'Detectar que un sistema de videovigilancia en una planta requiere informar a las personas, limitar la finalidad y fijar un plazo de conservación de las grabaciones.'],
+ EPG4006:[
+  'Notar que “días de licencia” es un conteo (Poisson) y “aprobó o no aprobó” es binario (binomial), por lo que no conviene modelar ambos con regresión lineal.',
+  'Ajustar una regresión logística para estimar la probabilidad de que un cliente abandone el servicio según su antigüedad y número de reclamos.',
+  'Reconocer que un GLM es interpretable (exp(β) es una razón de odds) pero no captura interacciones complejas sin que se las especifique.',
+  'Evaluar el modelo de abandono con la curva ROC (AUC), la devianza residual y un gráfico de calibración de probabilidades predichas vs. observadas.'],
+ INF3823:[
+  'Problema: “los operadores revisan 300 alarmas por turno y pierden las críticas”. Meta: reducir a 50 las alarmas a revisar sin perder ninguna crítica. Arquitectura: SCADA → filtro y priorización → panel.',
+  'Sprint 1: ingesta y panel básico; sprint 2: reglas de priorización; sprint 3: modelo de clasificación; cada sprint termina con una demostración a los operadores.',
+  'Comparar con datos de un mes: el prototipo reduce las alarmas a 60 por turno y detecta 100 % de las críticas; los operadores piden agrupar las alarmas por equipo.',
+  'Redactar un informe de 10 páginas que compare tres alternativas (reglas fijas, modelo supervisado y solución comercial) con una matriz ponderada y recomiende un piloto.',
+  'Presentar en 10 minutos con una demostración en vivo y escribir “la priorización redujo las alarmas en 80 % (de 300 a 60 por turno)” en lugar de “se redujo mucho”.'],
+ INF3842:[
+  'Elegir un gráfico de líneas para mostrar la producción mensual de 3 plantas, y no un gráfico de torta, porque la tarea es comparar tendencias.',
+  'Evaluar un panel para gerencia: si debe leerse en 5 segundos, mostrar 3 indicadores grandes con su meta en vez de 20 gráficos pequeños.',
+  'Hacer un primer boceto rápido en una herramienta de alto nivel (planilla o BI) y la versión interactiva final con una librería de bajo nivel como D3.',
+  'Explicar en una presentación por qué se eligió un mapa de calor y qué patrón debe buscar quien lo mira.'],
+ INF3820:[
+  'Reconocer que “la bomba no anda” y “equipo de bombeo fuera de servicio” significan lo mismo aunque no compartan palabras.',
+  'Clasificar correos de clientes por tipo de reclamo, extraer números de pedido, comparar contratos similares y generar un resumen de cada caso.',
+  'Detectar que, si dos personas etiquetan de forma distinta el 20 % de los reclamos, el modelo no podrá superar ese nivel de acuerdo.',
+  'Comparar un clasificador TF-IDF + regresión logística (rápido y explicable) con un modelo Transformer ajustado (más preciso, más costoso).'],
+ INF3250:[
+  'Explicar la tríada CIA con un caso: un ransomware afecta la disponibilidad de los sistemas y, si además publica los datos, también su confidencialidad.',
+  'Distinguir la vulnerabilidad (servidor sin parche), la amenaza (explotación remota), el riesgo (probabilidad × impacto) y el control (parcheo y segmentación).',
+  'Usar un escáner de vulnerabilidades, un firewall con segmentación y autenticación multifactor para reducir riesgos concretos.',
+  'Valorar que la certificación ISO/IEC 27001 obliga a gestionar riesgos de forma sistemática y a revisarlos con auditorías periódicas.',
+  'Para proteger datos de clientes: cifrar en reposo y en tránsito (confidencialidad), usar firmas o hashes (integridad) y respaldos probados (disponibilidad).'],
+ EPG4009:[
+  'Explicar por qué 12 indicadores de calidad de agua medidos en conjunto contienen información redundante porque están correlacionados.',
+  'Reconocer que, si una variable está en miligramos y otra en kilogramos, el ACP sin estandarizar estará dominado por la de mayor escala.',
+  'Resumir 12 indicadores en 2 componentes principales que explican el 85 % de la varianza y graficar las estaciones de monitoreo en ese plano.',
+  'Elegir k-means cuando los grupos son compactos y de tamaño parecido, y clustering jerárquico cuando interesa ver cómo se anidan los grupos.',
+  'Comparar soluciones con k = 3, 4 y 5 grupos usando el coeficiente de silueta y quedarse con la que lo maximiza.'],
+ EPG4005:[
+  'Combinar la experiencia previa (“la tasa de falla suele estar cerca de 2 %”) con los datos de 200 equipos para obtener una distribución actualizada de la tasa.',
+  'Reconocer que, con un prior demasiado informativo, 10 datos nuevos casi no cambian la conclusión, y hacer un análisis de sensibilidad al prior.',
+  'Ajustar una regresión bayesiana del consumo de energía según la temperatura y entregar un intervalo creíble del 95 % para el consumo de mañana.'],
+ INF3803:[
+  'Explicar que con solo tres columnas (caso, actividad y fecha-hora) se puede reconstruir el flujo real de un proceso de compras.',
+  'Reconocer que el algoritmo Alpha falla ante registros con ruido o actividades repetidas, mientras que Inductive Miner garantiza un modelo bien formado.',
+  'Extraer del ERP las solicitudes de compra, aprobaciones y órdenes con sus fechas, y unificar los identificadores en un registro de eventos.',
+  'Descubrir que el 30 % de las órdenes vuelve a “Revisión” y que esos casos tardan el doble que el resto.',
+  'Proponer aprobar en forma automática las compras de bajo monto, porque concentran el 60 % de los casos y casi nunca se rechazan.',
+  'Cargar el registro en una herramienta como ProM o PM4Py, filtrar las variantes más frecuentes y animar el flujo para mostrar los cuellos de botella.'],
+ INF3863:[
+  'Distinguir el filtrado colaborativo (“personas como usted compraron…”) de la recomendación basada en contenido (“productos con características similares”).',
+  'Notar que el filtrado colaborativo no puede recomendar un producto recién lanzado (arranque en frío), mientras que el basado en contenido sí.',
+  'Implementar el cálculo de similitud entre usuarios y la predicción de calificaciones para una tienda con 10 000 productos.',
+  'Decidir que, sin tráfico real, se evaluará con datos históricos separados por fecha, y que luego se hará una prueba A/B en línea.',
+  'Reportar precisión@10, nDCG y cobertura del catálogo: un modelo exacto que recomienda solo los 50 productos más vendidos aporta poco.',
+  'Detectar que recomendar según el historial de compras puede revelar información sensible, como un tratamiento médico, y excluir esas categorías.'],
+ EPG4011:[
+  'Estimar el rendimiento de 30 plantas, algunas con pocos datos, “tomando prestada” información del promedio general para no exagerar sus resultados extremos.',
+  'Modelar el número de fallas por planta con una distribución de Poisson y efectos aleatorios por planta en lugar de suponer errores normales.',
+  'Agrupar perfiles de consumo eléctrico sin fijar de antemano cuántos grupos existen, usando una mezcla con proceso de Dirichlet.'],
+ EPG4008:[
+  'Notar que, si en una encuesta los ingresos altos no se informan, el promedio de los casos completos subestima el ingreso real.',
+  'Aplicar imputación múltiple (MICE) con 20 imputaciones para estimar la relación entre temperatura y consumo cuando faltan lecturas de sensores.',
+  'Reconocer que la imputación múltiple funciona bien si la falta depende de variables observadas (MAR), y que si depende del valor faltante (MNAR) se requiere un análisis de sensibilidad.']
+};
+
 /* ===== Página Aprende IA ===== */
 const PK = 'aprende-ia-v1';
 const ld = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
@@ -2048,7 +2167,7 @@ function listView() {
   let body = '';
   body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
-  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, una simulación animada, ideas clave, autoevaluación y bibliografía. Abierto a cualquier persona con interés en aprender, en un entorno didáctico, interactivo y simplificado. Elija un curso y avance a su ritmo.</p>
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, una simulación animada, ideas clave, objetivos con ejemplos y bibliografía. Abierto a cualquier persona con interés en aprender, en un entorno didáctico, interactivo y simplificado. Elija un curso y avance a su ritmo.</p>
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
     <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
@@ -2072,9 +2191,8 @@ function courseView(c) {
    <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
    <section class="panel ai-sim"><div class="ch"><h3>Simulación</h3><span class="sp"></span><span class="pill">animada</span></div><div class="ai-s"></div></section>
    <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
-   <section class="panel"><h3>Objetivo del curso</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
+   <section class="panel"><h3>Objetivo del curso</h3><ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul></section>
    
-   <section class="panel ai-quiz"><h3>Autoevaluación</h3>${c.q.map((q, k) => `<div class="aiq" data-q="${k}"><p><b>${k + 1}.</b> ${esc(q.p)}</p><div class="aiq-o">${q.o.map((o, j) => `<button type="button" class="btn sm ghost" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aiq-e" hidden></p></div>`).join('')}</section>
    <section class="panel ai-bib"><h3>Bibliografía</h3><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
 }
@@ -2090,7 +2208,6 @@ function wireCourse(root, c) {
   $$('.aiu-n', root).forEach(b => b.onclick = () => { const k = +b.dataset.u; if (!(PR[c.id] || []).includes(k)) mark(k); $(`.aiu[data-u="${k}"]`, root).open = false; open(k + 1); });
   $$('[data-go]', root).forEach(b => b.onclick = () => open(+b.dataset.go));
   $('#aiKey', root).onchange = e => { root.classList.toggle('ai-key', e.target.checked); if (e.target.checked) $$('.aiu', root).forEach(u => u.open = true); };
-  $$('.aiq', root).forEach(q => { const Q = c.q[+q.dataset.q]; $$('.aiq-o button', q).forEach(b => b.onclick = () => { const ok = +b.dataset.j === Q.c; $$('.aiq-o button', q).forEach(x => { x.classList.remove('good', 'bad'); if (+x.dataset.j === Q.c && ok) x.classList.add('good'); }); b.classList.add(ok ? 'good' : 'bad'); const e = $('.aiq-e', q); e.hidden = false; e.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Correcto.' : 'Revise de nuevo.'}</b> ${ok ? esc(Q.e) : 'Pista: vuelva a la unidad relacionada y lea las ideas clave.'}`; }); });
 }
 function wireList(root) {
   $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? (c.id + ' ' + c.units.map(u => u.t + ' ' + u.x).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
