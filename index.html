@@ -581,6 +581,25 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+.top>.btn,.top>a.btn,.top>button{flex-shrink:0}.top .brand{min-width:0;flex-shrink:1}
+@media (max-width:1500px){.top .btn.sm{padding-left:8px;padding-right:8px;font-size:.76rem}.top{gap:6px}}
+@media (max-width:1440px) and (min-width:701px){.tb .tl{display:none}.tb button{min-width:34px}}
+@media (max-width:1360px) and (min-width:1241px){#sndBtn{display:none}}
+#aprende .ai-parte{font:800 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin:18px 0 10px;padding:8px 12px;border-left:4px solid var(--ac);background:var(--soft);border-radius:0 8px 8px 0}
+#aprende .ai-pasos{margin:4px 0 8px;padding-left:0;list-style:none;counter-reset:ps;display:grid;gap:7px}
+#aprende .ai-pasos li{counter-increment:ps;position:relative;padding:7px 10px 7px 42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.92rem}
+#aprende .ai-pasos li::before{content:counter(ps);position:absolute;left:9px;top:7px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--ac);color:var(--acfg);font:700 .72rem var(--mono)}
+#aprende .ai-ej{margin:10px 0;padding:10px 12px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--ac) 45%,var(--line));background:color-mix(in srgb,var(--ac) 5%,var(--panel))}
+#aprende .ai-ej h4{margin-top:0!important}
+#aprende .ai-ej pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 var(--mono);overflow-x:auto}
+#aprende .ai-tb{border-collapse:collapse;font-size:.85rem;width:100%}
+#aprende .ai-tb th,#aprende .ai-tb td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+#aprende .ai-tb th{background:var(--soft)}
+#aprende .ai-chk{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+#aprende .ai-chk label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:.92rem}
+#aprende .ai-chk input{accent-color:var(--good);width:17px;height:17px;margin-top:2px;flex:none}
+#aprende .ai-chk input:checked+span{color:var(--mut);text-decoration:line-through}
+#aprende.ai-key .ai-ej{display:none}
 #aprende .gk{text-transform:none;font-style:normal;font-size:1.15em;letter-spacing:0}
 #aprende .simbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 12px;padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
 #aprende .simbar .btn.on{filter:brightness(1.08)}
@@ -841,16 +860,108 @@ C.push({
     {p:'¿Qué GLM es adecuado para conteos de eventos?',o:['Normal-identidad','Poisson con enlace log','Beta-logit','Gamma-inverso'],c:1,e:'Los conteos son enteros no negativos; Poisson-log es el modelo base.'}]
 });
 C.push({
- id:'INF3823', nombre:'Proyecto Aplicado II', en:'Applied Project II', car:'OPTATIVO', cred:'5', tipo:'Taller', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'apl', bim:6, dia:'Martes', grupo:6, w:'agile',
- desc:'Desarrollo de un proyecto individual que integra experimentación, recolección de datos, análisis de resultados y rediseño de la solución. Se evalúa la implementación de un prototipo previamente diseñado.',
+ id:'INF3823', nombre:'Arquitectura Técnica aplicada', en:'Applied Technical Architecture', car:'OPTATIVO', cred:'5', fam:'apl', bim:6, dia:'Martes', grupo:6, w:'agile',
+ desc:'Cómo llevar una idea de análisis de datos a un prototipo funcional con metodologías ágiles, y cómo documentarla en un informe técnico claro, verificable y útil para decidir.',
  units:[
-  {t:'Desarrollo del prototipo con metodologías ágiles', x:'El prototipo se construye en <b>iteraciones cortas</b> (sprints) que entregan incrementos funcionales. Cada ciclo planifica, construye, prueba con datos reales y retroalimenta el diseño. Un <b>backlog</b> priorizado ordena el trabajo y un tablero visual (Kanban) muestra el avance.', k:['Producto mínimo viable (MVP).','Historias de usuario y criterios de aceptación.','Experimentos y métricas de éxito definidas antes de construir.']},
-  {t:'Preparación de informes técnicos', x:'Un informe técnico comunica problema, requerimientos, alternativas evaluadas, diseño implementado, resultados e impacto. Debe tener estructura clara, lenguaje preciso, figuras con leyenda y citas correctas para evitar plagio.', k:['Estructura: resumen, introducción, método, resultados, discusión, conclusiones.','Una idea por párrafo; cifras con unidad e incertidumbre.','Referencias consistentes.']}
+  {parte:'Parte 1 · Desarrollo del prototipo con metodologías ágiles', t:'Definir el problema, los requerimientos y la arquitectura inicial',
+   x:'Todo prototipo parte de un problema bien delimitado. Antes de escribir código se acuerda <b>para quién</b> se construye, <b>qué decisión o tarea</b> mejora y <b>cómo se medirá el éxito</b>. Con eso se dibuja una primera arquitectura de bloques: suficiente para empezar, no definitiva.',
+   pasos:['Redacte el enunciado del problema en una frase: <i>[usuario] necesita [capacidad] para [resultado], hoy lo hace con [situación actual]</i>.','Liste requerimientos funcionales (qué hace) y no funcionales (rendimiento, seguridad, disponibilidad, costo).','Identifique restricciones: datos disponibles, plazos, presupuesto, normativa, tecnología obligada.','Defina la métrica de éxito y su umbral, por ejemplo: “reducir el tiempo de revisión de 4 h a 1 h”.','Dibuje el diagrama de bloques: fuentes de datos → ingesta → procesamiento → modelo → interfaz, con sus conexiones.','Registre cada decisión importante en un ADR (registro de decisión de arquitectura) de media página.'],
+   ejt:'Plantilla de ADR (registro de decisión)', ej:`<pre>ADR-003  Almacenamiento de series de sensores
+Estado:      Aceptada (2026-03-12)
+Contexto:    10 000 lecturas/min; consultas por rango de tiempo.
+Opciones:    (a) PostgreSQL  (b) TimescaleDB  (c) archivos Parquet
+Decisión:    (b) TimescaleDB
+Motivo:      consultas por tiempo 8× más rápidas en la prueba; SQL estándar.
+Consecuencia: requiere extensión en el servidor; respaldo diario.</pre>`,
+   k:['Problema, usuario y métrica de éxito antes que tecnología.','Requerimientos no funcionales definen la arquitectura tanto como los funcionales.','Las decisiones se documentan con contexto, alternativas y consecuencias.']},
+  {t:'Construir y priorizar el backlog',
+   x:'El <b>backlog</b> es la lista ordenada de todo lo que el prototipo podría hacer. Cada elemento se escribe como una <b>historia de usuario</b> con criterios de aceptación verificables, se estima su esfuerzo y se prioriza por valor. Arriba quedan las historias que más reducen la incertidumbre del proyecto.',
+   pasos:['Escriba historias con el formato: <i>Como [rol], quiero [acción], para [beneficio]</i>.','Agregue a cada historia 2–4 criterios de aceptación en formato Dado / Cuando / Entonces.','Estime el esfuerzo en puntos relativos (1, 2, 3, 5, 8) comparando historias entre sí.','Priorice con MoSCoW: Must (imprescindible), Should, Could y Won’t (esta vez no).','Divida toda historia mayor a 8 puntos en historias más pequeñas.','Acuerde la Definición de Terminado (DoD): código revisado, pruebas pasadas, documentado y demostrable.'],
+   ejt:'Ejemplo de historia de usuario', ej:`<pre>H-07  Alerta de anomalía en bomba        Prioridad: Must   Estimación: 5 pts
+Como operador de planta,
+quiero recibir una alerta cuando la vibración de una bomba sea anómala,
+para intervenir antes de una falla.
+
+Criterios de aceptación
+  Dado un registro de vibración con puntaje de anomalía &gt; 0,8
+  Cuando el sistema procesa el lote de los últimos 5 minutos
+  Entonces se muestra una alerta con equipo, hora y valor en menos de 60 s.</pre>`,
+   k:['Una historia describe valor para alguien, no una tarea técnica.','Sin criterios de aceptación no se puede decir que algo está terminado.','Priorizar es decidir qué no se hará ahora.']},
+  {t:'Planificar y ejecutar sprints',
+   x:'El trabajo avanza en <b>sprints</b> de duración fija (1 a 2 semanas). Cada sprint tiene un objetivo, un subconjunto del backlog y termina con un incremento demostrable. Un tablero visual muestra el flujo y los límites de trabajo en curso evitan empezar mucho y terminar poco.',
+   pasos:['Planificación: defina el objetivo del sprint y tome historias del backlog hasta completar la capacidad (velocidad promedio de sprints anteriores).','Descomponga cada historia en tareas de no más de un día.','Use un tablero Por hacer / En curso / En revisión / Hecho con límite de trabajo en curso (por ejemplo, máximo 2 tareas por persona).','Haga una reunión diaria de 15 minutos: qué avancé, qué haré, qué me bloquea.','Registre la velocidad (puntos terminados por sprint) y actualice el gráfico de avance (burndown).','No agregue trabajo a mitad de sprint: lo nuevo va al backlog.'],
+   ejt:'Calendario de un sprint de 2 semanas', ej:`<table class="ai-tb"><tr><th>Día</th><th>Actividad</th></tr><tr><td>1</td><td>Planificación (2 h): objetivo + historias comprometidas</td></tr><tr><td>1–9</td><td>Desarrollo + reunión diaria de 15 min</td></tr><tr><td>10 (mañana)</td><td>Revisión: demostración del incremento a usuarios</td></tr><tr><td>10 (tarde)</td><td>Retrospectiva: qué mantener, qué mejorar, una acción concreta</td></tr></table>`,
+   k:['Ritmo fijo y predecible: el sprint no se alarga.','Limitar el trabajo en curso acelera la entrega.','La velocidad real, no la deseada, guía la planificación.']},
+  {t:'Construir el MVP con una arquitectura técnica sólida',
+   x:'El <b>producto mínimo viable</b> implementa el camino completo más corto que entrega valor: datos reales que entran, se procesan y producen un resultado visible. Se construye por capas desacopladas y con prácticas que permiten repetir los resultados.',
+   pasos:['Implemente primero un “esqueleto” de extremo a extremo con todas las capas en su versión más simple.','Separe responsabilidades: datos, procesamiento, modelo e interfaz se comunican por interfaces definidas.','Use control de versiones (git) con ramas cortas y revisión de cambios antes de integrar.','Automatice pruebas: unitarias para funciones, de integración para el flujo y de datos (esquema, rangos, nulos).','Fije el entorno (versiones de librerías, contenedor o archivo de dependencias) para que otro pueda ejecutarlo igual.','Guarde configuración y credenciales fuera del código; registre logs y métricas desde el inicio.'],
+   ejt:'Estructura de repositorio recomendada', ej:`<pre>proyecto/
+├── data/          # datos de ejemplo (no sensibles)
+├── src/
+│   ├── ingesta/   # lectura y validación de fuentes
+│   ├── proceso/   # limpieza y transformación
+│   ├── modelo/    # entrenamiento y predicción
+│   └── app/       # interfaz o API
+├── tests/         # pruebas automáticas
+├── docs/adr/      # decisiones de arquitectura
+├── requirements.txt
+└── README.md      # cómo instalar, ejecutar y probar</pre>`,
+   k:['Primero el camino completo, después la sofisticación.','Capas desacopladas permiten cambiar una pieza sin romper el resto.','Reproducibilidad: mismo código + mismos datos + mismo entorno = mismo resultado.']},
+  {t:'Experimentar, medir y validar',
+   x:'Cada incremento se valida con evidencia. Se formula una <b>hipótesis</b>, se diseña el experimento, se mide con métricas técnicas y de uso, y se compara contra una línea base. Los resultados, incluidos los negativos, se registran.',
+   pasos:['Escriba la hipótesis: “Si [cambio], entonces [métrica] mejorará en [magnitud] porque [razón]”.','Defina la línea base: cómo se resuelve hoy o el modelo más simple posible.','Separe datos de entrenamiento, validación y prueba; nunca ajuste con los datos de prueba.','Mida métricas técnicas (exactitud, error, latencia) y de uso (tiempo ahorrado, adopción, satisfacción).','Pruebe con usuarios reales en sesiones cortas y anote observaciones literales.','Registre cada experimento: fecha, versión, parámetros, datos, resultado y conclusión.'],
+   ejt:'Registro de experimento', ej:`<table class="ai-tb"><tr><th>Campo</th><th>Ejemplo</th></tr><tr><td>Hipótesis</td><td>Agregar la temperatura como variable reduce el error del pronóstico en 10 %</td></tr><tr><td>Línea base</td><td>Modelo sin temperatura: MAE = 4,2 kW</td></tr><tr><td>Resultado</td><td>MAE = 3,6 kW (−14 %), validación cruzada de 5 bloques</td></tr><tr><td>Decisión</td><td>Se incorpora la variable en la versión 0.4</td></tr></table>`,
+   k:['Sin línea base no hay mejora demostrable.','Métricas técnicas y métricas de valor van juntas.','Un experimento fallido bien registrado también es avance.']},
+  {t:'Revisar, retroalimentar y rediseñar',
+   x:'Al cierre de cada sprint se muestra el incremento a los usuarios (<b>revisión</b>) y el equipo analiza su forma de trabajar (<b>retrospectiva</b>). Con lo aprendido se decide: perseverar, ajustar o cambiar de enfoque (pivotar), y se repriorizan el backlog y la deuda técnica.',
+   pasos:['Demuestre funcionalidades terminadas, no diapositivas: el usuario usa el prototipo.','Recoja la retroalimentación como nuevas historias o ajustes a las existentes.','En la retrospectiva identifique una mejora concreta con responsable para el próximo sprint.','Evalúe la métrica de éxito: ¿se acerca al umbral definido en el paso 1?','Decida perseverar, ajustar o pivotar y regístrelo en un ADR.','Reserve parte de la capacidad (por ejemplo, 15–20 %) para pagar deuda técnica.'],
+   k:['La retroalimentación temprana es más barata que la corrección tardía.','Pivotar es una decisión basada en datos, no un fracaso.','La deuda técnica no pagada reduce la velocidad futura.']},
+  {parte:'Parte 2 · Preparación de informes técnicos', t:'Planificar el informe: audiencia, propósito y mensaje',
+   x:'Un informe técnico existe para que alguien <b>entienda y decida</b>. Antes de redactar se define quién lo leerá, qué debe saber o decidir al terminar y cuál es el mensaje central. Con eso se arma un esqueleto de títulos y se escribe a partir de él.',
+   pasos:['Identifique a los lectores (gerencia, equipo técnico, cliente, regulador) y qué saben del tema.','Escriba el propósito: “Este informe permite a [lector] decidir/entender [asunto]”.','Resuma el mensaje central en una o dos frases; todo el informe debe sostenerlo.','Arme el esqueleto con los títulos de la estructura estándar y anote bajo cada uno las ideas y evidencias.','Reúna figuras, tablas y datos antes de redactar el texto.','Fije la extensión y el formato que pide quien recibe el informe.'],
+   ejt:'Ficha de planificación', ej:`<pre>Lectores:        Jefatura de operaciones y equipo de TI
+Propósito:       Decidir si el prototipo pasa a piloto en dos plantas
+Mensaje central: El detector reduce en 60 % las fallas no anticipadas
+                 con 3 falsas alarmas por semana; se recomienda piloto
+                 de 3 meses con un costo estimado de 12 MM$.
+Extensión:       10 páginas + anexos</pre>`,
+   k:['Escriba para un lector concreto, no para “todos”.','El mensaje central va al inicio, no escondido al final.','Esqueleto primero, redacción después.']},
+  {t:'Estructura del informe técnico',
+   x:'La estructura estándar ordena la información para que el lector encuentre rápido lo que necesita. Cada sección responde una pregunta: ¿qué problema?, ¿qué se pedía?, ¿qué alternativas había?, ¿qué se construyó?, ¿qué resultó?, ¿qué impacto tiene?, ¿qué se recomienda?',
+   pasos:['<b>Resumen ejecutivo</b> (½ página): problema, solución, resultado principal y recomendación.','<b>Introducción y problema</b>: contexto, situación actual y objetivo.','<b>Requerimientos y restricciones</b>: funcionales, no funcionales y límites del proyecto.','<b>Alternativas evaluadas</b>: opciones consideradas comparadas con una matriz de decisión ponderada.','<b>Diseño y arquitectura</b>: diagrama de bloques, componentes, datos y decisiones (ADR).','<b>Implementación y pruebas</b>: qué se construyó, cómo se verificó.','<b>Resultados</b>: métricas frente a la línea base y la meta, con incertidumbre.','<b>Impacto y riesgos</b>: efectos sociales, económicos, éticos y de seguridad; limitaciones.','<b>Conclusiones y recomendaciones</b>; <b>referencias</b>; <b>anexos</b>.'],
+   ejt:'Matriz de decisión ponderada (ejemplo)', ej:`<table class="ai-tb"><tr><th>Criterio</th><th>Peso</th><th>Opción A: nube</th><th>Opción B: servidor local</th></tr><tr><td>Costo a 3 años</td><td>30 %</td><td>3</td><td>4</td></tr><tr><td>Escalabilidad</td><td>25 %</td><td>5</td><td>2</td></tr><tr><td>Seguridad / normativa</td><td>25 %</td><td>3</td><td>5</td></tr><tr><td>Tiempo de puesta en marcha</td><td>20 %</td><td>5</td><td>3</td></tr><tr><th>Puntaje ponderado</th><th></th><th>3,90</th><th>3,55</th></tr></table><p class="small mut">Puntajes de 1 a 5. Puntaje ponderado = Σ peso × puntaje.</p>`,
+   k:['El resumen ejecutivo debe poder leerse solo.','Mostrar alternativas descartadas da credibilidad a la elegida.','Resultados se comparan siempre contra la meta y la línea base.']},
+  {t:'Redactar con precisión técnica',
+   x:'La redacción técnica es clara, concreta y verificable. Cada párrafo desarrolla una sola idea, comenzando por ella. Los números llevan unidad y, cuando corresponde, incertidumbre. Los términos se definen una vez y se usan siempre igual.',
+   pasos:['Inicie cada párrafo con su idea principal (oración tema) y luego la evidencia.','Prefiera la voz activa y frases de menos de 25 palabras.','Cuantifique: cambie “mejora considerable” por “reduce el error de 4,2 a 3,6 kW (−14 %)”.','Defina siglas y términos la primera vez; mantenga el mismo término en todo el texto.','Use el pasado para lo realizado (“se midió”) y el presente para lo que sigue siendo cierto (“el sistema registra”).','Elimine adjetivos y opiniones sin respaldo.'],
+   ejt:'Antes y después', ej:`<table class="ai-tb"><tr><th>Evitar</th><th>Preferir</th></tr><tr><td>El modelo funciona bastante bien en la mayoría de los casos.</td><td>El modelo clasifica correctamente el 92 % de los casos de prueba (n = 1 200; IC 95 %: 90–94 %).</td></tr><tr><td>Se hicieron varias pruebas que mostraron que era rápido.</td><td>En 50 ejecuciones, la latencia media fue 180 ms (p95: 240 ms).</td></tr></table>`,
+   k:['Una idea por párrafo, primero la idea.','Toda afirmación importante lleva un dato.','Consistencia terminológica de principio a fin.']},
+  {t:'Figuras, tablas y diagramas',
+   x:'Las figuras y tablas sostienen el argumento; no decoran. Cada una se numera, tiene un título que dice qué muestra, indica la fuente y se menciona en el texto antes de aparecer. Los diagramas de arquitectura siguen una notación consistente.',
+   pasos:['Elija el formato según el mensaje: tabla para valores exactos, gráfico para tendencias o comparaciones, diagrama para estructura y flujo.','Numere y titule: “Figura 3. Error de pronóstico por mes, con y sin temperatura”.','Rotule ejes con nombre y unidad; agregue leyenda solo si hay más de una serie.','Cite la figura en el texto (“como muestra la Figura 3…”) y explique qué debe observar el lector.','Indique la fuente: “Fuente: elaboración propia con datos de SCADA, 2026”.','En diagramas use la misma forma para el mismo tipo de componente y explique la simbología.'],
+   k:['Si una figura no se comenta en el texto, sobra.','El título de la figura dice la conclusión o el contenido exacto.','Ejes con unidades, siempre.']},
+  {t:'Citar fuentes y evitar el plagio',
+   x:'Todo dato, idea, figura o texto tomado de otra fuente se reconoce con una cita. Se usa un estilo de referencia de forma consistente (APA o IEEE son habituales en ingeniería). Parafrasear exige reescribir con palabras y estructura propias, y citar igual.',
+   pasos:['Registre la referencia completa al momento de usar una fuente (autor, año, título, editorial o URL, fecha de consulta).','Elija un estilo (IEEE: numérico [1]; APA: autor-año) y aplíquelo en todo el informe.','Use comillas para textos literales breves e indique la página.','Al parafrasear, cambie palabras y estructura, y mantenga la cita.','Declare el uso de herramientas de IA generativa y verifique cada dato que entreguen.','Revise que cada cita del texto aparezca en la lista de referencias y viceversa.'],
+   ejt:'Ejemplo en estilo IEEE', ej:`<pre>En el texto:  La reproducibilidad exige fijar el entorno de ejecución [3].
+
+Referencias
+[3] L. Bass, P. Clements y R. Kazman, Software Architecture in Practice,
+    4.ª ed. Boston, MA, EE. UU.: Addison-Wesley, 2021.</pre>`,
+   k:['Citar reconoce el trabajo ajeno y permite verificar.','Parafrasear no exime de citar.','Un solo estilo de referencias en todo el documento.']},
+  {t:'Revisar el informe y presentarlo',
+   x:'Un informe se revisa en varias pasadas: estructura, contenido, estilo y formato. Luego se presenta oralmente en un tiempo acotado, con una idea por lámina y, si es posible, una demostración del prototipo.',
+   pasos:['Deje reposar el texto y léalo de corrido para verificar que sostiene el mensaje central.','Pida a otra persona que lo revise con la lista de verificación.','Revise cifras, unidades, numeración de figuras y referencias cruzadas.','Prepare la presentación: problema (1 min), solución y arquitectura (3 min), demostración (3 min), resultados (2 min), recomendación (1 min).','Use una idea por lámina con un título que sea una afirmación.','Ensaye con cronómetro y prepare respuestas a las preguntas probables.'],
+   chk:['El resumen ejecutivo se entiende sin leer el resto.','El problema, la meta y la métrica de éxito están explícitos.','Hay al menos dos alternativas comparadas con criterios ponderados.','El diagrama de arquitectura está numerado, titulado y explicado.','Cada resultado se compara con la línea base y la meta.','Todas las cifras tienen unidad y, si corresponde, incertidumbre.','Se describen el impacto social, los riesgos y las limitaciones.','Toda figura y tabla se cita en el texto.','Todas las fuentes están citadas en un mismo estilo.','La recomendación final es concreta: qué hacer, quién, cuándo y con qué costo.'],
+   k:['Revisar en pasadas separadas encuentra más errores.','Una demostración vale más que muchas láminas.','Termine siempre con una recomendación accionable.']}
  ],
- ra:['Construir un prototipo de solución a un problema de análisis de datos.','Elaborar informes técnicos con problema, alternativas, diseño e impacto.','Definir requerimientos y restricciones del problema.','Comunicar eficazmente resultados con lenguaje técnico adecuado.','Usar requerimientos y restricciones para desarrollar software evaluando diseños alternativos.','Identificar y describir el potencial impacto social de la solución.'],
- bib:{min:['Sin bibliografía asignada en el programa.'],comp:['Harvey, G. Writing with Sources. 1995.','Sáez, C. Manual para elaborar documentos en Ingeniería UC: Evitando el Plagio. 2008.']},
- q:[{p:'¿Qué es un MVP?',o:['Un informe final','La versión mínima que permite validar la hipótesis con usuarios','Un modelo estadístico','Un diagrama de Gantt'],c:1,e:'El producto mínimo viable busca aprender rápido con el menor esfuerzo.'},
-    {p:'En un informe técnico, los resultados deben…',o:['Mezclarse con opiniones','Presentarse con unidades, incertidumbre y figuras con leyenda','Ir solo en anexos','Omitir comparaciones'],c:1,e:'La trazabilidad y claridad de los resultados es central.'}]
+ ra:['Definir un problema, sus requerimientos, restricciones y métrica de éxito, y proponer una arquitectura técnica inicial.','Construir un prototipo de análisis de datos de forma iterativa con metodologías ágiles: backlog, sprints, revisión y retrospectiva.','Validar el prototipo con experimentos, métricas y retroalimentación de usuarios.','Elaborar un informe técnico que presente problema, alternativas, diseño, resultados e impacto.','Comunicar resultados de forma oral y escrita con lenguaje técnico preciso.'],
+ bib:{min:['Schwaber, K. & Sutherland, J. The Scrum Guide. 2020.','Cohn, M. User Stories Applied: For Agile Software Development. Addison-Wesley, 2004.','Ries, E. The Lean Startup. Crown Business, 2011.','Bass, L., Clements, P. & Kazman, R. Software Architecture in Practice, 4th ed. Addison-Wesley, 2021.','Alred, G., Brusaw, C. & Oliu, W. Handbook of Technical Writing. Bedford/St. Martin’s.','IEEE. IEEE Reference Guide (guía de estilo de citas).']},
+ q:[{p:'¿Qué debe definirse antes de elegir tecnología para el prototipo?',o:['El color de la interfaz','El problema, el usuario y la métrica de éxito','El nombre del repositorio','La cantidad de sprints'],c:1,e:'Sin problema y métrica de éxito no se puede evaluar si la arquitectura sirve.'},
+    {p:'¿Qué hace verificable una historia de usuario?',o:['Su largo','Sus criterios de aceptación (Dado / Cuando / Entonces)','Su prioridad','El nombre de quien la escribe'],c:1,e:'Los criterios de aceptación permiten decir objetivamente si la historia está terminada.'},
+    {p:'¿Qué se recomienda hacer con trabajo nuevo que aparece a mitad de un sprint?',o:['Agregarlo al sprint actual','Llevarlo al backlog y priorizarlo','Descartarlo','Alargar el sprint'],c:1,e:'El sprint mantiene su alcance; lo nuevo se prioriza para los siguientes.'},
+    {p:'¿Qué sección del informe debe poder leerse sola?',o:['Anexos','Referencias','Resumen ejecutivo','Implementación'],c:2,e:'El resumen ejecutivo resume problema, solución, resultado y recomendación.'},
+    {p:'¿Cuál es la redacción técnica más adecuada?',o:['El sistema es muy rápido','El sistema responde bastante bien','La latencia media fue 180 ms (p95: 240 ms) en 50 ejecuciones','El sistema funciona de manera óptima'],c:2,e:'Cuantificar con unidad y condiciones de medición hace la afirmación verificable.'}]
 });
 C.push({
  id:'INF3842', nombre:'Visualización de Información y Analítica Visual', en:'Information Visualization and Visual Analytics', car:'MÍNIMO', cred:'5', tipo:'Cátedra, Laboratorio', fac:'Escuela de Ingeniería', fecha:'Enero 2020', fam:'dat', bim:6, dia:'Jueves', w:'vis',
@@ -1238,7 +1349,7 @@ W.glm = h => {
 
 /* 13. Ciclo ágil del proyecto */
 W.agile = h => {
-  const S = [['Requerimientos', 'Definir problema, usuarios, restricciones y métrica de éxito.'], ['Diseño', 'Evaluar alternativas y elegir arquitectura del prototipo.'], ['Construcción', 'Implementar el incremento del sprint (MVP primero).'], ['Experimentación', 'Recolectar datos y probar con usuarios o datos reales.'], ['Análisis', 'Medir resultados contra la métrica definida.'], ['Rediseño', 'Ajustar la solución según lo aprendido y repriorizar el backlog.'], ['Informe y defensa', 'Documentar decisiones, resultados e impacto social; presentar.']];
+  const S = [['Requerimientos', 'Definir problema, usuarios, restricciones y métrica de éxito.'], ['Diseño', 'Evaluar alternativas y elegir arquitectura del prototipo.'], ['Construcción', 'Implementar el incremento del sprint (MVP primero).'], ['Experimentación', 'Recolectar datos y probar con usuarios o datos reales.'], ['Análisis', 'Medir resultados contra la métrica definida.'], ['Rediseño', 'Ajustar la solución según lo aprendido y repriorizar el backlog.'], ['Informe y presentación', 'Documentar decisiones, resultados e impacto; presentar con demostración.']];
   const cx = 200, cy = 150, R = 110; let s = `<svg class="wplot" viewBox="0 0 400 300"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ac)" stroke-width="10" stroke-dasharray="40 30" class="spin"/>`;
   S.forEach((t, i) => { const a = i / S.length * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); s += `<g class="ag" data-i="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="20" fill="var(--panel)" stroke="var(--ac)" stroke-width="3"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="nt">${i + 1}</text></g>`; });
   s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" class="nt">Sprint</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" class="tk">1–2 semanas</text></svg>`;
@@ -1949,8 +2060,8 @@ function evBar(ev) {
 }
 function courseView(c) {
   const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [];
-  const unit = (u, k) => `<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
-    <div class="revb"><p class="aiu-x">${u.x}</p><h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
+  const unit = (u, k) => `${u.parte ? `<h3 class="ai-parte">${esc(u.parte)}</h3>` : ''}<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
+    <div class="revb"><p class="aiu-x">${u.x}</p>${u.pasos ? `<h4>Cómo se hace</h4><ol class="ai-pasos">${u.pasos.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${u.ej ? `<div class="ai-ej"><h4>${esc(u.ejt || 'Ejemplo')}</h4>${u.ej}</div>` : ''}${u.chk ? `<h4>Lista de verificación</h4><ul class="ai-chk">${u.chk.map(x => `<li><label><input type="checkbox"> <span>${x}</span></label></li>`).join('')}</ul><p class="small mut ai-chkp"></p>` : ''}<h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
   const pn = w => `<div class="ai-pn ${w}" role="navigation" aria-label="Cursos anterior y siguiente">${prev ? `<a class="ai-nb prev" href="#aprende/${prev.id}"><span class="ai-ar">‹</span><span><small>Retroceder</small><b>${esc(prev.nombre)}</b></span></a>` : '<span></span>'}<a class="ai-home" href="#aprende" title="Volver al menú de Aprende IA"><span aria-hidden="true">☰</span> Menú Aprende IA <small>${i + 1}/${C.length}</small></a>${next ? `<a class="ai-nb next" href="#aprende/${next.id}"><span><small>Avanzar</small><b>${esc(next.nombre)}</b></span><span class="ai-ar">›</span></a>` : '<span></span>'}</div>`;
   return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>${pn('ai-top')}
    <header class="mh"><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
@@ -1974,6 +2085,7 @@ function wireCourse(root, c) {
     const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
     $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
   $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
+  $$('.ai-chk', root).forEach(l => { const p = l.nextElementSibling, f = () => { const n = $$('input', l).filter(i => i.checked).length, t = $$('input', l).length; p.textContent = `${n} de ${t} puntos verificados${n === t ? ' · informe listo para entregar' : ''}`; }; l.addEventListener('change', f); f(); });
   const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; u.scrollIntoView({behavior: 'smooth', block: 'start'}); };
   $$('.aiu-n', root).forEach(b => b.onclick = () => { const k = +b.dataset.u; if (!(PR[c.id] || []).includes(k)) mark(k); $(`.aiu[data-u="${k}"]`, root).open = false; open(k + 1); });
   $$('[data-go]', root).forEach(b => b.onclick = () => open(+b.dataset.go));
