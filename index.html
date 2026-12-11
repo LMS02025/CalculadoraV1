@@ -581,6 +581,42 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn{white-space:nowrap}
+#aprende .gk{text-transform:none;font-style:normal;font-size:1.15em;letter-spacing:0}
+#aprende .simbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 12px;padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+#aprende .simbar .btn.on{filter:brightness(1.08)}
+#aprende .simbar .btn{white-space:nowrap;flex:none}#aprende .simbar .sp{min-width:132px}
+#aprende .simv{display:flex;align-items:center;gap:6px;font:600 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#aprende .simv input{width:110px;accent-color:var(--ac)}
+#aprende .simst{flex:1 1 260px;font-size:.84rem;color:var(--fg)}#aprende .simst b{font-family:var(--mono)}
+#aprende .ai-sim .ch{margin-bottom:6px}#aprende .ai-sim .ch h3{margin:0}
+#aprende .warnb{background:var(--warn)!important;color:#111!important}
+#aprende .hdfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px}
+#aprende .hn{display:flex;flex-direction:column;gap:6px;text-align:left;min-height:84px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font:500 .78rem var(--sans);box-shadow:0 3px 0 var(--rl-lo)}
+#aprende .hn:hover{border-color:var(--bad)}#aprende .hn.down{opacity:.5;border-style:dashed;cursor:default}
+#aprende .hn span{display:flex;flex-wrap:wrap;gap:3px}#aprende .hn i{font:700 .68rem var(--mono);font-style:normal;color:#fff;padding:2px 5px;border-radius:4px}
+#aprende .hblk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#aprende .hblk span{display:flex;flex-direction:column;align-items:center;min-width:38px;padding:4px 6px;border-radius:7px;color:#fff;font:700 .78rem var(--mono);background:hsl(var(--h) 60% 52%)}
+#aprende .hblk span.under{outline:2px dashed var(--warn);outline-offset:1px}#aprende .hblk span.lost{background:var(--bad);opacity:.85}
+#aprende .hblk small{font-size:.62rem;opacity:.9}
+#aprende .cm2{border-collapse:collapse;margin:6px 0;font-size:.9rem}#aprende .cm2 th,#aprende .cm2 td{border:1px solid var(--line);padding:8px 14px;text-align:center}
+#aprende .cm2 td{font:700 1.1rem var(--mono)}#aprende .cm2 td small{display:block;font:600 .62rem var(--sans);color:var(--mut)}
+#aprende .cm2 td.ok{background:color-mix(in srgb,var(--good) 14%,transparent)}#aprende .cm2 td.ko{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+#aprende .incl{display:grid;gap:8px;margin-top:6px}
+#aprende .inc{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:.86rem}
+#aprende .inc small{display:block;color:var(--mut);font-size:.74rem}
+#aprende .gen{font:1.02rem/1.6 var(--sans);padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:150px}
+#aprende .gen .cur{color:var(--ac);animation:aiblink 1s steps(2) infinite}@keyframes aiblink{50%{opacity:0}}
+#aprende .bfbar{position:relative;height:26px;border-radius:8px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+#aprende .bfbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--c4),var(--bad))}
+#aprende .bfbar b{position:absolute;top:0;bottom:0;width:3px;background:var(--fg)}
+#aprende .aval{margin-top:14px}#aprende .aval input{width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+#aprende .aval .fld{flex:1 1 220px}
+#aprende .hh{display:block;font-size:.72rem;word-break:break-all;margin:4px 0}
+#aprende .bits{display:grid;grid-template-columns:repeat(64,1fr);gap:1px;margin:8px 0;max-width:640px}
+#aprende .bits i{aspect-ratio:1;background:var(--soft);border-radius:1px}#aprende .bits i.df{background:var(--bad)}
+#aprende .vfield{min-height:200px}#aprende .vs [data-t]{cursor:pointer}
+@media (max-width:640px){#aprende .inc{grid-template-columns:1fr}#aprende .simv input{width:80px}}
+
 @media (max-width:640px){#aprende .kanban{grid-template-columns:1fr}#aprende .dlist{columns:1}}
 @media print{#aprende .ai-vis,#aprende .ai-route,#aprende .ai-quiz,#aprende .ai-bar,#aprende .ai-pn{display:none!important}#aprende .aiu{break-inside:avoid}#aprende details{display:block}}
 </style>
@@ -1016,7 +1052,7 @@ function gauss(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); re
 
 /* control deslizante: devuelve HTML; data-k = clave */
 function sl(k, label, min, max, step, val) {
-  return `<div class="ctl wsl"><span class="cl">${label} <b data-o="${k}"></b></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+  return `<div class="ctl wsl"><span class="cl">${label.replace(/([\u0370-\u03FF]+)/g, '<i class="gk">$1</i>')} <b data-o="${k}"></b></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
 }
 function segb(k, opts, val) {
   return `<div class="seg" data-seg="${k}">${opts.map(o => `<button type="button" data-v="${o[0]}" class="${o[0] == val ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
@@ -1433,12 +1469,503 @@ W.missing = h => {
   });
 };
 
+/* ===== Simulaciones animadas por curso ===== */
+const SIM = {};
+const sigm = x => 1 / (1 + Math.exp(-x));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hrs = h => h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? fmt(h, 1) + ' h' : fmt(h / 24, 1) + ' días';
+/* motor: o = {ctl, init(st), step(S,st), draw(S,st), status, done, spf(v), ms(v), live:[claves], after(S,st,out), note} */
+function sim(h, o) {
+  h.innerHTML = `<div class="wctl"><div class="frow">${o.ctl || ''}</div></div><div class="simbar"><button class="btn sm pri sp" type="button">▶ Reproducir</button><button class="btn sm ss" type="button">Paso a paso</button><button class="btn sm ghost sr" type="button">↺ Reiniciar</button><label class="simv"><span>Velocidad</span><input type="range" min="1" max="10" value="${o.v || 4}" class="svel" aria-label="Velocidad"></label><span class="simst" aria-live="polite"></span></div><div class="simout"></div>${o.note ? `<p class="wnote">${o.note}</p>` : ''}`;
+  let S = null, st = {}, run = false, last = 0;
+  const out = $('.simout', h), stEl = $('.simst', h), pb = $('.sp', h), vel = $('.svel', h);
+  const draw = () => { out.innerHTML = o.draw(S, st); stEl.innerHTML = o.status ? o.status(S, st) : ''; if (o.after) o.after(S, st, out, draw); };
+  const reset = () => { S = o.init(st); draw(); };
+  const isDone = () => !!(S && o.done && o.done(S, st));
+  const stepN = n => { for (let i = 0; i < n; i++) { if (isDone()) { setRun(false); break; } o.step(S, st); } draw(); if (isDone()) setRun(false); };
+  const loop = t => { if (!h.isConnected || !run) { run = false; return; } const v = +vel.value; if (t - last >= (o.ms ? o.ms(v) : 50)) { last = t; stepN(o.spf ? o.spf(v) : v); } requestAnimationFrame(loop); };
+  function setRun(r) { run = r; pb.textContent = r ? '⏸ Pausa' : (isDone() ? '▶ Repetir' : '▶ Reproducir'); pb.classList.toggle('on', r); if (r) { if (isDone()) reset(); last = 0; requestAnimationFrame(loop); } }
+  pb.onclick = () => setRun(!run);
+  $('.ss', h).onclick = () => { setRun(false); stepN(1); };
+  $('.sr', h).onclick = () => { setRun(false); reset(); };
+  bind(h, s => { const prev = st; st = {...s}; if (S && o.live && Object.keys(st).every(k => o.live.includes(k) || st[k] === prev[k])) draw(); else { setRun(false); reset(); } }, o.fm || {});
+  return {get S() { return S; }, draw};
+}
+const hist = (vals, x0, x1, nb) => { const c = Array(nb).fill(0), w = (x1 - x0) / nb; vals.forEach(v => { const i = Math.floor((v - x0) / w); if (i >= 0 && i < nb) c[i]++; }); return c.map((n, i) => [x0 + (i + .5) * w, n]); };
+const barsP = (H, w, col, scale = 1, op = .75) => (sx, sy) => H.map(([x, n]) => `<rect x="${sx(x - w / 2) + .5}" y="${sy(n * scale)}" width="${Math.max(1, sx(x + w / 2) - sx(x - w / 2) - 1)}" height="${Math.max(0, sy(0) - sy(n * scale))}" fill="${col}" opacity="${op}"/>`).join('');
+
+/* 1. Entrenamiento de una red neuronal */
+SIM.INF3812 = h => sim(h, {
+  ctl: `<div class="ctl"><span class="cl">Datos</span>${segb('d', [['circ', 'Círculos'], ['xor', 'XOR'], ['moon', 'Lunas']], 'circ')}</div>${sl('hN', 'Neuronas ocultas', 2, 16, 1, 8)}${sl('lr', 'Tasa de aprendizaje η', .02, 2, .02, .5)}`,
+  note: 'La red 2 → H → 1 (tanh + sigmoide) se entrena con descenso de gradiente sobre todos los puntos. El fondo es la probabilidad predicha: observe cómo la frontera se curva. Con 2 neuronas no alcanza a separar los círculos; con η muy alto la pérdida oscila.',
+  init: st => {
+    const r = rng(17), X = [], Y = [];
+    for (let i = 0; i < 200; i++) {
+      if (st.d === 'xor') { const a = r() * 2 - 1, b = r() * 2 - 1; X.push([a * 1.3, b * 1.3]); Y.push(a * b > 0 ? 1 : 0); }
+      else if (st.d === 'circ') { const y = i % 2, rad = y ? .5 * Math.sqrt(r()) : .85 + .3 * r(), t = r() * 6.283; X.push([rad * Math.cos(t), rad * Math.sin(t)]); Y.push(y); }
+      else { const y = i % 2, t = r() * Math.PI; X.push(y ? [.9 * Math.cos(t) - .45, .9 * Math.sin(t) - .25 + gauss(r) * .08] : [.9 * Math.cos(t) + .45, -.9 * Math.sin(t) + .25 + gauss(r) * .08]); Y.push(y); }
+    }
+    const H = st.hN, w = rng(3);
+    return {X, Y, H, W1: Array.from({length: H}, () => [gauss(w) * .9, gauss(w) * .9]), b1: Array.from({length: H}, () => gauss(w) * .3), W2: Array.from({length: H}, () => gauss(w) * .6), b2: 0, ep: 0, L: []};
+  },
+  step: (S, st) => {
+    const {X, Y, H} = S, gW1 = S.W1.map(() => [0, 0]), gb1 = Array(H).fill(0), gW2 = Array(H).fill(0); let gb2 = 0, loss = 0, ok = 0;
+    for (let i = 0; i < X.length; i++) {
+      const x = X[i], h1 = S.W1.map((w, j) => Math.tanh(w[0] * x[0] + w[1] * x[1] + S.b1[j]));
+      const o = sigm(h1.reduce((a, v, j) => a + v * S.W2[j], S.b2)), d = o - Y[i];
+      loss -= Y[i] ? Math.log(o + 1e-9) : Math.log(1 - o + 1e-9); ok += (o > .5) === !!Y[i];
+      gb2 += d; for (let j = 0; j < H; j++) { gW2[j] += d * h1[j]; const dh = d * S.W2[j] * (1 - h1[j] * h1[j]); gW1[j][0] += dh * x[0]; gW1[j][1] += dh * x[1]; gb1[j] += dh; }
+    }
+    const n = X.length, lr = st.lr;
+    for (let j = 0; j < H; j++) { S.W2[j] -= lr * gW2[j] / n; S.W1[j][0] -= lr * gW1[j][0] / n; S.W1[j][1] -= lr * gW1[j][1] / n; S.b1[j] -= lr * gb1[j] / n; }
+    S.b2 -= lr * gb2 / n; S.ep++; S.loss = loss / n; S.acc = ok / n; if (S.ep % 4 === 1) S.L.push([S.ep, S.loss]);
+  },
+  spf: v => v * 3, done: S => S.ep >= 4000,
+  draw: S => {
+    const G = 26, sz = 300 / G, pr = (a, b) => sigm(S.W1.reduce((acc, w, j) => acc + Math.tanh(w[0] * a + w[1] * b + S.b1[j]) * S.W2[j], S.b2));
+    let f = `<svg class="wplot" viewBox="0 0 300 300">`;
+    for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) { const p = pr(-1.5 + (i + .5) * 3 / G, 1.5 - (j + .5) * 3 / G); f += `<rect x="${i * sz}" y="${j * sz}" width="${sz + .5}" height="${sz + .5}" fill="color-mix(in srgb,var(--c4) ${Math.round(p * 100)}%,var(--c1))" opacity=".35"/>`; }
+    S.X.forEach((x, i) => f += `<circle cx="${(x[0] + 1.5) * 100}" cy="${(1.5 - x[1]) * 100}" r="3.6" fill="${S.Y[i] ? 'var(--c4)' : 'var(--c1)'}" stroke="var(--panel)" stroke-width="1"/>`);
+    const L = S.L.length ? S.L : [[0, .7]];
+    return `<div class="wgrid2"><div>${f}</svg></div><div>${plot({x0: 0, x1: Math.max(200, S.ep), y0: 0, y1: Math.max(.8, ...L.map(p => p[1])), lines: [{pts: L, c: 'var(--ac)', w: 2.5}], xl: 'Época', yl: 'Pérdida (entropía cruzada)', w: 420, dy: 2})}</div></div>`;
+  },
+  status: S => S.ep ? `Época <b>${S.ep}</b> · pérdida <b>${fmt(S.loss, 3)}</b> · exactitud <b>${fmt(S.acc * 100, 1)} %</b>` : 'Pesos iniciales aleatorios: pulse Reproducir.'
+});
+
+/* 2. Inferencia aproximada por muestreo */
+SIM.EPG4003 = h => sim(h, {
+  ctl: `<div class="ctl"><span class="cl">Método</span>${segb('m', [['rej', 'Muestreo por rechazo'], ['lw', 'Ponderación por verosimilitud']], 'rej')}</div>`,
+  note: 'Misma red del visual (P(Lluvia)=0,20; P(Aspersor)=0,40 sin lluvia y 0,01 con lluvia). Se estima P(Lluvia | pasto mojado) generando muestras. El rechazo desecha las muestras sin evidencia; la ponderación las usa todas con un peso, por eso converge con menos desperdicio.',
+  init: () => {
+    const pw = (a, l) => a && l ? .99 : a ? .9 : l ? .8 : 0; let pW = 0, pRW = 0;
+    for (const l of [0, 1]) for (const a of [0, 1]) { const j = (l ? .2 : .8) * (l ? (a ? .01 : .99) : (a ? .4 : .6)) * pw(a, l); pW += j; if (l) pRW += j; }
+    return {r: rng(9), pw, ex: pRW / pW, n: 0, used: 0, num: 0, den: 0, tr: []};
+  },
+  step: (S, st) => {
+    for (let i = 0; i < 10; i++) {
+      const L = S.r() < .2, A = S.r() < (L ? .01 : .4); S.n++;
+      if (st.m === 'rej') { if (S.r() < S.pw(A, L)) { S.den++; S.used++; if (L) S.num++; } }
+      else { const w = S.pw(A, L); S.den += w; if (w > 0) S.used++; if (L) S.num += w; }
+    }
+    if (S.den) S.tr.push([S.n, S.num / S.den]);
+  },
+  spf: v => v, done: S => S.n >= 6000,
+  draw: S => plot({x0: 0, x1: 6000, y0: 0, y1: 1, lines: [{pts: S.tr, c: 'var(--ac)', w: 2.2}], hl: [[S.ex, 'var(--c3)']], xl: 'Muestras generadas', yl: 'Estimación', leg: [['Estimación', 'var(--ac)'], ['Valor exacto ' + fmt(S.ex, 3), 'var(--c3)']], dy: 1}),
+  status: S => `Muestras <b>${S.n}</b> · útiles <b>${S.used}</b> (${S.n ? fmt(S.used / S.n * 100, 0) : 0} %) · estimación <b>${S.den ? fmt(S.num / S.den, 3) : '—'}</b> · error <b>${S.den ? fmt(Math.abs(S.num / S.den - S.ex), 3) : '—'}</b>`
+});
+
+/* 3. Calidad de datos con y sin gobierno */
+SIM.INF3851 = h => sim(h, {
+  ctl: `${sl('e', 'Error en origen %', 2, 30, 1, 12)}<div class="ctl"><span class="cl">Escenario</span>${segb('g', [['no', 'Sin gobierno (limpieza aguas abajo)'], ['si', 'Con gobierno (corrección en origen)']], 'si')}</div>`,
+  note: 'Cada paso es un lote de 1.000 registros que pasa por cuatro reglas de calidad. Sin gobierno, los errores se limpian en cada consumo y el problema reaparece; con gobierno, los data stewards corrigen la causa raíz y la tasa de error de origen cae.',
+  init: st => ({r: rng(4), t: 0, D: ['Completitud', 'Validez', 'Unicidad', 'Consistencia'], rate: [1, .8, .5, .7].map(k => k * st.e / 100), ok: [], cost: 0}),
+  step: (S, st) => {
+    S.t++; let okp = 1;
+    S.rate = S.rate.map((q, i) => {
+      if (st.g === 'si') q = Math.max(.002, q * .94); else q = Math.min(.5, q * (1 + .01 + .01 * S.r()));
+      if (S.r() < .04) q += st.e / 100 * .4;
+      okp *= 1 - q; return q;
+    });
+    const bad = Math.round(1000 * (1 - okp)); S.cost += st.g === 'si' ? bad * 1 + 60 : bad * 3; S.ok.push([S.t, okp * 100]);
+  },
+  spf: v => Math.ceil(v / 3), ms: () => 90, done: S => S.t >= 150,
+  draw: S => `<div class="wgrid2"><div>${plot({x0: 0, x1: 4.8, y0: 0, y1: 40, nt: 4, extra: (sx, sy) => S.rate.map((q, i) => `<rect x="${sx(i + .6)}" y="${sy(Math.min(40, q * 100))}" width="${sx(1.2) - sx(.6) + 20}" height="${sy(0) - sy(Math.min(40, q * 100))}" rx="4" fill="var(--c${i + 1})"/><text class="nt" x="${sx(i + .6) + 22}" y="${sy(Math.min(40, q * 100)) - 6}" text-anchor="middle">${fmt(q * 100, 1)} %</text><text class="tk" x="${sx(i + .6) + 22}" y="${sy(0) + 16}" text-anchor="middle">${S.D[i]}</text>`).join(''), fx: () => '', yl: '% registros con error', w: 420, dy: 0})}</div><div>${plot({x0: 0, x1: 150, y0: 0, y1: 100, lines: [{pts: S.ok.length ? S.ok : [[0, 0]], c: 'var(--good)', w: 2.5}], xl: 'Lote', yl: '% registros aptos para uso', w: 420, dy: 0})}</div></div>`,
+  status: S => `Lote <b>${S.t}</b> · registros aptos <b>${S.ok.length ? fmt(S.ok[S.ok.length - 1][1], 1) : '—'} %</b> · costo acumulado de corrección <b>${Math.round(S.cost).toLocaleString('es-CL')}</b> u.`
+});
+
+/* 4. GAN en una dimensión */
+SIM.INF3813 = h => sim(h, {
+  ctl: `${sl('ld', 'Tasa de aprendizaje de D', .05, 1, .05, .5)}${sl('lg', 'Tasa de aprendizaje de G', .005, .1, .005, .02)}`,
+  note: 'Datos reales: N(3; 0,8). El generador produce x = μ + σ·z y el discriminador D(x) es una regresión logística cuadrática. Ambos se entrenan por turnos: G se acerca a la distribución real y luego oscila alrededor de ella. Si D aprende muy lento, G puede colapsar a una varianza pequeña (colapso de modo).',
+  init: () => ({r: rng(5), mu: -2, ls: Math.log(2.5), a: 0, b: 0, c: 0, it: 0, tr: []}),
+  step: (S, st) => {
+    const B = 64, r = S.r; let ga = 0, gb = 0, gc = 0;
+    for (let i = 0; i < B; i++) { const x = 3 + .8 * gauss(r), d = sigm(S.a * x * x / 10 + S.b * x / 3 + S.c); ga += (1 - d) * x * x / 10; gb += (1 - d) * x / 3; gc += 1 - d;
+      const y = S.mu + Math.exp(S.ls) * gauss(r), e = sigm(S.a * y * y / 10 + S.b * y / 3 + S.c); ga -= e * y * y / 10; gb -= e * y / 3; gc -= e; }
+    S.a += st.ld * ga / B; S.b += st.ld * gb / B; S.c += st.ld * gc / B;
+    let gm = 0, gs = 0;
+    for (let i = 0; i < B; i++) { const z = gauss(r), s = Math.exp(S.ls), y = S.mu + s * z, e = sigm(S.a * y * y / 10 + S.b * y / 3 + S.c), dx = (1 - e) * (2 * S.a * y / 10 + S.b / 3); gm += dx; gs += dx * z * s; }
+    S.mu += st.lg * gm / B; S.ls = clamp(S.ls + st.lg * gs / B, -4, 2); S.it++; if (S.it % 5 === 0) S.tr.push([S.it, S.mu, Math.exp(S.ls)]);
+  },
+  spf: v => v * 4, done: S => S.it >= 4000,
+  draw: S => {
+    const s = Math.exp(S.ls), np = (x, m, sd) => Math.exp(-.5 * ((x - m) / sd) ** 2) / (sd * 2.5066), R = [], F = [], Dd = [];
+    for (let x = -6; x <= 8; x += .05) { R.push([x, np(x, 3, .8)]); F.push([x, np(x, S.mu, s)]); Dd.push([x, sigm(S.a * x * x / 10 + S.b * x / 3 + S.c) * .6]); }
+    return `<div class="wgrid2"><div>${plot({x0: -6, x1: 8, y0: 0, y1: .6, areas: [{pts: R, c: 'var(--c1)', op: .25}, {pts: F, c: 'var(--c2)', op: .25}], lines: [{pts: R, c: 'var(--c1)'}, {pts: F, c: 'var(--c2)', w: 2.5}, {pts: Dd, c: 'var(--c4)', dash: '5 4'}], xl: 'x', yl: 'Densidad', leg: [['Real', 'var(--c1)'], ['Generador', 'var(--c2)'], ['D(x)·0,6', 'var(--c4)']], w: 420, dy: 1})}</div><div>${plot({x0: 0, x1: Math.max(400, S.it), y0: -2, y1: 4, lines: [{pts: S.tr.map(t => [t[0], t[1]]), c: 'var(--c2)', w: 2.2}, {pts: S.tr.map(t => [t[0], t[2]]), c: 'var(--c5)', w: 2.2}], hl: [[3, 'var(--c1)'], [.8, 'var(--c1)']], xl: 'Iteración', yl: 'Parámetros de G', leg: [['μ', 'var(--c2)'], ['σ', 'var(--c5)']], w: 420, dy: 0})}</div></div>`;
+  },
+  status: S => `Iteración <b>${S.it}</b> · μ = <b>${fmt(S.mu, 2)}</b> (meta 3) · σ = <b>${fmt(Math.exp(S.ls), 2)}</b> (meta 0,8)`
+});
+
+/* 5. Planificación de tareas en núcleos */
+SIM.IMT3870 = h => sim(h, {
+  ctl: `${sl('p', 'Núcleos p', 1, 16, 1, 4)}${sl('f', 'Parte secuencial %', 0, 50, 5, 10)}${sl('vv', 'Variabilidad de las tareas', 0, 1, .1, .7)}<div class="ctl"><span class="cl">Asignación</span>${segb('s', [['st', 'Estática (bloques)'], ['dy', 'Dinámica (cola)']], 'dy')}</div>`,
+  note: 'Rojo: parte secuencial (solo un núcleo trabaja). Luego 32 tareas de duración variable se reparten entre los núcleos. Con tareas desiguales, la asignación estática deja núcleos ociosos; la dinámica (cada núcleo toma la siguiente tarea al quedar libre) equilibra la carga.',
+  init: st => {
+    const r = rng(12), n = 32, d = Array.from({length: n}, () => 1 + st.vv * 4 * (-Math.log(1 - r()) - .2 + r() * .2)).map(x => Math.max(.3, x));
+    const sum = d.reduce((a, b) => a + b, 0), Ts = st.f / (100 - st.f) * sum, seg = [[0, 0, Ts, -1]], fr = Array(st.p).fill(Ts);
+    if (st.s === 'st') d.forEach((x, i) => { const c = Math.floor(i * st.p / n); seg.push([c, fr[c], fr[c] + x, i]); fr[c] += x; });
+    else d.forEach((x, i) => { let c = 0; fr.forEach((v, j) => { if (v < fr[c]) c = j; }); seg.push([c, fr[c], fr[c] + x, i]); fr[c] += x; });
+    return {seg, Tp: Math.max(...fr), T1: sum + Ts, t: 0};
+  },
+  step: S => { S.t = Math.min(S.Tp, S.t + S.Tp / 160); },
+  spf: v => v, ms: () => 40, done: S => S.t >= S.Tp,
+  draw: (S, st) => {
+    const W0 = 700, rowH = Math.min(26, 300 / st.p), H0 = st.p * rowH + 40, sx = x => 70 + x / S.Tp * (W0 - 90);
+    let g = `<svg class="wplot" viewBox="0 0 ${W0} ${H0}">`;
+    for (let c = 0; c < st.p; c++) g += `<text class="tk" x="6" y="${c * rowH + rowH * .7 + 6}">Núcleo ${c + 1}</text><line x1="70" x2="${W0 - 20}" y1="${(c + 1) * rowH + 6}" y2="${(c + 1) * rowH + 6}" class="gl"/>`;
+    S.seg.forEach(([c, a, b, i]) => { if (a >= S.t || b <= a) return; const e = Math.min(b, S.t); g += `<rect x="${sx(a)}" y="${c * rowH + 8}" width="${Math.max(1, sx(e) - sx(a) - 1)}" height="${rowH - 4}" rx="3" fill="${i < 0 ? 'var(--bad)' : `hsl(${i * 47 % 360} 55% 55%)`}"/>`; });
+    g += `<line x1="${sx(S.t)}" x2="${sx(S.t)}" y1="0" y2="${st.p * rowH + 10}" stroke="var(--fg)" stroke-width="1.5"/><text class="tk" x="${sx(S.Tp)}" y="${H0 - 6}" text-anchor="end">Tp = ${fmt(S.Tp, 1)}</text><text class="tk" x="70" y="${H0 - 6}">0</text></svg>`;
+    return g;
+  },
+  status: (S, st) => { const sp = S.T1 / S.Tp, am = 1 / (st.f / 100 + (1 - st.f / 100) / st.p); return `Tiempo <b>${fmt(S.t, 1)}</b> / ${fmt(S.Tp, 1)} · speedup <b>${fmt(sp, 2)}×</b> · eficiencia <b>${fmt(sp / st.p * 100, 0)} %</b> · límite de Amdahl <b>${fmt(am, 2)}×</b>`; }
+});
+
+/* 6. Flota de equipos: fallas y mantenimiento */
+SIM.EPG4007 = h => sim(h, {
+  ctl: `${sl('k', 'Forma k (Weibull)', .5, 4, .1, 2.5)}${sl('l', 'Vida característica λ (días)', 60, 400, 10, 200)}<div class="ctl"><span class="cl">Estrategia</span>${segb('pm', [['0', 'Solo correctivo'], ['1', 'Con reemplazo preventivo']], '1')}</div>${sl('tp', 'Reemplazo preventivo a la edad (días)', 20, 400, 10, 110)}`,
+  note: '100 equipos operan durante dos años. Cada falla cuesta 10 u. y un reemplazo preventivo 2 u. Rojo: falla reciente; azul: preventivo reciente; el tono del resto indica la edad. Con desgaste (k > 1) el preventivo baja el costo; con k ≤ 1 no sirve, porque un equipo nuevo no es más confiable que uno usado.',
+  init: st => { const r = rng(31), life = () => st.l * Math.pow(-Math.log(1 - r()), 1 / st.k); return {r, life, day: 0, U: Array.from({length: 100}, () => ({age: Math.floor(r() * st.l * .5), L: life(), ev: 0, ty: ''})), fail: 0, prev: 0, C: []}; },
+  step: (S, st) => {
+    S.day++;
+    S.U.forEach(u => { u.age++; if (u.age >= u.L) { S.fail++; u.age = 0; u.L = S.life(); u.ev = S.day; u.ty = 'f'; } else if (st.pm === '1' && u.age >= st.tp) { S.prev++; u.age = 0; u.L = S.life(); u.ev = S.day; u.ty = 'p'; } });
+    if (S.day % 5 === 0) S.C.push([S.day, (S.fail * 10 + S.prev * 2) / S.day]);
+  },
+  spf: v => v, ms: () => 60, done: S => S.day >= 730,
+  draw: (S, st) => {
+    let g = `<svg class="wplot" viewBox="0 0 300 300">`;
+    S.U.forEach((u, i) => { const x = i % 10 * 30 + 3, y = Math.floor(i / 10) * 30 + 3, rec = S.day - u.ev < 4 && u.ev; const c = rec ? (u.ty === 'f' ? 'var(--bad)' : 'var(--c1)') : `color-mix(in srgb,var(--warn) ${Math.round(clamp(u.age / st.l, 0, 1) * 100)}%,var(--good))`; g += `<rect x="${x}" y="${y}" width="24" height="24" rx="5" fill="${c}"${rec ? ' stroke="var(--fg)" stroke-width="2"' : ''}/>`; });
+    return `<div class="wgrid2"><div>${g}</svg></div><div>${plot({x0: 0, x1: 730, y0: 0, y1: Math.max(1, ...S.C.map(c => c[1])) * 1.15, lines: [{pts: S.C, c: 'var(--ac)', w: 2.5}], xl: 'Día', yl: 'Costo promedio por día', w: 420, dy: 1})}</div></div>`;
+  },
+  status: S => `Día <b>${S.day}</b> · fallas <b>${S.fail}</b> · preventivos <b>${S.prev}</b> · costo/día <b>${S.day ? fmt((S.fail * 10 + S.prev * 2) / S.day, 2) : '—'}</b>`
+});
+
+/* 7. Difusión en redes (SIR) */
+const NETC = {};
+function makeNet(type) {
+  if (NETC[type]) return NETC[type];
+  const r = rng(type === 'ba' ? 21 : 22), n = 70, E = new Set(), add = (a, b) => { if (a !== b) E.add(a < b ? a + '-' + b : b + '-' + a); };
+  if (type === 'ba') { const deg = Array(n).fill(0); add(0, 1); add(1, 2); add(0, 2); deg[0] = deg[1] = deg[2] = 2; for (let v = 3; v < n; v++) { for (let m = 0; m < 2; m++) { let tot = deg.slice(0, v).reduce((a, b) => a + b, 0), x = r() * tot, u = 0; while (x > deg[u]) { x -= deg[u]; u++; } add(v, u); deg[v]++; deg[u]++; } } }
+  else { for (let v = 0; v < n; v++) for (let k = 1; k <= 2; k++) { if (r() < .12) add(v, Math.floor(r() * n)); else add(v, (v + k) % n); } }
+  const ed = [...E].map(s => s.split('-').map(Number)), adj = Array.from({length: n}, () => []); ed.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+  const P = Array.from({length: n}, (_, i) => [300 + 220 * Math.cos(i / n * 6.283) + r() * 10, 150 + 120 * Math.sin(i / n * 6.283) + r() * 10]);
+  for (let it = 0; it < 220; it++) { const F = P.map(() => [0, 0]);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d2 = dx * dx + dy * dy + .01, f = 900 / d2; F[i][0] += dx * f; F[i][1] += dy * f; F[j][0] -= dx * f; F[j][1] -= dy * f; }
+    ed.forEach(([a, b]) => { const dx = P[b][0] - P[a][0], dy = P[b][1] - P[a][1]; F[a][0] += dx * .02; F[a][1] += dy * .02; F[b][0] -= dx * .02; F[b][1] -= dy * .02; });
+    P.forEach((p, i) => { p[0] = clamp(p[0] + clamp(F[i][0], -8, 8) + (300 - p[0]) * .004, 15, 585); p[1] = clamp(p[1] + clamp(F[i][1], -8, 8) + (150 - p[1]) * .006, 15, 285); }); }
+  return NETC[type] = {n, ed, adj, P};
+}
+SIM.INF3801 = h => sim(h, {
+  ctl: `<div class="ctl"><span class="cl">Tipo de red</span>${segb('g', [['ba', 'Libre de escala (hubs)'], ['ws', 'Mundo pequeño']], 'ba')}</div><div class="ctl"><span class="cl">Inicio</span>${segb('sd', [['hub', 'En el nodo más conectado'], ['low', 'En un nodo periférico']], 'hub')}</div>${sl('b', 'Contagio β', .02, .6, .02, .2)}${sl('gm', 'Recuperación γ', .02, .5, .02, .1)}`,
+  note: 'Modelo SIR sobre la red: cada infectado (rojo) contagia a cada vecino susceptible con probabilidad β por paso y se recupera (gris) con probabilidad γ. Iniciar en un hub acelera la difusión: por eso la centralidad importa en campañas y en epidemias.',
+  init: st => { const N = makeNet(st.g), deg = N.adj.map(a => a.length), r = rng(77); let s0 = 0; deg.forEach((d, i) => { if (st.sd === 'hub' ? d > deg[s0] : d < deg[s0]) s0 = i; }); const X = Array(N.n).fill(0); X[s0] = 1; return {N, X, r, t: 0, H: [[0, N.n - 1, 1, 0]]}; },
+  step: (S, st) => { const nx = S.X.slice(); S.X.forEach((x, i) => { if (x !== 1) return; S.N.adj[i].forEach(j => { if (S.X[j] === 0 && S.r() < st.b) nx[j] = 1; }); if (S.r() < st.gm) nx[i] = 2; }); S.X = nx; S.t++; const c = [0, 0, 0]; S.X.forEach(x => c[x]++); S.H.push([S.t, ...c]); },
+  spf: () => 1, ms: v => 420 / v, done: S => S.t >= 120 || !S.X.includes(1),
+  draw: S => {
+    const {P, ed} = S.N, col = ['var(--c1)', 'var(--bad)', 'var(--mut)'];
+    let g = `<svg class="wplot" viewBox="0 0 600 300">`; ed.forEach(([a, b]) => g += `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="var(--mut)" stroke-opacity=".3"/>`);
+    S.X.forEach((x, i) => g += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${4 + Math.sqrt(S.N.adj[i].length) * 1.6}" fill="${col[x]}" stroke="var(--panel)" stroke-width="1.5"/>`);
+    const H = S.H, n = S.N.n;
+    return `<div class="wgrid2"><div>${g}</svg></div><div>${plot({x0: 0, x1: Math.max(30, S.t), y0: 0, y1: n, lines: [{pts: H.map(x => [x[0], x[1]]), c: 'var(--c1)'}, {pts: H.map(x => [x[0], x[2]]), c: 'var(--bad)', w: 2.8}, {pts: H.map(x => [x[0], x[3]]), c: 'var(--mut)'}], xl: 'Paso', yl: 'Nodos', leg: [['S', 'var(--c1)'], ['I', 'var(--bad)'], ['R', 'var(--mut)']], w: 400, dy: 0})}</div></div>`;
+  },
+  status: S => { const l = S.H[S.H.length - 1], pk = Math.max(...S.H.map(x => x[2])); return `Paso <b>${S.t}</b> · susceptibles <b>${l[1]}</b> · infectados <b>${l[2]}</b> · recuperados <b>${l[3]}</b> · peak <b>${pk}</b>`; }
+});
+
+/* 8. Pronóstico en línea con suavizamiento de Holt */
+SIM.EPG4004 = h => sim(h, {
+  ctl: `<div class="ctl"><span class="cl">Datos</span>${segb('d', [['tr', 'Tendencia + ruido'], ['ch', 'Cambio de nivel'], ['se', 'Estacional']], 'tr')}</div>${sl('a', 'α (nivel)', .05, 1, .05, .4)}${sl('b', 'β (tendencia)', 0, 1, .05, .1)}`,
+  note: 'La serie se revela un punto a la vez. El modelo de Holt actualiza nivel y tendencia con cada dato y pronostica 12 pasos (banda = ±1,96 × error típico × √h). Un α alto reacciona rápido a cambios pero sigue el ruido; un α bajo suaviza pero tarda en adaptarse. Holt no captura estacionalidad: para eso se usa Holt–Winters o SARIMA.',
+  init: st => { const r = rng(8), y = []; for (let t = 0; t < 110; t++) y.push(st.d === 'tr' ? 20 + .3 * t + 2.5 * gauss(r) : st.d === 'ch' ? (t < 55 ? 20 : 34) + 2 * gauss(r) : 25 + .1 * t + 6 * Math.sin(t * 2 * Math.PI / 12) + 1.5 * gauss(r)); return {y, t: 2, L: y[1], T: y[1] - y[0], F: [], E: []}; },
+  step: (S, st) => { const t = S.t, f = S.L + S.T, e = S.y[t] - f; S.F.push([t, f]); S.E.push(e); const L2 = st.a * S.y[t] + (1 - st.a) * (S.L + S.T); S.T = st.b * (L2 - S.L) + (1 - st.b) * S.T; S.L = L2; S.t++; },
+  spf: () => 1, ms: v => 300 / v, done: S => S.t >= S.y.length - 12,
+  draw: S => {
+    const sd = S.E.length > 3 ? Math.sqrt(S.E.reduce((a, e) => a + e * e, 0) / S.E.length) : 3, fc = [], up = [], lo = [];
+    for (let k = 0; k <= 12; k++) { const v = S.L + k * S.T, w = 1.96 * sd * Math.sqrt(Math.max(k, .01)); fc.push([S.t - 1 + k, v]); up.push([S.t - 1 + k, v + w]); lo.push([S.t - 1 + k, v - w]); }
+    const yy = S.y, mn = Math.min(...yy) - 8, mx = Math.max(...yy) + 8;
+    return plot({x0: 0, x1: S.y.length, y0: Math.floor(mn), y1: Math.ceil(mx), areas: [{pts: up, c: 'var(--c2)', op: .15}], lines: [{pts: yy.slice(0, S.t).map((v, i) => [i, v]), c: 'var(--fg)', w: 1.6}, {pts: S.F, c: 'var(--ac)', w: 2, dash: '4 3'}, {pts: fc, c: 'var(--c2)', w: 3}, {pts: lo, c: 'var(--c2)', w: 1, dash: '3 3'}, {pts: up, c: 'var(--c2)', w: 1, dash: '3 3'}, {pts: yy.slice(S.t).map((v, i) => [S.t + i, v]), c: 'var(--mut)', w: 1, dash: '1 4'}], vl: [[S.t - 1, 'var(--mut)', 'hoy']], xl: 'Tiempo', yl: 'Valor', leg: [['Observado', 'var(--fg)'], ['Pronóstico a 1 paso', 'var(--ac)'], ['Pronóstico a 12 pasos', 'var(--c2)']], dy: 0});
+  },
+  status: S => `t = <b>${S.t}</b> · nivel <b>${fmt(S.L, 1)}</b> · tendencia <b>${fmt(S.T, 2)}</b>/paso · MAE <b>${S.E.length ? fmt(S.E.reduce((a, e) => a + Math.abs(e), 0) / S.E.length, 2) : '—'}</b>`
+});
+
+/* 9. HDFS: replicación y fallas de nodos */
+SIM.INF3862 = h => sim(h, {
+  ctl: `${sl('rf', 'Factor de replicación', 1, 3, 1, 3)}${sl('pf', 'Probabilidad de falla por nodo y hora %', 0, 10, 1, 3)}<div class="ctl"><span class="cl">NameNode</span>${segb('rr', [['1', 'Re-replica bloques'], ['0', 'No re-replica']], '1')}</div>`,
+  note: 'Un archivo de 16 bloques se guarda en 8 DataNodes. Cuando un nodo cae (se reemplaza vacío a las 6 h), el NameNode detecta los bloques con menos réplicas de las debidas y crea copias en nodos sanos. Pulse un nodo para forzar su caída. Con factor 1, cualquier falla pierde datos.',
+  init: st => { const r = rng(15), N = Array.from({length: 8}, () => ({b: new Set(), down: 0})); for (let b = 0; b < 16; b++) { const ord = [...Array(8).keys()].sort(() => r() - .5); for (let k = 0; k < st.rf; k++) N[ord[k]].b.add(b); } return {r, N, t: 0, lost: new Set(), rep: 0}; },
+  step: (S, st) => {
+    S.t++;
+    S.N.forEach(n => { if (n.down && S.t >= n.down) n.down = 0; else if (!n.down && S.r() < st.pf / 100) { n.down = S.t + 6; n.b.clear(); } });
+    for (let b = 0; b < 16; b++) { if (S.lost.has(b)) continue; const has = S.N.filter(n => !n.down && n.b.has(b)); if (!has.length) { S.lost.add(b); continue; }
+      if (st.rr === '1' && has.length < st.rf) { const cand = S.N.filter(n => !n.down && !n.b.has(b)); if (cand.length) { cand[Math.floor(S.r() * cand.length)].b.add(b); S.rep++; } } }
+  },
+  spf: () => 1, ms: v => 500 / v, done: S => S.t >= 240 || S.lost.size === 16,
+  draw: (S, st) => `<div class="hdfs">${S.N.map((n, i) => `<button type="button" class="hn ${n.down ? 'down' : ''}" data-n="${i}"><b>DataNode ${i + 1}</b><span>${n.down ? 'caído · vuelve en ' + (n.down - S.t) + ' h' : [...n.b].sort((a, b) => a - b).map(b => `<i style="background:hsl(${b * 22} 60% 52%)">${b + 1}</i>`).join('') || '<em>vacío</em>'}</span></button>`).join('')}</div><div class="hblk">${[...Array(16).keys()].map(b => { const c = S.N.filter(n => !n.down && n.b.has(b)).length; return `<span class="${S.lost.has(b) ? 'lost' : c < st.rf ? 'under' : ''}" style="--h:${b * 22}">${b + 1}<small>${S.lost.has(b) ? '✕' : c + '×'}</small></span>`; }).join('')}</div>`,
+  after: (S, st, out, draw) => { out.onpointerdown = e => { const b = e.target.closest('.hn'); if (!b) return; const n = S.N[+b.dataset.n]; if (!n.down) { n.down = S.t + 6; n.b.clear(); for (let k = 0; k < 16; k++) if (!S.lost.has(k) && !S.N.some(m => !m.down && m.b.has(k))) S.lost.add(k); draw(); } }; },
+  status: S => `Hora <b>${S.t}</b> · bloques disponibles <b>${16 - S.lost.size}/16</b> · perdidos <b class="${S.lost.size ? 'bad' : ''}">${S.lost.size}</b> · réplicas recreadas <b>${S.rep}</b>`
+});
+
+/* 10. Detección de fraude en flujo de transacciones */
+SIM.INF3821 = h => sim(h, {
+  ctl: `${sl('th', 'Umbral de alerta', .05, .95, .01, .55)}${sl('pr', '% de transacciones fraudulentas', .5, 10, .5, 2)}`, live: ['th'],
+  note: 'Llegan transacciones con un puntaje de riesgo del modelo. Las que superan el umbral generan alerta. Mueva el umbral durante la simulación: bajarlo captura más fraudes (recall) pero dispara falsas alarmas (baja la precisión). Costo: fraude no detectado 100 u., alerta falsa 5 u.',
+  init: st => ({r: rng(19), L: [], F: [], n: 0}),
+  step: (S, st) => { for (let i = 0; i < 25; i++) { S.n++; if (S.r() < st.pr / 100) S.F.push(clamp(.7 + .14 * gauss(S.r), 0, 1)); else S.L.push(clamp(.3 + .14 * gauss(S.r), 0, 1)); } },
+  spf: () => 1, ms: v => 200 / v, done: S => S.n >= 8000,
+  draw: (S, st) => {
+    const tp = S.F.filter(s => s >= st.th).length, fn = S.F.length - tp, fp = S.L.filter(s => s >= st.th).length, tn = S.L.length - fp;
+    const HL = hist(S.L, 0, 1, 40), HF = hist(S.F, 0, 1, 40), mL = Math.max(1, ...HL.map(x => x[1])), mF = Math.max(1, ...HF.map(x => x[1]));
+    const pl = plot({x0: 0, x1: 1, y0: 0, y1: 1.05, extra: (sx, sy) => barsP(HL, .025, 'var(--c1)', 1 / mL, .55)(sx, sy) + barsP(HF, .025, 'var(--bad)', 1 / mF, .7)(sx, sy), vl: [[st.th, 'var(--fg)', 'umbral']], xl: 'Puntaje de riesgo', yl: 'Frecuencia relativa', leg: [['Legítimas', 'var(--c1)'], ['Fraudes', 'var(--bad)']], w: 420, dy: 1});
+    const P = tp + fp ? tp / (tp + fp) : 0, R = tp + fn ? tp / (tp + fn) : 0;
+    return `<div class="wgrid2"><div>${pl}</div><div><table class="cm2"><tr><th></th><th>Alerta</th><th>Sin alerta</th></tr><tr><th>Fraude</th><td class="ok">${tp}<small>VP</small></td><td class="ko">${fn}<small>FN</small></td></tr><tr><th>Legítima</th><td class="ko">${fp}<small>FP</small></td><td class="ok">${tn}<small>VN</small></td></tr></table><div class="kpis"><span>Precisión <b>${fmt(P * 100, 1)} %</b></span><span>Recall <b>${fmt(R * 100, 1)} %</b></span><span>F1 <b>${fmt(P + R ? 2 * P * R / (P + R) : 0, 2)}</b></span><span>Costo <b>${(fn * 100 + fp * 5).toLocaleString('es-CL')}</b> u.</span></div></div></div>`;
+  },
+  status: S => `Transacciones <b>${S.n.toLocaleString('es-CL')}</b> · fraudes reales <b>${S.F.length}</b>`
+});
+
+/* 11. Reloj de reporte de incidentes (Ley 21.663) */
+SIM.INF3571 = h => sim(h, {
+  ctl: `<div class="ctl"><span class="cl">Tipo de institución</span>${segb('oiv', [['0', 'Prestador de servicio esencial'], ['1', 'Operador de importancia vital (OIV)']], '0')}</div>`,
+  note: 'Plazos de reporte al CSIRT Nacional según la Ley 21.663 y su reglamento (D.S. 295/2024): alerta temprana en 3 h; segundo reporte en 72 h (24 h para un OIV cuyo servicio esencial se ve afectado); plan de acción del OIV en 7 días corridos; informe final en 15 días corridos. Pulse “Enviar” para cada reporte mientras corre el reloj (el tiempo se acelera después de las primeras horas).',
+  init: st => ({t: 0, sent: {}, oiv: st.oiv === '1', T: [['al', 'Alerta temprana', 3], ['up', 'Segundo reporte: evaluación inicial, gravedad, impacto e IoC', st.oiv === '1' ? 24 : 72], ...(st.oiv === '1' ? [['pl', 'Plan de acción', 168]] : []), ['fi', 'Informe final', 360]]}),
+  step: S => { S.t = Math.min(360, S.t + (S.t < 6 ? .1 : S.t < 80 ? .6 : 2.5)); },
+  spf: () => 1, ms: v => 260 / v, done: S => S.t >= 360,
+  draw: S => {
+    const x = t => 30 + Math.sqrt(t / 360) * 700;
+    let g = `<svg class="wplot" viewBox="0 0 760 120"><line x1="30" x2="730" y1="60" y2="60" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="30" x2="${x(S.t)}" y1="60" y2="60" stroke="var(--ac)" stroke-width="6" stroke-linecap="round"/>`;
+    S.T.forEach(([k, n, d], i) => { const s = S.sent[k], late = s != null ? s > d : S.t > d, c = s != null ? (late ? 'var(--warn)' : 'var(--good)') : late ? 'var(--bad)' : 'var(--mut)'; g += `<line x1="${x(d)}" x2="${x(d)}" y1="${i % 2 ? 66 : 30}" y2="${i % 2 ? 90 : 54}" stroke="${c}" stroke-width="2"/><text class="tk" x="${x(d)}" y="${i % 2 ? 104 : 24}" text-anchor="middle" fill="${c}" font-weight="700">${hrs(d)}</text>`; });
+    g += `<circle cx="${x(S.t)}" cy="60" r="8" fill="var(--ac)" stroke="var(--panel)" stroke-width="3"/></svg>`;
+    return g + `<div class="incl">${S.T.map(([k, n, d]) => { const s = S.sent[k]; const state = s != null ? (s <= d ? `<b class="good">Enviado a las ${hrs(s)} · a tiempo</b>` : `<b class="warn">Enviado a las ${hrs(s)} · fuera de plazo</b>`) : S.t > d ? `<b class="bad">Plazo vencido</b>` : `Quedan <b>${hrs(d - S.t)}</b>`; return `<div class="inc"><span><b>${n}</b><small>Plazo: ${hrs(d)} desde que se toma conocimiento</small></span><span>${state}</span>${s == null ? `<button type="button" class="btn sm pri" data-k="${k}">Enviar</button>` : '<span></span>'}</div>`; }).join('')}</div>`;
+  },
+  after: (S, st, out, draw) => { out.onpointerdown = e => { const b = e.target.closest('button[data-k]'); if (b) { S.sent[b.dataset.k] = S.t; draw(); } }; },
+  status: S => `Tiempo desde que se tomó conocimiento: <b>${hrs(S.t)}</b>`
+});
+
+/* 12. Ajuste de regresión logística: gradiente vs IRLS */
+SIM.EPG4006 = h => sim(h, {
+  ctl: `${sl('b0', 'β₀ verdadero', -2, 2, .1, -.5)}${sl('b1', 'β₁ verdadero', -3, 3, .1, 1.5)}${sl('n', 'Tamaño de muestra n', 30, 400, 10, 150)}<div class="ctl"><span class="cl">Algoritmo</span>${segb('m', [['gd', 'Descenso de gradiente'], ['nw', 'IRLS (Newton–Raphson)']], 'nw')}</div>`,
+  note: 'Se estima β por máxima verosimilitud partiendo de β = (0, 0). IRLS (el algoritmo estándar de los GLM) usa la curvatura de la log-verosimilitud y converge en pocas iteraciones; el gradiente avanza en pasos pequeños. La curva punteada es el modelo verdadero.',
+  init: st => { const r = rng(23), X = [], Y = []; for (let i = 0; i < st.n; i++) { const x = r() * 6 - 3; X.push(x); Y.push(r() < sigm(st.b0 + st.b1 * x) ? 1 : 0); } return {X, Y, b: [0, 0], it: 0, LL: [], J: X.map(() => (r() - .5) * .08)}; },
+  step: (S, st) => {
+    let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0, ll = 0;
+    S.X.forEach((x, i) => { const p = sigm(S.b[0] + S.b[1] * x), y = S.Y[i]; ll += y ? Math.log(p + 1e-12) : Math.log(1 - p + 1e-12); g0 += y - p; g1 += (y - p) * x; const w = p * (1 - p); h00 += w; h01 += w * x; h11 += w * x * x; });
+    if (st.m === 'nw') { const det = h00 * h11 - h01 * h01; if (Math.abs(det) > 1e-9) { S.b[0] += (h11 * g0 - h01 * g1) / det; S.b[1] += (-h01 * g0 + h00 * g1) / det; } }
+    else { S.b[0] += .3 * g0 / S.X.length; S.b[1] += .3 * g1 / S.X.length; }
+    S.it++; S.LL.push([S.it, ll]); S.ll = ll;
+  },
+  spf: () => 1, ms: (v, ) => 520 / v, done: (S, st) => S.it >= (st.m === 'nw' ? 12 : 400),
+  draw: (S, st) => {
+    const cur = [], tru = []; for (let x = -3; x <= 3.001; x += .05) { cur.push([x, sigm(S.b[0] + S.b[1] * x)]); tru.push([x, sigm(st.b0 + st.b1 * x)]); }
+    const ll = S.LL.length ? S.LL : [[0, 0]], lo = Math.min(...ll.map(p => p[1])), hi = Math.max(...ll.map(p => p[1]));
+    return `<div class="wgrid2"><div>${plot({x0: -3, x1: 3, y0: -.08, y1: 1.08, pts: S.X.map((x, i) => [x, S.Y[i] + S.J[i], S.Y[i] ? 'var(--c3)' : 'var(--c4)', 2.8]), lines: [{pts: tru, c: 'var(--mut)', dash: '5 4'}, {pts: cur, c: 'var(--ac)', w: 3}], xl: 'x', yl: 'P(y = 1)', w: 420, dy: 1})}</div><div>${plot({x0: 0, x1: Math.max(st.m === 'nw' ? 12 : 100, S.it), y0: Math.floor(lo - 2), y1: Math.ceil(hi + 2), lines: [{pts: ll, c: 'var(--c2)', w: 2.5}], pts: ll.map(p => [p[0], p[1], 'var(--c2)', 3]), xl: 'Iteración', yl: 'Log-verosimilitud', w: 420, dy: 0})}</div></div>`;
+  },
+  status: (S, st) => `Iteración <b>${S.it}</b> · β̂₀ = <b>${fmt(S.b[0], 3)}</b> (real ${fmt(st.b0, 1)}) · β̂₁ = <b>${fmt(S.b[1], 3)}</b> (real ${fmt(st.b1, 1)})`
+});
+
+/* 13. Monte Carlo de plazos del proyecto */
+SIM.INF3823 = h => sim(h, {
+  ctl: `${sl('bk', 'Backlog (puntos de historia)', 40, 300, 10, 120)}${sl('vm', 'Velocidad media por sprint', 5, 40, 1, 20)}${sl('vs', 'Variabilidad de la velocidad %', 0, 70, 5, 35)}`,
+  note: 'Cada corrida simula sprints con una velocidad aleatoria hasta agotar el backlog. Tras cientos de corridas se obtiene la distribución del plazo: el cálculo “backlog / velocidad media” suele ser optimista. Comprometa fechas con un percentil (P80), no con el promedio.',
+  init: () => ({r: rng(29), runs: [], fin: []}),
+  step: (S, st) => { const run = [st.bk]; let rem = st.bk; while (rem > 0 && run.length < 60) { rem = Math.max(0, rem - Math.max(0, st.vm + st.vm * st.vs / 100 * gauss(S.r))); run.push(rem); } S.runs.push(run); S.fin.push(run.length - 1); },
+  spf: v => Math.ceil(v / 2), ms: () => 70, done: S => S.runs.length >= 400,
+  draw: (S, st) => {
+    const mx = Math.max(10, ...S.fin) + 1, last = S.runs.slice(-50), pc = q => { const a = [...S.fin].sort((x, y) => x - y); return a.length ? a[Math.min(a.length - 1, Math.floor(q * a.length))] : 0; };
+    const H = []; for (let k = 1; k <= mx; k++) H.push([k, S.fin.filter(f => f === k).length]);
+    return `<div class="wgrid2"><div>${plot({x0: 0, x1: mx, y0: 0, y1: st.bk, lines: [...last.map((r, i) => ({pts: r.map((v, k) => [k, v]), c: i === last.length - 1 ? 'var(--ac)' : 'var(--mut)', w: i === last.length - 1 ? 3 : 1})), {pts: [[0, st.bk], [st.bk / st.vm, 0]], c: 'var(--c2)', dash: '6 4', w: 2}], xl: 'Sprint', yl: 'Puntos restantes', w: 420, dy: 0})}</div><div>${plot({x0: 0, x1: mx, y0: 0, y1: Math.max(5, ...H.map(x => x[1])) * 1.1, extra: barsP(H, 1, 'var(--c1)'), vl: S.fin.length ? [[pc(.5), 'var(--c2)', 'P50'], [pc(.8), 'var(--bad)', 'P80']] : [], xl: 'Sprints para terminar', yl: 'Corridas', w: 420, dy: 0})}</div></div>`;
+  },
+  status: (S, st) => { const a = [...S.fin].sort((x, y) => x - y), p = q => a.length ? a[Math.min(a.length - 1, Math.floor(q * a.length))] : '—'; return `Corridas <b>${S.runs.length}</b> · estimación ingenua <b>${fmt(st.bk / st.vm, 1)}</b> sprints · P50 <b>${p(.5)}</b> · P80 <b>${p(.8)}</b> · P95 <b>${p(.95)}</b>`; }
+});
+
+/* 14. Experimento de búsqueda visual (atributos preatentivos) */
+SIM.INF3842 = h => {
+  h.innerHTML = `<div class="wctl"><div class="frow"><div class="ctl"><span class="cl">Tipo de búsqueda</span>${segb('c', [['f', 'Por rasgo (solo color)'], ['j', 'Por conjunción (color + forma)']], 'f')}</div><div class="ctl"><span class="cl">Cantidad de elementos</span>${segb('n', [['8', '8'], ['16', '16'], ['32', '32'], ['48', '48']], '16')}</div></div></div>
+  <div class="simbar"><button class="btn sm pri vgo" type="button">▶ Nuevo ensayo</button><button class="btn sm ghost vrs" type="button">↺ Borrar resultados</button><span class="simst">Encuentre el <b>círculo rojo</b> y haga clic sobre él lo más rápido posible.</span></div><div class="wgrid2"><div class="vfield"></div><div class="vres"></div></div>
+  <p class="wnote">En la búsqueda por rasgo el objetivo “salta a la vista” y el tiempo casi no crece con la cantidad de elementos (procesamiento preatentivo, en paralelo). En la búsqueda por conjunción hay que revisar elemento por elemento y el tiempo aumenta con N. Por eso, en un gráfico, destaque lo importante con un solo canal visual distintivo.</p>`;
+  const R = {f: {}, j: {}}, fld = $('.vfield', h), res = $('.vres', h), st = $('.simst', h); let t0 = 0, cur = null;
+  const cfg = () => ({c: $('[data-seg="c"] .on', h).dataset.v, n: +$('[data-seg="n"] .on', h).dataset.v});
+  $$('[data-seg]', h).forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', s).forEach(x => x.classList.toggle('on', x === b)); }));
+  const drawRes = () => { const L = k => Object.entries(R[k]).map(([n, a]) => [+n, a.reduce((x, y) => x + y, 0) / a.length]).sort((a, b) => a[0] - b[0]); const f = L('f'), j = L('j'), mx = Math.max(1.5, ...f.map(p => p[1]), ...j.map(p => p[1]));
+    res.innerHTML = plot({x0: 0, x1: 52, y0: 0, y1: Math.ceil(mx * 10) / 10 + .2, lines: [{pts: f, c: 'var(--c1)', w: 2.5}, {pts: j, c: 'var(--c4)', w: 2.5}], pts: [...f.map(p => [...p, 'var(--c1)', 5]), ...j.map(p => [...p, 'var(--c4)', 5])], xl: 'Cantidad de elementos N', yl: 'Tiempo promedio (s)', leg: [['Rasgo', 'var(--c1)'], ['Conjunción', 'var(--c4)']], w: 420, dy: 1}); };
+  const go = () => { const {c, n} = cfg(), r = Math.random, cells = [], G = 8, used = new Set(); while (cells.length < n) { const k = Math.floor(r() * G * G); if (!used.has(k)) { used.add(k); cells.push(k); } }
+    let g = `<svg class="wplot vs" viewBox="0 0 320 320">`;
+    cells.forEach((k, i) => { const x = k % G * 40 + 20 + (r() - .5) * 10, y = Math.floor(k / G) * 40 + 20 + (r() - .5) * 10, tgt = i === 0; let col = 'var(--c1)', sq = false;
+      if (tgt) col = 'var(--bad)'; else if (c === 'j') { if (r() < .5) { col = 'var(--bad)'; sq = true; } }
+      g += sq ? `<rect x="${x - 10}" y="${y - 10}" width="20" height="20" fill="${col}" data-t="0"/>` : `<circle cx="${x}" cy="${y}" r="10.5" fill="${col}" data-t="${tgt ? 1 : 0}"/>`; });
+    fld.innerHTML = g + '</svg>'; cur = {c, n}; t0 = performance.now(); st.innerHTML = 'Busque el <b>círculo rojo</b>…'; };
+  fld.addEventListener('pointerdown', e => { if (!cur) return; const t = e.target.closest('[data-t]'); if (!t) return; if (t.dataset.t === '1') { const s = (performance.now() - t0) / 1000; (R[cur.c][cur.n] = R[cur.c][cur.n] || []).push(s); st.innerHTML = `¡Encontrado en <b>${fmt(s, 2)} s</b>! Pulse “Nuevo ensayo” o cambie las condiciones.`; cur = null; drawRes(); } else { t.setAttribute('opacity', '.3'); st.innerHTML = 'Ese no es: busque un <b>círculo</b> rojo.'; } });
+  $('.vgo', h).onclick = go; $('.vrs', h).onclick = () => { R.f = {}; R.j = {}; drawRes(); };
+  fld.innerHTML = `<div class="empty">Pulse “Nuevo ensayo” para comenzar. Repita varias veces con distintas N y ambos tipos de búsqueda.</div>`; drawRes();
+};
+
+/* 15. Generación de texto con un modelo de bigramas */
+SIM.INF3820 = h => {
+  const host = document.createElement('div'); h.innerHTML = `<div class="fld wide"><span class="cl">Corpus de entrenamiento (edítelo)</span><textarea rows="4" class="bgc">El modelo aprende patrones de los datos. El modelo predice la siguiente palabra. La red aprende representaciones de las palabras. Los datos de entrenamiento definen lo que el modelo puede generar. La atención permite al modelo mirar todas las palabras. El modelo genera texto palabra por palabra.</textarea></div>`; h.appendChild(host);
+  const ta = $('.bgc', h); let M = null;
+  const build = () => { const tk = ta.value.toLowerCase().replace(/([.,;:])/g, ' $1 ').split(/\s+/).filter(Boolean), C = {}; let prev = '.'; tk.forEach(w => { (C[prev] = C[prev] || {})[w] = (C[prev][w] || 0) + 1; prev = w; }); return C; };
+  const probs = (w, T) => { const c = M[w] || M['.'] || {}, ks = Object.keys(c); if (!ks.length) return []; const lg = ks.map(k => Math.log(c[k]) / T), m = Math.max(...lg), e = lg.map(x => Math.exp(x - m)), s = e.reduce((a, b) => a + b, 0); return ks.map((k, i) => [k, e[i] / s]).sort((a, b) => b[1] - a[1]); };
+  const S0 = sim(host, {
+    ctl: `${sl('T', 'Temperatura', .1, 2.5, .1, .8)}`, live: ['T'],
+    note: 'Un modelo de bigramas estima P(siguiente palabra | palabra actual) contando pares en el corpus. Las barras muestran las probabilidades para la palabra actual; se muestrea una y se repite. Temperatura baja → texto repetitivo y seguro; alta → más variado y menos coherente. Un LLM hace lo mismo, pero condicionando en miles de palabras previas mediante atención.',
+    init: () => { M = build(); return {r: rng(41), w: ['.'], P: []}; },
+    step: (S, st) => { const P = probs(S.w[S.w.length - 1], st.T); if (!P.length) { S.w.push('.'); return; } let x = S.r(), k = 0; while (k < P.length - 1 && x > P[k][1]) { x -= P[k][1]; k++; } S.w.push(P[k][0]); },
+    spf: () => 1, ms: v => 1100 / v, done: S => S.w.length >= 45,
+    draw: (S, st) => { const P = probs(S.w[S.w.length - 1], st.T).slice(0, 7); let txt = S.w.slice(1).join(' ').replace(/ ([.,;:])/g, '$1'); txt = txt.replace(/(^|\. )([a-záéíóúñ])/g, (m, a, b) => a + b.toUpperCase());
+      const bars = `<svg class="wplot" viewBox="0 0 420 ${P.length * 30 + 10}">${P.map(([k, p], i) => `<text class="tk" x="110" y="${i * 30 + 24}" text-anchor="end">${esc(k)}</text><rect x="118" y="${i * 30 + 10}" width="${p * 280}" height="20" rx="4" fill="var(--ac)" opacity="${.4 + p * .6}"/><text class="tk" x="${124 + p * 280}" y="${i * 30 + 24}">${fmt(p * 100, 1)} %</text>`).join('')}</svg>`;
+      return `<div class="wgrid2"><div class="gen">${esc(txt)}<span class="cur">▍</span></div><div><p class="small mut">Siguiente palabra después de “<b>${esc(S.w[S.w.length - 1])}</b>”:</p>${bars}</div></div>`; },
+    status: S => `Palabras generadas <b>${S.w.length - 1}</b>`
+  });
+  ta.addEventListener('change', () => $('.sr', host).click());
+};
+
+/* 16. Fuerza bruta y efecto avalancha */
+SIM.INF3250 = h => {
+  const host = document.createElement('div'); h.innerHTML = ''; h.appendChild(host);
+  sim(host, {
+    ctl: `${sl('L', 'Largo de la contraseña', 4, 16, 1, 8)}<div class="ctl"><span class="cl">Caracteres posibles</span>${segb('cs', [['10', 'Dígitos (10)'], ['26', 'Minúsculas (26)'], ['62', 'Letras y dígitos (62)'], ['94', 'Con símbolos (94)']], '62')}</div>${sl('sp', 'Intentos por segundo del atacante (10^x)', 3, 12, 1, 10)}`,
+    fm: {sp: v => '10^' + v},
+    note: 'El atacante recorre el espacio de claves (caracteres^largo) a una velocidad dada; el reloj se acelera exponencialmente. En promedio encuentra la clave al revisar la mitad del espacio. Cada carácter extra multiplica el tiempo; un hash lento (bcrypt, Argon2) reduce los intentos por segundo.',
+    init: st => { const sp = Math.pow(st.cs, st.L), r = rng(st.L * 7 + st.cs); return {sp, rate: Math.pow(10, st.sp), t: 0, k: .5 + (r() - .5) * .6, hit: false}; },
+    step: S => { S.t = S.t ? S.t * 1.35 : 1e-3; if (S.t * S.rate >= S.sp * S.k) { S.t = S.sp * S.k / S.rate; S.hit = true; } },
+    spf: () => 1, ms: v => 260 / v, done: S => S.hit || S.t > 3.2e16,
+    draw: S => { const fr = Math.min(1, S.t * S.rate / S.sp); return `<div class="bf"><div class="bfbar"><i style="width:${fr * 100}%"></i><b style="left:${S.k * 100}%"></b></div><div class="kpis"><span>Espacio de claves <b>${S.sp.toExponential(2).replace('.', ',')}</b></span><span>Tiempo simulado <b>${dur(S.t)}</b></span><span>Revisado <b>${fmt(fr * 100, fr < .01 ? 4 : 1)} %</b></span><span>${S.hit ? '<b class="bad">Clave encontrada</b>' : S.t > 3.2e16 ? '<b class="good">Más de mil millones de años: inviable</b>' : 'Buscando…'}</span></div><p class="wnote">Tiempo esperado (mitad del espacio): <b>${dur(S.sp / 2 / S.rate)}</b>. Marcador: posición de la clave en el espacio.</p></div>`; },
+    status: S => S.hit ? 'La fuerza bruta tuvo éxito.' : 'El atacante prueba combinaciones…'
+  });
+  const av = document.createElement('div'); av.className = 'panel note aval';
+  av.innerHTML = `<h3>Efecto avalancha de SHA-256</h3><div class="frow"><label class="fld"><span class="cl">Texto A</span><input class="ha" value="Transferir $100 a Ana"></label><label class="fld"><span class="cl">Texto B</span><input class="hb" value="Transferir $900 a Ana"></label></div><div class="hout"></div><p class="wnote">Un cambio mínimo en la entrada cambia cerca de la mitad de los 256 bits del hash: así se detecta cualquier alteración (integridad).</p>`;
+  h.appendChild(av);
+  const hx = async s => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)]; };
+  const run = async () => { if (!(window.crypto && crypto.subtle)) { $('.hout', av).textContent = 'El navegador no permite calcular SHA-256 aquí.'; return; } const a = await hx($('.ha', av).value), b = await hx($('.hb', av).value); let d = 0, bits = '';
+    for (let i = 0; i < 32; i++) for (let j = 7; j >= 0; j--) { const x = a[i] >> j & 1, y = b[i] >> j & 1; d += x !== y; bits += `<i class="${x !== y ? 'df' : ''}"></i>`; }
+    const H = v => v.map(x => x.toString(16).padStart(2, '0')).join(''); $('.hout', av).innerHTML = `<code class="hh">A: ${H(a)}</code><code class="hh">B: ${H(b)}</code><div class="bits">${bits}</div><div class="kpis"><span>Bits distintos <b>${d} de 256</b> (${fmt(d / 2.56, 1)} %)</span></div>`; };
+  $$('input', av).forEach(i => i.addEventListener('input', run)); run();
+};
+function dur(s) { if (s < 1) return fmt(s * 1000, 1) + ' ms'; if (s < 60) return fmt(s, 1) + ' s'; if (s < 3600) return fmt(s / 60, 1) + ' min'; if (s < 86400) return fmt(s / 3600, 1) + ' h'; if (s < 3.156e7) return fmt(s / 86400, 1) + ' días'; const y = s / 3.156e7; return y < 1e6 ? Math.round(y).toLocaleString('es-CL') + ' años' : y.toExponential(1).replace('.', ',') + ' años'; }
+
+/* 17. k-means paso a paso */
+SIM.EPG4009 = h => sim(h, {
+  ctl: `${sl('k', 'Número de grupos k', 2, 6, 1, 4)}<div class="ctl"><span class="cl">Inicialización</span>${segb('in', [['rnd', 'Aleatoria'], ['pp', 'k-means++']], 'rnd')}</div>${sl('sd', 'Semilla', 1, 20, 1, 3)}`,
+  note: 'Cada iteración alterna dos pasos: (1) asignar cada punto al centroide más cercano y (2) mover cada centroide al promedio de sus puntos. La inercia (suma de distancias²) siempre baja hasta estabilizarse. Pruebe varias semillas con inicio aleatorio: a veces queda en un mínimo local; k-means++ lo evita casi siempre.',
+  init: st => {
+    const r = rng(101), X = [], C0 = [[-2, -1.5], [2, -1.2], [0, 2], [2.4, 2.2]]; C0.forEach(c => { for (let i = 0; i < 60; i++) X.push([c[0] + .55 * gauss(r), c[1] + .55 * gauss(r)]); });
+    const q = rng(st.sd * 13 + 1), C = [];
+    if (st.in === 'pp') { C.push(X[Math.floor(q() * X.length)].slice()); while (C.length < st.k) { const d = X.map(x => Math.min(...C.map(c => (x[0] - c[0]) ** 2 + (x[1] - c[1]) ** 2))), s = d.reduce((a, b) => a + b, 0); let u = q() * s, i = 0; while (u > d[i]) { u -= d[i]; i++; } C.push(X[Math.min(i, X.length - 1)].slice()); } }
+    else for (let i = 0; i < st.k; i++) { const p = X[Math.floor(q() * 60)]; C.push([p[0] + q() * .4, p[1] + q() * .4]); }
+    return {X, C, A: X.map(() => -1), it: 0, ph: 0, tr: C.map(c => [c.slice()]), I: [], stable: false};
+  },
+  step: S => {
+    if (S.ph === 0) { let ch = 0; S.A = S.X.map((x, i) => { let b = 0, bd = 1e9; S.C.forEach((c, j) => { const d = (x[0] - c[0]) ** 2 + (x[1] - c[1]) ** 2; if (d < bd) { bd = d; b = j; } }); if (b !== S.A[i]) ch++; return b; }); S.it++; S.I.push([S.it, S.X.reduce((a, x, i) => a + (x[0] - S.C[S.A[i]][0]) ** 2 + (x[1] - S.C[S.A[i]][1]) ** 2, 0)]); if (!ch) S.stable = true; S.ph = 1; }
+    else { S.C = S.C.map((c, j) => { const P = S.X.filter((_, i) => S.A[i] === j); return P.length ? [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length] : c; }); S.C.forEach((c, j) => S.tr[j].push(c.slice())); S.ph = 0; }
+  },
+  spf: () => 1, ms: v => 1200 / v, done: S => S.stable || S.it >= 40,
+  draw: S => { const col = j => j < 0 ? 'var(--mut)' : `hsl(${j * 62 + 200} 60% 52%)`;
+    const ex = (sx, sy) => S.tr.map((t, j) => `<polyline fill="none" stroke="${col(j)}" stroke-width="2" stroke-dasharray="3 3" points="${t.map(p => sx(p[0]) + ',' + sy(p[1])).join(' ')}"/>`).join('') + S.C.map((c, j) => `<g transform="translate(${sx(c[0])} ${sy(c[1])})"><circle r="11" fill="var(--panel)" stroke="${col(j)}" stroke-width="3"/><path d="M-5 -5L5 5M5 -5L-5 5" stroke="${col(j)}" stroke-width="3"/></g>`).join('');
+    return `<div class="wgrid2"><div>${plot({x0: -4, x1: 4.5, y0: -3.5, y1: 4, pts: S.X.map((x, i) => [x[0], x[1], col(S.A[i]), 3]), extra: ex, xl: 'X₁', yl: 'X₂', w: 420, h: 360, dy: 0})}</div><div>${plot({x0: 0, x1: Math.max(8, S.it), y0: 0, y1: Math.max(100, ...S.I.map(p => p[1])) * 1.1, lines: [{pts: S.I, c: 'var(--c2)', w: 2.5}], pts: S.I.map(p => [...p, 'var(--c2)', 3.5]), xl: 'Iteración', yl: 'Inercia', w: 420, dy: 0})}</div></div>`; },
+  status: S => `Iteración <b>${S.it}</b> · paso: <b>${S.ph === 0 ? 'asignar puntos' : 'mover centroides'}</b>${S.I.length ? ` · inercia <b>${fmt(S.I[S.I.length - 1][1], 1)}</b>` : ''}${S.stable ? ' · <b class="good">convergió</b>' : ''}`
+});
+
+/* 18. MCMC Metropolis–Hastings */
+SIM.EPG4005 = h => sim(h, {
+  ctl: `${sl('ps', 'Desviación de la propuesta', .005, .6, .005, .08)}${sl('n', 'Ensayos n', 5, 100, 1, 20)}${sl('k', 'Éxitos', 0, 100, 1, 14)}`,
+  note: 'La cadena propone θ* = θ + ruido y lo acepta con probabilidad min(1, posterior(θ*)/posterior(θ)). El histograma de las muestras (descartando las 200 primeras de calentamiento) se aproxima a la posterior exacta Beta (prior Beta(2,2)). Propuesta muy pequeña: la cadena avanza lento; muy grande: rechaza casi todo. Una tasa de aceptación de 20–50 % suele ser buena.',
+  init: () => ({r: rng(55), th: .05, ch: [], acc: 0, it: 0}),
+  step: (S, st) => { const k = Math.min(st.k, st.n), lp = t => t <= 0 || t >= 1 ? -Infinity : (2 + k - 1) * Math.log(t) + (2 + st.n - k - 1) * Math.log(1 - t); const p = S.th + st.ps * gauss(S.r); if (Math.log(S.r()) < lp(p) - lp(S.th)) { S.th = p; S.acc++; } S.it++; S.ch.push(S.th); },
+  spf: v => v * 4, done: S => S.it >= 8000,
+  draw: (S, st) => { const k = Math.min(st.k, st.n), a = 2 + k, b = 2 + st.n - k, sm = S.ch.slice(200), H = hist(sm, 0, 1, 50), tot = sm.length || 1, ex = [];
+    const lg = x => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; c.forEach(v => s += v / ++y); return -t + Math.log(2.5066282746310005 * s / x); };
+    for (let x = .005; x < 1; x += .005) ex.push([x, Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - lg(a) - lg(b) + lg(a + b))]);
+    const ym = Math.max(...ex.map(p => p[1])) * 1.25, tr = S.ch.slice(-400);
+    return `<div class="wgrid2"><div>${plot({x0: Math.max(0, S.it - 400), x1: Math.max(400, S.it), y0: 0, y1: 1, lines: [{pts: tr.map((v, i) => [S.it - tr.length + i + 1, v]), c: 'var(--ac)', w: 1.3}], xl: 'Iteración (últimas 400)', yl: 'θ', w: 420, dy: 1})}</div><div>${plot({x0: 0, x1: 1, y0: 0, y1: ym, extra: barsP(H, .02, 'var(--c1)', 1 / (tot * .02), .55), lines: [{pts: ex, c: 'var(--c2)', w: 2.5}], xl: 'θ', yl: 'Densidad', leg: [['Muestras MCMC', 'var(--c1)'], ['Posterior exacta', 'var(--c2)']], w: 420, dy: 0, dx: 1})}</div></div>`; },
+  status: (S, st) => { const sm = S.ch.slice(200), m = sm.length ? sm.reduce((a, b) => a + b, 0) / sm.length : 0, k = Math.min(st.k, st.n); return `Iteraciones <b>${S.it}</b> · aceptación <b>${S.it ? fmt(S.acc / S.it * 100, 0) : 0} %</b> · media MCMC <b>${sm.length ? fmt(m, 3) : '—'}</b> · media exacta <b>${fmt((2 + k) / (4 + st.n), 3)}</b>`; }
+});
+
+/* 19. Simulación de un proceso con colas */
+SIM.INF3803 = h => sim(h, {
+  ctl: `${sl('lam', 'Casos que llegan por hora', 2, 16, 1, 8)}${sl('c1', 'Personas en Registrar (5 min/caso)', 1, 4, 1, 1)}${sl('c2', 'Personas en Revisar (15 min/caso)', 1, 5, 1, 2)}${sl('c3', 'Personas en Aprobar (8 min/caso)', 1, 4, 1, 1)}`,
+  note: 'Simulación de eventos discretos de un proceso de tres actividades durante una jornada larga. Cada punto es un caso en espera. La actividad con utilización cercana al 100 % es el cuello de botella: ahí crece la cola y se dispara el tiempo de ciclo. Agregue personas al cuello de botella y compare.',
+  init: () => ({r: rng(61), t: 0, id: 0, Q: [[], [], []], Sv: [[], [], []], busy: [0, 0, 0], done: [], H: []}),
+  step: (S, st) => {
+    const M = [5, 15, 8], c = [st.c1, st.c2, st.c3]; S.t++;
+    if (S.r() < st.lam / 60) S.Q[0].push({id: S.id++, t0: S.t});
+    for (let k = 2; k >= 0; k--) {
+      S.Sv[k] = S.Sv[k].filter(s => { s.rem--; if (s.rem <= 0) { if (k < 2) S.Q[k + 1].push(s.cs); else S.done.push(S.t - s.cs.t0); return false; } return true; });
+      while (S.Sv[k].length < c[k] && S.Q[k].length) S.Sv[k].push({cs: S.Q[k].shift(), rem: Math.max(1, Math.round(-Math.log(1 - S.r()) * M[k]))});
+      S.busy[k] += S.Sv[k].length / c[k];
+    }
+    if (S.t % 5 === 0) S.H.push([S.t / 60, S.Q[0].length, S.Q[1].length, S.Q[2].length]);
+  },
+  spf: v => v * 3, ms: () => 60, done: S => S.t >= 600,
+  draw: (S, st) => { const N = ['Registrar', 'Revisar', 'Aprobar'], c = [st.c1, st.c2, st.c3], u = S.busy.map(b => S.t ? b / S.t : 0), bn = u.indexOf(Math.max(...u)), col = ['var(--c1)', 'var(--c3)', 'var(--c4)'];
+    let g = `<svg class="wplot" viewBox="0 0 700 170"><defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+    N.forEach((n, k) => { const x = 30 + k * 230; g += `<rect x="${x}" y="70" width="150" height="64" rx="10" fill="color-mix(in srgb,${col[k]} 14%,var(--panel))" stroke="${k === bn && u[k] > .8 ? 'var(--bad)' : col[k]}" stroke-width="${k === bn && u[k] > .8 ? 4 : 2}"/><text class="nt" x="${x + 75}" y="92" text-anchor="middle">${n}</text><text class="tk" x="${x + 75}" y="110" text-anchor="middle">utilización ${fmt(u[k] * 100, 0)} %</text>`;
+      for (let j = 0; j < c[k]; j++) g += `<circle cx="${x + 20 + j * 22}" cy="124" r="6" fill="${j < S.Sv[k].length ? col[k] : 'var(--line)'}"/>`;
+      S.Q[k].slice(0, 36).forEach((_, j) => g += `<circle cx="${x + 8 + j % 12 * 12}" cy="${58 - Math.floor(j / 12) * 12}" r="4.5" fill="var(--warn)"/>`); if (S.Q[k].length > 36) g += `<text class="tk" x="${x + 150}" y="22" text-anchor="end">+${S.Q[k].length - 36}</text>`;
+      if (k < 2) g += `<line x1="${x + 152}" x2="${x + 226}" y1="102" y2="102" stroke="var(--mut)" stroke-width="2" marker-end="url(#ar4)"/>`; });
+    g += `<text class="tk" x="30" y="160">Puntos amarillos: casos en cola · círculos de color: personas ocupadas</text></svg>`;
+    return g + plot({x0: 0, x1: 10, y0: 0, y1: Math.max(5, ...S.H.map(x => Math.max(x[1], x[2], x[3]))) * 1.1, lines: [1, 2, 3].map(k => ({pts: S.H.map(x => [x[0], x[k]]), c: col[k - 1], w: 2.2})), xl: 'Horas', yl: 'Casos en cola', leg: N.map((n, k) => [n, col[k]]), h: 220, dy: 0});
+  },
+  status: S => `Hora <b>${fmt(S.t / 60, 1)}</b> · casos terminados <b>${S.done.length}</b> · tiempo de ciclo promedio <b>${S.done.length ? Math.round(S.done.reduce((a, b) => a + b, 0) / S.done.length) + ' min' : '—'}</b>`
+});
+
+/* 20. Bandidos multibrazo: explorar vs explotar */
+SIM.INF3863 = h => sim(h, {
+  ctl: `${sl('eps', 'ε de ε-greedy', 0, .5, .01, .1)}`,
+  note: 'Un recomendador debe elegir qué mostrar sin conocer la tasa real de clics (CTR) de cada ítem. ε-greedy explora al azar una fracción ε; UCB1 favorece lo incierto; Thompson muestrea de la posterior Beta de cada ítem. El arrepentimiento (regret) acumula los clics perdidos frente a mostrar siempre el mejor ítem.',
+  init: () => { const p = [.10, .15, .12, .22, .08]; const mk = () => ({n: p.map(() => 0), s: p.map(() => 0), reg: 0, H: [[0, 0]]}); return {r: rng(71), p, t: 0, A: {eg: mk(), ucb: mk(), ts: mk(), rnd: mk()}}; },
+  step: (S, st) => {
+    S.t++; const r = S.r, best = Math.max(...S.p), betaS = (a, b) => { const ga = k => { let x = 0; for (let i = 0; i < 1; i++) { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); while (true) { let z, v; do { z = gauss(r); v = 1 + c * z; } while (v <= 0); v = v * v * v; const u = r(); if (u < 1 - .0331 * z ** 4 || Math.log(u) < .5 * z * z + d * (1 - v + Math.log(v))) { x = d * v; break; } } } return x; }; const x = ga(a), y = ga(b); return x / (x + y); };
+    const pick = {eg: A => r() < st.eps ? Math.floor(r() * 5) : A.n.map((n, i) => (A.s[i] + 1) / (n + 2)).reduce((b, v, i, a) => v > a[b] ? i : b, 0),
+      ucb: A => { const z = A.n.indexOf(0); if (z >= 0) return z; return A.n.map((n, i) => A.s[i] / n + Math.sqrt(2 * Math.log(S.t) / n)).reduce((b, v, i, a) => v > a[b] ? i : b, 0); },
+      ts: A => A.n.map((n, i) => betaS(1 + A.s[i], 1 + n - A.s[i])).reduce((b, v, i, a) => v > a[b] ? i : b, 0), rnd: () => Math.floor(r() * 5)};
+    Object.entries(S.A).forEach(([k, A]) => { const i = pick[k](A); A.n[i]++; if (r() < S.p[i]) A.s[i]++; A.reg += best - S.p[i]; if (S.t % 10 === 0) A.H.push([S.t, A.reg]); });
+  },
+  spf: v => v * 4, done: S => S.t >= 3000,
+  draw: S => { const C = {eg: 'var(--c2)', ucb: 'var(--c4)', ts: 'var(--c3)', rnd: 'var(--mut)'}, N = {eg: 'ε-greedy', ucb: 'UCB1', ts: 'Thompson', rnd: 'Al azar'}, T = S.A.ts;
+    const bars = `<svg class="wplot" viewBox="0 0 420 230">${S.p.map((p, i) => { const est = T.n[i] ? (1 + T.s[i]) / (2 + T.n[i]) : .5; return `<text class="tk" x="6" y="${i * 42 + 28}">Ítem ${i + 1}</text><rect x="60" y="${i * 42 + 12}" width="${p * 1200}" height="12" rx="3" fill="var(--mut)" opacity=".5"/><rect x="60" y="${i * 42 + 26}" width="${est * 1200}" height="12" rx="3" fill="var(--c3)"/><text class="tk" x="${66 + Math.max(p, est) * 1200}" y="${i * 42 + 32}">real ${fmt(p * 100, 0)} % · estimado ${fmt(est * 100, 0)} % · ${T.n[i]} veces</text>`; }).join('')}</svg>`;
+    return `<div class="wgrid2"><div>${plot({x0: 0, x1: Math.max(500, S.t), y0: 0, y1: Math.max(10, S.A.rnd.reg) * 1.05, lines: Object.keys(S.A).map(k => ({pts: S.A[k].H, c: C[k], w: k === 'rnd' ? 1.5 : 2.5, dash: k === 'rnd' ? '5 4' : null})), xl: 'Rondas (usuarios)', yl: 'Arrepentimiento acumulado', leg: Object.keys(N).map(k => [N[k], C[k]]), w: 420, dy: 0})}</div><div><p class="small mut">Thompson: CTR real (gris) vs. estimado (verde)</p>${bars}</div></div>`; },
+  status: S => `Ronda <b>${S.t}</b> · ítem 4 (el mejor) mostrado: ε-greedy <b>${S.t ? fmt(S.A.eg.n[3] / S.t * 100, 0) : 0} %</b>, UCB1 <b>${S.t ? fmt(S.A.ucb.n[3] / S.t * 100, 0) : 0} %</b>, Thompson <b>${S.t ? fmt(S.A.ts.n[3] / S.t * 100, 0) : 0} %</b>`
+});
+
+/* 21. Proceso del restaurante chino (Dirichlet) */
+SIM.EPG4011 = h => sim(h, {
+  ctl: `${sl('al', 'Concentración α', .2, 20, .1, 2)}`,
+  note: 'Cada cliente se sienta en una mesa ocupada con probabilidad proporcional a cuántos ya están en ella, o abre una mesa nueva con probabilidad α/(n+α). Así funciona el prior de proceso de Dirichlet: el número de grupos (mesas = clusters) no se fija de antemano y crece como α·ln(1 + n/α). Los grupos grandes atraen más (“los ricos se hacen más ricos”).',
+  init: () => ({r: rng(83), T: [], n: 0, H: [[0, 0]], last: -1}),
+  step: (S, st) => { const u = S.r() * (S.n + st.al); let acc = 0, j = -1; for (let i = 0; i < S.T.length; i++) { acc += S.T[i]; if (u < acc) { j = i; break; } } if (j < 0) { S.T.push(1); j = S.T.length - 1; } else S.T[j]++; S.n++; S.last = j; S.H.push([S.n, S.T.length]); },
+  spf: () => 1, ms: v => 260 / v, done: S => S.n >= 300,
+  draw: (S, st) => { const mx = Math.max(1, ...S.T); let g = `<svg class="wplot" viewBox="0 0 420 300">`;
+    S.T.slice(0, 48).forEach((c, i) => { const x = 35 + i % 8 * 50, y = 32 + Math.floor(i / 8) * 46, rr = 6 + 16 * Math.sqrt(c / mx); g += `<circle cx="${x}" cy="${y}" r="${rr}" fill="hsl(${i * 47 % 360} 55% 55%)" ${i === S.last ? 'stroke="var(--fg)" stroke-width="3"' : ''}/><text class="tk" x="${x}" y="${y + 4}" text-anchor="middle" fill="#fff" font-weight="700">${c}</text>`; });
+    if (S.T.length > 48) g += `<text class="tk" x="410" y="295" text-anchor="end">+${S.T.length - 48} mesas más</text>`;
+    const E = []; for (let n = 0; n <= 300; n += 5) E.push([n, st.al * Math.log(1 + n / st.al)]);
+    return `<div class="wgrid2"><div>${g}</svg></div><div>${plot({x0: 0, x1: 300, y0: 0, y1: Math.max(10, st.al * Math.log(1 + 300 / st.al), S.T.length) * 1.1, lines: [{pts: E, c: 'var(--c2)', dash: '6 4', w: 2}, {pts: S.H, c: 'var(--ac)', w: 2.5}], xl: 'Clientes (datos)', yl: 'Mesas (grupos)', leg: [['Simulado', 'var(--ac)'], ['Esperado α·ln(1+n/α)', 'var(--c2)']], w: 420, dy: 0})}</div></div>`; },
+  status: S => `Clientes <b>${S.n}</b> · mesas <b>${S.T.length}</b> · mesa más grande <b>${S.T.length ? Math.max(...S.T) : 0}</b>`
+});
+
+/* 22. Imputación múltiple con reglas de Rubin */
+SIM.EPG4008 = h => sim(h, {
+  ctl: `${sl('m', 'Número de imputaciones m', 2, 50, 1, 20)}${sl('p', '% de Y faltante (MAR)', 10, 60, 5, 35)}`,
+  note: 'Cada imputación: (1) remuestrea los casos completos (bootstrap) para reflejar la incertidumbre del modelo, (2) ajusta Y ~ X y (3) imputa cada faltante con la predicción más un error aleatorio. Las m estimaciones se combinan con las reglas de Rubin: la varianza total suma la variabilidad dentro y entre imputaciones. Una sola imputación determinista da un intervalo demasiado estrecho.',
+  init: st => {
+    const r = rng(21), n = 200, X = [], Y = []; for (let i = 0; i < n; i++) { const x = gauss(r); X.push(x); Y.push(50 + 8 * x + 5 * gauss(r)); }
+    const q = rng(5), sc = X.map(x => 1 - sigm(2.2 * x) * .9 - q() * .1), th = [...sc].sort((a, b) => a - b)[Math.floor(n * st.p / 100)], miss = sc.map(v => v < th);
+    const fit = idx => { const xs = idx.map(i => X[i]), ys = idx.map(i => Y[i]), mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length; let sxy = 0, sxx = 0; xs.forEach((x, k) => { sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; }); const b1 = sxy / sxx, b0 = my - b1 * mx, sd = Math.sqrt(xs.reduce((a, x, k) => a + (ys[k] - b0 - b1 * x) ** 2, 0) / (xs.length - 2)); return {b0, b1, sd}; };
+    const obs = [...Array(n).keys()].filter(i => !miss[i]), f = fit(obs), si = Y.map((y, i) => miss[i] ? f.b0 + f.b1 * X[i] : y), sm = si.reduce((a, b) => a + b, 0) / n, sv = si.reduce((a, b) => a + (b - sm) ** 2, 0) / (n - 1) / n;
+    return {r: rng(st.m + st.p), X, Y, miss, obs, fit, n, tm: Y.reduce((a, b) => a + b, 0) / n, single: [sm, sv], E: []};
+  },
+  step: S => { const bs = S.obs.map(() => S.obs[Math.floor(S.r() * S.obs.length)]), f = S.fit(bs), v = S.Y.map((y, i) => S.miss[i] ? f.b0 + f.b1 * S.X[i] + f.sd * gauss(S.r) : y), m = v.reduce((a, b) => a + b, 0) / S.n, w = v.reduce((a, b) => a + (b - m) ** 2, 0) / (S.n - 1) / S.n; S.E.push([m, w]); },
+  spf: () => 1, ms: v => 700 / v, done: (S, st) => S.E.length >= st.m,
+  draw: (S, st) => { const m = S.E.length, Qb = m ? S.E.reduce((a, e) => a + e[0], 0) / m : 0, W = m ? S.E.reduce((a, e) => a + e[1], 0) / m : 0, B = m > 1 ? S.E.reduce((a, e) => a + (e[0] - Qb) ** 2, 0) / (m - 1) : 0, T = W + (1 + 1 / Math.max(m, 1)) * B;
+    const rows = [['Media verdadera', S.tm, 0, 'var(--c5)'], ['Imputación única (regresión)', S.single[0], 1.96 * Math.sqrt(S.single[1]), 'var(--c4)'], ...(m > 1 ? [['Imputación múltiple (Rubin)', Qb, 1.96 * Math.sqrt(T), 'var(--c3)']] : [])];
+    const lo = S.tm - 4, hi = S.tm + 4;
+    const ex = (sx, sy) => S.E.map((e, i) => `<circle cx="${sx(e[0])}" cy="${sy(.25 + (i % 10) * .05)}" r="4" fill="var(--c1)" opacity=".7"/>`).join('') + rows.map((r, i) => `<line x1="${sx(r[1] - r[2])}" x2="${sx(r[1] + r[2])}" y1="${sy(1.05 + i * .32)}" y2="${sy(1.05 + i * .32)}" stroke="${r[3]}" stroke-width="5" stroke-linecap="round"/><circle cx="${sx(r[1])}" cy="${sy(1.05 + i * .32)}" r="6" fill="${r[3]}"/><text class="tk" x="${sx(lo) + 4}" y="${sy(1.05 + i * .32) - 9}">${r[0]}</text>`).join('');
+    return plot({x0: lo, x1: hi, y0: 0, y1: 2, nt: 4, extra: ex, vl: [[S.tm, 'var(--c5)']], fy: () => '', xl: 'Estimación de la media de Y (puntos azules: una por imputación)', dy: 0, dx: 1}) + `<div class="kpis"><span>Dentro W <b>${fmt(W, 3)}</b></span><span>Entre B <b>${fmt(B, 3)}</b></span><span>Total T = W + (1 + 1/m)B <b>${fmt(T, 3)}</b></span><span>Fracción de información faltante <b>${T ? fmt((1 + 1 / Math.max(m, 1)) * B / T * 100, 0) : 0} %</b></span></div>`; },
+  status: (S, st) => `Imputaciones <b>${S.E.length}/${st.m}</b> · faltantes <b>${S.miss.filter(Boolean).length}</b> de ${S.n}`
+});
+
 /* ===== Página Aprende IA ===== */
 const PK = 'aprende-ia-v1';
 const ld = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
 const sv = o => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) { } };
 let PR = ld(), VIEW = (() => { try { return localStorage.getItem(PK + '-v') || 'fam'; } catch (e) { return 'fam'; } })();
 const byId = id => C.find(c => c.id === id);
+const ORD = () => FAM.flatMap(f => C.filter(c => c.fam === f.id));
 const famOf = id => FAM.find(f => f.id === id);
 const done = c => (PR[c.id] || []).length;
 const pct = c => Math.round(done(c) / c.units.length * 100);
@@ -1454,7 +1981,7 @@ function listView() {
   let body = '';
   body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
-  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, una simulación animada, ideas clave, autoevaluación y bibliografía. Elija un curso y avance por unidades.</p>
     <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
     <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>
@@ -1465,17 +1992,18 @@ function evBar(ev) {
   return `<div class="evb">${ev.map((e, i) => `<span style="flex:${e[1]};background:${pal[i]}" title="${esc(e[0])}: ${e[1]} %"><b>${e[1]} %</b></span>`).join('')}</div><div class="legend">${ev.map((e, i) => `<span><i class="lg" style="background:${pal[i]}"></i>${esc(e[0])}</span>`).join('')}</div>`;
 }
 function courseView(c) {
-  const f = famOf(c.fam), i = C.indexOf(c), prev = C[i - 1], next = C[i + 1], d = PR[c.id] || [];
+  const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [];
   const unit = (u, k) => `<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
     <div class="revb"><p class="aiu-x">${u.x}</p><h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
   const pn = w => `<div class="ai-pn ${w}" role="navigation" aria-label="Cursos anterior y siguiente">${prev ? `<a class="ai-nb prev" href="#aprende/${prev.id}"><span class="ai-ar">‹</span><span><small>Retroceder</small><b>${esc(prev.nombre)}</b></span></a>` : '<span></span>'}<a class="ai-home" href="#aprende" title="Volver al menú de Aprende IA"><span aria-hidden="true">☰</span> Menú Aprende IA <small>${i + 1}/${C.length}</small></a>${next ? `<a class="ai-nb next" href="#aprende/${next.id}"><span><small>Avanzar</small><b>${esc(next.nombre)}</b></span><span class="ai-ar">›</span></a>` : '<span></span>'}</div>`;
   return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>${pn('ai-top')}
    <header class="mh"><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
-    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>${c.nota ? `<p class="small ai-nota"><b class="warn">Nota:</b> ${c.nota}</p>` : ''}</header>
+    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}${c.prof ? `<span class="pill">${c.prof}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div></header>
    <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo ideas clave</span></label></div>
     <ol class="ai-steps">${c.units.map((u, k) => `<li><button type="button" class="${d.includes(k) ? 'ok' : ''}" data-go="${k}"><span>${k + 1}</span>${esc(u.t)}</button></li>`).join('')}</ol>
     <div class="ai-prog"><i style="width:${pct(c)}%"></i></div><p class="small mut">${d.length} de ${c.units.length} unidades aprendidas</p></section>
    <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
+   <section class="panel ai-sim"><div class="ch"><h3>Simulación</h3><span class="sp"></span><span class="pill">animada</span></div><div class="ai-s"></div></section>
    <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
    <section class="panel"><h3>Objetivo del curso</h3><ul class="ai-ra">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
    
@@ -1485,6 +2013,7 @@ function courseView(c) {
 }
 function wireCourse(root, c) {
   try { W[c.w]($('.ai-w', root)); } catch (e) { $('.ai-w', root).innerHTML = `<div class="empty">No se pudo dibujar el visual.</div>`; }
+  try { if (SIM[c.id]) SIM[c.id]($('.ai-s', root)); else $('.ai-sim', root).remove(); } catch (e) { console.error(e); $(".ai-s", root).innerHTML = `<div class="empty">No se pudo iniciar la simulación.</div>`; }
   const mark = k => { const d = PR[c.id] = PR[c.id] || []; const i = d.indexOf(k); if (i < 0) d.push(k); else d.splice(i, 1); sv(PR);
     const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
     $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
@@ -1496,8 +2025,8 @@ function wireCourse(root, c) {
   $$('.aiq', root).forEach(q => { const Q = c.q[+q.dataset.q]; $$('.aiq-o button', q).forEach(b => b.onclick = () => { const ok = +b.dataset.j === Q.c; $$('.aiq-o button', q).forEach(x => { x.classList.remove('good', 'bad'); if (+x.dataset.j === Q.c && ok) x.classList.add('good'); }); b.classList.add(ok ? 'good' : 'bad'); const e = $('.aiq-e', q); e.hidden = false; e.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Correcto.' : 'Revise de nuevo.'}</b> ${ok ? esc(Q.e) : 'Pista: vuelva a la unidad relacionada y lea las ideas clave.'}`; }); });
 }
 function wireList(root) {
-  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? c.units.map(u => u.t + ' ' + u.x).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
-  $('#aiReset', root).onclick = () => { if (!totD()) return; PR = {}; sv(PR); render('aprende'); };
+  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? (c.id + ' ' + c.units.map(u => u.t + ' ' + u.x).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
+  $('#aiReset', root).onclick = e => { const b = e.currentTarget; if (!totD()) { b.textContent = 'Sin avance que reiniciar'; setTimeout(() => b.textContent = 'Reiniciar avance', 1600); return; } if (b.dataset.cf) { PR = {}; sv(PR); render('aprende'); return; } b.dataset.cf = 1; b.textContent = '¿Confirmar? Pulse de nuevo'; b.classList.add('warnb'); setTimeout(() => { if (b.isConnected) { delete b.dataset.cf; b.textContent = 'Reiniciar avance'; b.classList.remove('warnb'); } }, 3500); };
 }
 function render(id) {
   const root = document.getElementById('aprende'); if (!root) return;
