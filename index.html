@@ -581,6 +581,32 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+#aprende .ai-niv{display:inline-block;font:700 .62rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:9px;color:#fff}
+#aprende .ai-niv.nB{background:var(--good)}#aprende .ai-niv.nI{background:var(--c2)}#aprende .ai-niv.nA{background:var(--c4)}
+#aprende .aic-o{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ac);color:var(--acfg);font:700 .72rem var(--mono);margin-right:6px}
+#aprende .aic-h{min-height:18px;justify-content:flex-start!important}
+#aprende .aic-d{font-size:.8rem;line-height:1.35;color:var(--mut)}
+#aprende .ai-meta .ai-niv{align-self:center}
+#aprende .ai-para{margin-top:12px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--ac) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line));font-size:.98rem}
+#aprende .ai-para b{color:var(--ac)}
+#aprende .ai-stp{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+#aprende .ai-stp h3{margin:0;font:700 1.05rem var(--disp)}#aprende .ai-stp p{margin:2px 0 0;font-size:.85rem;color:var(--mut)}
+#aprende .ai-sn{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ac);color:var(--acfg);font:800 .95rem var(--mono);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 55%,#000)}
+#aprende .ai-stp-h{margin:22px 0 12px}
+#aprende .ai-gl{margin:4px 0 0;padding-left:1.3em;display:grid;gap:4px}
+#aprende .ai-link{margin:12px 0 0;font-size:.86rem;color:var(--mut)}
+#aprende .lnk{font:600 .86rem var(--sans);color:var(--ac);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#aprende .ai-es{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--good) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 35%,var(--line));margin-bottom:12px}
+#aprende .ai-es b{font:800 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--good)}#aprende .ai-es p{margin:4px 0 0;font-size:1.02rem;line-height:1.55}
+#aprende .ai-tec h4{margin-top:0}
+#aprende .ai-lee{margin:8px 0 4px;padding:8px 12px;border-left:4px solid var(--c2);background:var(--soft);border-radius:0 8px 8px 0;font-size:.92rem}
+#aprende .ai-lee b{font:700 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}#aprende .ai-lee p{margin:3px 0 0}
+#aprende.ai-key .ai-tec,#aprende.ai-key .ai-pasos,#aprende.ai-key .ai-pasos+*,#aprende.ai-key .aiu h4:not(.ai-ikh){}
+#aprende.ai-key .ai-tec,#aprende.ai-key .ai-ej{display:none}
+#aprende abbr.gl{text-decoration:underline dotted color-mix(in srgb,var(--ac) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help;outline-offset:2px}
+#aprende abbr.gl:focus{outline:2px solid var(--ac);border-radius:3px}
+#glpop{position:fixed;z-index:9999;padding:10px 12px;border-radius:10px;background:var(--panel);color:var(--fg);border:1px solid var(--ac);box-shadow:0 12px 30px -8px rgba(0,0,0,.45);font:400 .86rem/1.45 var(--sans);pointer-events:none}
+#glpop b{display:block;font-weight:700;color:var(--ac);margin-bottom:2px}
 #aprende .aiu>summary.ai-hl{background:color-mix(in srgb,var(--ac) 16%,transparent);border-radius:8px;transition:background .3s}
 #aprende .ai-ra{list-style:none;padding:0;gap:10px}
 #aprende .ai-ra li{padding:10px 12px 10px 14px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:0 9px 9px 0;background:var(--bg)}
@@ -2146,13 +2172,184 @@ const RAX = {
   'Reconocer que la imputación múltiple funciona bien si la falta depende de variables observadas (MAR), y que si depende del valor faltante (MNAR) se requiere un análisis de sensibilidad.']
 };
 
+/* ===== Fase 1: facilidad de comprensión ===== */
+const NIV = {B: 'Básico', I: 'Intermedio', A: 'Avanzado'};
+const CI = {
+ INF3842:{n:'B',o:1,p:'Convertir datos en gráficos que se entienden de un vistazo, como un panel que muestra en segundos si una planta cumple su meta de producción.'},
+ INF3862:{n:'B',o:2,p:'Guardar y procesar volúmenes de datos que no caben en un solo computador, como años de lecturas de miles de sensores.'},
+ INF3851:{n:'B',o:3,p:'Lograr que los datos de una organización sean confiables y tengan responsables claros, para que todos los informes digan lo mismo.'},
+ INF3821:{n:'B',o:4,p:'Ver cómo se usa la ciencia de datos en casos reales: detectar fraudes, reconocer imágenes, segmentar clientes o anticipar fenómenos naturales.'},
+ INF3571:{n:'B',o:5,p:'Conocer las reglas legales que se deben cumplir al usar tecnología y datos en Chile, desde los delitos informáticos hasta el reporte de incidentes.'},
+ INF3250:{n:'B',o:6,p:'Proteger la información y los sistemas de una organización frente a ataques, errores y fallas.'},
+ INF3823:{n:'B',o:7,p:'Pasar de una idea a un prototipo que funciona, construido por etapas, y explicarlo en un informe técnico claro.'},
+ INF3803:{n:'B',o:8,p:'Descubrir cómo funciona realmente un proceso (compras, atención, mantención) a partir de los registros de los sistemas, y dónde se atasca.'},
+ EPG4009:{n:'I',o:9,p:'Resumir muchas variables medidas a la vez y encontrar grupos parecidos, como estaciones de monitoreo con comportamientos similares.'},
+ EPG4004:{n:'I',o:10,p:'Entender datos que cambian en el tiempo y pronosticar sus próximos valores, como la demanda eléctrica de mañana.'},
+ EPG4006:{n:'I',o:11,p:'Predecir respuestas que no son números comunes: sí/no, conteos o proporciones, como la probabilidad de que un cliente se vaya.'},
+ INF3812:{n:'I',o:12,p:'Construir redes neuronales que aprenden de ejemplos a reconocer imágenes, sonidos o patrones en señales.'},
+ INF3863:{n:'I',o:13,p:'Sugerir a cada persona lo que probablemente le interesa, como hacen las tiendas en línea y las plataformas de música.'},
+ INF3801:{n:'I',o:14,p:'Analizar redes de personas o sistemas conectados: quién es clave, qué grupos existen y cómo se difunde la información.'},
+ IMT3870:{n:'I',o:15,p:'Hacer que cálculos enormes terminen en minutos en vez de días, repartiéndolos entre muchos procesadores.'},
+ EPG4005:{n:'I',o:16,p:'Combinar lo que ya se sabe con los datos nuevos para estimar algo con su incertidumbre, como la tasa de falla de un equipo.'},
+ EPG4008:{n:'I',o:17,p:'Analizar bases de datos con valores vacíos sin llegar a conclusiones equivocadas.'},
+ EPG4007:{n:'I',o:18,p:'Estimar cuánto duran los equipos antes de fallar y decidir cuándo conviene mantenerlos o reemplazarlos.'},
+ INF3820:{n:'I',o:19,p:'Hacer que un computador entienda, clasifique y genere texto, como derivar reclamos o resumir documentos.'},
+ EPG4003:{n:'A',o:20,p:'Representar con grafos cómo se relacionan muchas variables inciertas y razonar con ellas, como en un sistema de diagnóstico de fallas.'},
+ INF3813:{n:'A',o:21,p:'Usar redes neuronales avanzadas que recuerdan secuencias, comprimen información o generan datos nuevos.'},
+ EPG4011:{n:'A',o:22,p:'Construir modelos bayesianos para datos agrupados o sin estructura fija, como comparar muchas plantas que tienen pocos datos cada una.'}
+};
+const ES = {
+ INF3812:['Una red neuronal es una cadena de multiplicaciones y sumas. Entrenarla es como bajar un cerro con niebla: se da un paso pequeño hacia donde el error baja más, una y otra vez.','El perceptrón es la neurona más simple: suma las entradas con distinta importancia y decide “sí” o “no”. Solo sabe separar con una línea recta.','Al apilar varias capas de neuronas, la red puede dibujar fronteras curvas. Cuando se equivoca, reparte la culpa del error entre sus conexiones, de atrás hacia adelante, y las corrige un poco.','Una CNN mira la imagen por partes con una pequeña “lupa” que detecta bordes, luego formas y luego objetos completos, como lo hace la vista humana.','Las redes profundas ya reconocen objetos, voz y patrones en señales. Herramientas como PyTorch hacen los cálculos difíciles de forma automática.'],
+ EPG4003:['Un modelo gráfico es un mapa de qué variables influyen en cuáles. Saber qué no depende de qué permite simplificar un problema enorme.','Una red bayesiana dibuja causas con flechas: lluvia → pasto mojado. Con ella se calcula qué tan probable es cada causa cuando se observa un efecto.','Cuando las relaciones no tienen dirección (como píxeles vecinos que se parecen), se usan grafos sin flechas: cada variable depende solo de sus vecinas.','Inferir es responder preguntas como “¿qué tan probable es una falla si el motor está caliente?”. Se hace sumando ordenadamente todas las posibilidades.','Los números de cada tabla se aprenden contando casos en los datos. Si faltan datos, se rellenan por estimación y se repite hasta que todo calza.'],
+ INF3851:['Gobernar los datos es decidir quién manda sobre ellos, con qué reglas y quién responde si algo sale mal, igual que se hace con el dinero o los equipos.','El gobierno de datos agrupa muchas tareas: dónde se guardan, quién los ve, cómo se integran, cómo se describen y si son correctos.','Un dato es de calidad si está completo, es correcto, no se repite y llega a tiempo. Medirlo permite corregir el problema donde nace.','Un programa de gobierno empieza en pequeño: se elige un área importante, se nombran responsables y luego se extiende al resto.','Según cómo se guarden los datos (un gran almacén central o muchos dominios independientes) cambia la forma de controlarlos.','El gobierno de datos se apoya en la seguridad, el control de riesgos y las leyes: comparten reglas y controles.','Usar datos con ética es usarlos solo para lo que se informó, en la cantidad justa y sin perjudicar ni discriminar a nadie.','Los casos reales enseñan que los programas fallan por falta de responsables y de foco, no por falta de herramientas.'],
+ INF3813:['Una red recurrente lee una secuencia paso a paso y guarda una memoria de lo que ya vio, como cuando se lee una frase palabra por palabra.','Un autoencoder aprende a comprimir y reconstruir datos. Si algo no se reconstruye bien, probablemente es raro: así detecta anomalías.','Una GAN enfrenta a un falsificador y a un detective: uno crea datos falsos y el otro intenta descubrirlos. Ambos mejoran hasta que lo falso parece real.','Las redes con memoria aprenden a fijarse en las partes importantes de la información, como cuando se busca una respuesta en un texto.','Los sistemas complejos combinan piezas simples: una red que ve imágenes con otra que escribe texto, por ejemplo, para describir una foto.'],
+ IMT3870:['Un supercomputador son muchos computadores conectados que trabajan juntos en el mismo problema.','Como muchas personas comparten el supercomputador, cada trabajo se pone en una fila y un programa decide cuándo y dónde se ejecuta.','Con el doble de procesadores no siempre se va el doble de rápido: la parte del trabajo que no se puede repartir pone un límite.','Varios trabajadores comparten la misma mesa de trabajo (memoria): rápido, pero hay que coordinarse para no pisarse.','Cada trabajador tiene su propia mesa y se comunican enviándose mensajes. Así se puede escalar a miles de computadores.','Una tarjeta gráfica tiene miles de núcleos simples que hacen la misma operación a la vez sobre muchos datos.','Algunos procesadores tienen decenas de núcleos y operan sobre varios números a la vez; hay que escribir el código para aprovecharlo.','Entrenar redes neuronales es multiplicar matrices enormes; por eso se acelera con tarjetas gráficas y repartiendo los datos.','Con librerías de Python se puede repartir el procesamiento de datos entre núcleos y computadores sin cambiar de herramienta.'],
+ EPG4007:['Se estudia cuánto tiempo pasa hasta que algo falla. Interesan dos cosas: la probabilidad de seguir funcionando y el riesgo de fallar en cada momento.','A veces no se ve la falla: el equipo seguía funcionando cuando terminó el estudio. Ese dato incompleto igual aporta información y no se debe descartar.','Se supone una forma para la duración de los equipos (por ejemplo, Weibull) y se ajusta a los datos. Permite saber si el riesgo crece con la edad.','El modelo de Cox mide cuánto aumenta o disminuye el riesgo de falla según condiciones como temperatura o carga, sin suponer una forma fija.','Kaplan–Meier calcula la curva de supervivencia directamente de los datos, como una escalera que baja cada vez que algo falla.'],
+ INF3801:['Las redes sociales generan datos de personas conectadas: quién sigue a quién y quién conversa con quién.','Una red se dibuja con puntos (personas) y líneas (relaciones). Con eso se calculan caminos y distancias.','La centralidad mide qué tan importante es alguien en la red: por cuántas conexiones tiene o por ser puente entre grupos.','Las redes reales tienen pocos “súper conectados” y muchos con pocas conexiones, y casi todos están a pocos pasos de distancia.','Antes de analizar se limpian y preparan los datos; luego se clasifica o agrupa a las personas según sus características.','Una comunidad es un grupo que se conecta mucho entre sí y poco con el resto, como un grupo de amigos.','La información se contagia como un virus: depende de qué tan fácil se transmite y de quién la recibe primero.','Las personas se juntan con quienes se les parecen, y además se influyen entre sí. Separar ambos efectos no es fácil.','Estas técnicas sirven para recomendar contactos, detectar cuentas falsas o medir la opinión pública.'],
+ EPG4004:['Una serie de tiempo es una medición repetida en el tiempo. Suele tener una tendencia (sube o baja), ciclos que se repiten y ruido.','Una serie estable oscila alrededor de un promedio. Hoy se parece a ayer: eso se aprovecha para predecir.','Si la serie sube sin parar, se analizan sus cambios de un periodo a otro en vez de sus valores; así se vuelve estable y se puede modelar.','También se puede predecir con otras variables, como usar la temperatura para predecir el consumo eléctrico.','En finanzas los precios son difíciles de predecir, pero los periodos de calma y de nerviosismo sí se agrupan y se pueden modelar.'],
+ INF3862:['Big Data son datos tan grandes, rápidos o variados que un computador normal no alcanza. La solución es repartirlos entre muchos computadores.','Hadoop guarda los archivos en pedazos copiados en varios computadores (HDFS) y los procesa en paralelo: cada uno trabaja su parte y luego se juntan los resultados.','Alrededor de Hadoop hay herramientas para consultar con SQL, guardar tablas enormes, mover datos y programar tareas.','Spark hace lo mismo que Hadoop pero trabajando en memoria, lo que lo hace mucho más rápido cuando hay que repetir cálculos.','Hoy estas plataformas se arriendan en la nube y se pagan por uso, sin comprar servidores.','Muchos problemas terminan en elegir la mejor opción entre millones; existen programas especializados que la encuentran.'],
+ INF3821:['Una red neuronal aprende a reconocer objetos en fotos, por ejemplo defectos en piezas de una línea de producción.','Con los registros de los sistemas se reconstruye cómo se ejecuta realmente un proceso y dónde se atasca.','Con los datos de una plataforma de aprendizaje se puede anticipar quién podría abandonar y ofrecer apoyo a tiempo.','Las empresas montan “cañerías” de datos que reciben, procesan y entregan información y modelos funcionando todos los días.','Un modelo revisa cada pago y alerta los sospechosos. La dificultad es que los fraudes son muy pocos entre millones de pagos normales.','Un sistema lee documentos médicos y sugiere otros parecidos, para encontrar información relevante más rápido.','Se agrupa a los clientes según cuánto, cada cuánto y qué compran, para ofrecer a cada grupo lo que le interesa.','Se analizan datos de sismos, clima o satélites para entender y anticipar fenómenos naturales.'],
+ INF3571:['El derecho se adapta a la tecnología: usa reglas antiguas cuando sirven y crea nuevas cuando no alcanzan.','En el trabajo, la empresa puede controlar sus sistemas, pero respetando la privacidad de las personas. El teletrabajo tiene reglas propias.','Entrar sin permiso a un sistema, dañarlo o defraudar con medios informáticos son delitos con penas definidas por ley.','Un contrato hecho por internet es válido como uno en papel, y quien compra en línea tiene derechos como el de retracto.','Los datos personales solo se pueden usar con una finalidad legítima, cuidando su seguridad y respetando los derechos de su titular.','El software y los contenidos digitales tienen autor y dueño; las licencias dicen qué se puede hacer con ellos.','La ley exige a ciertas organizaciones gestionar sus riesgos digitales y avisar rápido de los incidentes a la autoridad.','Tecnologías nuevas como criptomonedas o la nube traen nuevas reglas y obligan a revisar los contratos.'],
+ EPG4006:['La regresión lineal predice números comunes. Un GLM la amplía para predecir también respuestas sí/no, conteos o valores siempre positivos.','Para respuestas sí/no se predice una probabilidad entre 0 y 1 con una curva en forma de S (regresión logística).','Cuando hay más de dos opciones (por ejemplo bajo, medio, alto) se predice la probabilidad de cada una.','Para contar cosas (fallas por mes, llamadas por hora) se usa un modelo que nunca predice valores negativos.','Para montos o tiempos que siempre son positivos y tienen valores muy altos de vez en cuando, se usan otras distribuciones.','Para porcentajes o proporciones, que siempre están entre 0 y 1, se usa un modelo que respeta esos límites.'],
+ INF3823:['Antes de construir se define qué problema se resuelve, para quién y cómo se sabrá si funcionó.','El backlog es la lista ordenada de todo lo que se podría construir, escrito desde el punto de vista de quien lo usará.','Se trabaja en ciclos cortos y fijos; al final de cada uno hay algo nuevo que funciona y se puede mostrar.','Primero se construye la versión más simple que funcione de punta a punta y después se mejora.','Cada mejora se prueba con datos y se compara con cómo se hacía antes.','Se muestra lo avanzado, se escucha a los usuarios y se ajusta el rumbo.','Antes de escribir se decide para quién es el informe y qué debe decidir quien lo lea.','Un informe técnico sigue un orden fijo para que el lector encuentre rápido lo que busca.','Escribir técnico es escribir claro: una idea por párrafo y cifras en vez de adjetivos.','Cada gráfico o tabla tiene número, título y fuente, y se explica en el texto.','Todo lo que se toma de otros se cita; parafrasear también requiere cita.','Se revisa el informe con una lista de verificación y se presenta con una demostración.'],
+ INF3842:['Un gráfico traduce números en posiciones, largos y colores. La posición es lo que el ojo compara con más exactitud.','Hay gráficos para cada tipo de dato: barras y puntos para tablas, árboles para jerarquías y redes para relaciones.','Un buen gráfico se diseña según la pregunta del usuario: primero una vista general y luego el detalle que pida.','Hay formas especiales para mostrar el tiempo, mapas, texto y redes.'],
+ INF3820:['El lenguaje es ambiguo: la misma idea se dice de muchas formas y una palabra puede significar varias cosas.','Para que un computador procese texto, se separa en palabras, se limpia y se convierte en números que representan su importancia.','Clasificar texto es asignarle una etiqueta, como “reclamo”, “consulta” o “spam”.','Extraer entidades es encontrar en un texto nombres de personas, empresas, lugares, fechas o montos.','Los modelos generativos escriben texto palabra por palabra, eligiendo la más probable según todo lo anterior.'],
+ INF3250:['La seguridad de la información protege tres cosas: que solo la vea quien debe, que no se altere y que esté disponible cuando se necesita.','El malware es software dañino, y una vulnerabilidad es una debilidad que alguien puede aprovechar. Mantener todo actualizado cierra muchas puertas.','La criptografía convierte la información en un código que solo puede leer quien tiene la clave correcta.','Se protege la red separándola en zonas, filtrando el tráfico y vigilando lo que pasa por ella.','Muchos ataques aprovechan errores de programación. Por eso la seguridad se considera desde el diseño del software.','La seguridad se administra con políticas, normas como ISO 27001, capacitación y planes para responder a incidentes.','Los datos de las personas se protegen usando solo lo necesario, ocultando su identidad cuando se puede y avisando si se filtran.'],
+ EPG4009:['El análisis de componentes principales busca las direcciones donde los datos varían más, para resumir muchas variables en pocas.','El análisis factorial supone que detrás de muchas variables hay pocas causas ocultas, como “satisfacción” detrás de varias preguntas de una encuesta.','La correlación canónica busca cómo se relacionan dos grupos de variables entre sí.','El análisis discriminante busca la combinación de variables que mejor separa grupos ya conocidos.','El análisis de conglomerados agrupa casos parecidos sin saber de antemano a qué grupo pertenece cada uno.','El análisis de correspondencias dibuja en un mapa qué categorías de dos variables tienden a aparecer juntas.','Cuando los mismos casos se miden con distintos grupos de variables, estos métodos los comparan y los combinan.'],
+ EPG4005:['El enfoque bayesiano parte de lo que ya se cree, lo combina con los datos nuevos y obtiene una creencia actualizada.','El resultado no es un solo número, sino un rango de valores posibles con su probabilidad, que se puede usar para decidir y predecir.','Cuando las cuentas son demasiado difíciles, se simulan miles de valores posibles y se usan como aproximación del resultado.'],
+ INF3803:['La minería de procesos usa los registros de los sistemas para ver cómo se trabaja realmente, no cómo dice el manual.','El insumo es una tabla con tres columnas: qué caso, qué actividad y cuándo ocurrió.','A partir de esa tabla se dibuja automáticamente el diagrama del proceso real.','Se compara lo que realmente pasó con lo que debía pasar, para encontrar saltos, repeticiones y desvíos.','Con tiempos y responsables se detectan esperas y cuellos de botella, y se proponen mejoras.'],
+ INF3863:['Para recomendar se usa lo que la persona calificó, compró, vio o escuchó.','Se puede recomendar lo que gustó a personas parecidas, o cosas parecidas a las que ya le gustaron.','Un buen recomendador no solo acierta: también muestra variedad y novedades.','Los métodos avanzados aprenden a ordenar la lista y a probar opciones nuevas sin dejar de mostrar lo que funciona.','Cada tipo de producto se recomienda distinto: la música se repite, una película se ve una vez y un grupo debe ponerse de acuerdo.'],
+ EPG4011:['Cuando hay muchos grupos (plantas, sucursales), cada grupo aprende de los demás: un grupo con pocos datos se acerca al promedio general.','La misma idea sirve para respuestas sí/no o conteos, como comparar tasas de falla entre plantas.','Algunos modelos dejan que los datos decidan cuántos grupos existen, en vez de fijarlo de antemano.'],
+ EPG4008:['Lo importante es por qué falta el dato: por azar, por algo que sí se conoce o por el propio valor faltante.','Borrar las filas incompletas o rellenar con el promedio es fácil, pero puede llevar a conclusiones equivocadas.','Una buena solución es rellenar los vacíos varias veces de forma razonable, analizar cada versión y combinar los resultados.','Si el dato falta por su propio valor, no hay solución perfecta: se prueban distintos supuestos y se reporta cómo cambian los resultados.']
+};
+const LEE = {
+ INF3812:{0:'θ ← θ − η·∇L(θ): los pesos nuevos son los pesos actuales menos un paso pequeño (η, la tasa de aprendizaje) en la dirección en que el error sube más rápido. Es decir, se camina cuesta abajo en el error.',1:'ŷ = sign(w·x + b): se multiplica cada entrada por su peso, se suman, se agrega el sesgo b y, si el total es positivo, la respuesta es “sí”; si es negativo, “no”.'},
+ EPG4003:{0:'P(A|B) = P(B|A)·P(A)/P(B): la probabilidad de A sabiendo que ocurrió B es qué tan probable es B cuando ocurre A, por qué tan probable era A antes, dividido por qué tan probable es B en general.',1:'P(X₁,…,Xₙ) = Π P(Xᵢ | padres(Xᵢ)): la probabilidad de todo el sistema es la multiplicación de la probabilidad de cada variable, considerando solo sus causas directas.'},
+ INF3813:{0:'hₜ = f(W·hₜ₋₁ + U·xₜ): la memoria en el paso t se calcula combinando la memoria del paso anterior con el dato nuevo.'},
+ IMT3870:{2:'S = T₁/Tₚ: cuántas veces más rápido corre el programa con p procesadores que con uno. Amdahl, S(p) = 1/((1−f) + f/p): si una parte (1−f) no se puede repartir, el speedup nunca supera 1/(1−f).'},
+ EPG4007:{0:'S(t) = P(T > t): probabilidad de que el equipo siga funcionando después del tiempo t. h(t): riesgo de fallar justo ahora, sabiendo que llegó funcionando hasta t.',2:'S(t) = exp(−(t/λ)ᵏ): λ es la vida característica (a esa edad ya ha fallado cerca del 63 % de los equipos) y k dice si el riesgo baja (k < 1), se mantiene (k = 1) o sube con la edad (k > 1).',3:'h(t|x) = h₀(t)·exp(β·x): el riesgo de un equipo es un riesgo base multiplicado por un factor que depende de sus condiciones. Si exp(β) = 2, esa condición duplica el riesgo en todo momento.',4:'Ŝ(t) = Π(1 − dᵢ/nᵢ): en cada momento en que hay fallas, se multiplica por la fracción que sobrevive (de nᵢ equipos en riesgo, fallan dᵢ).'},
+ INF3801:{3:'P(k) ∝ k^−γ: la probabilidad de que un nodo tenga k conexiones cae rápidamente al crecer k, pero no a cero: hay muchísimos nodos con pocas conexiones y unos pocos con muchísimas.'},
+ EPG4004:{1:'yₜ = φ·yₜ₋₁ + εₜ: el valor de hoy es una fracción φ del valor de ayer más una sorpresa aleatoria ε.',2:'Δyₜ = yₜ − yₜ₋₁: en vez de los valores, se analizan los cambios de un periodo al siguiente; así desaparece la tendencia.'},
+ EPG4006:{0:'g(μ) = Xβ: el promedio esperado no se modela directo, sino transformado por la función de enlace g, para que la predicción respete sus límites.',1:'logit(p) = ln(p/(1−p)) = β₀ + β₁x: el logaritmo de los odds (probabilidad de que ocurra dividida por la de que no ocurra) crece en línea recta con x.',3:'ln(μ) = Xβ: el logaritmo del conteo esperado es lineal; por eso el conteo predicho siempre es positivo y cada unidad de x lo multiplica por exp(β).'},
+ INF3820:{1:'TF-IDF = tf × log(N/df): una palabra pesa más en un documento si se repite en él (tf) y si aparece en pocos de los N documentos (df pequeño).'},
+ EPG4009:{1:'X = ΛF + ε: cada variable observada es una mezcla de pocos factores ocultos F, con pesos Λ, más una parte propia ε.'},
+ EPG4005:{0:'p(θ|y) ∝ p(y|θ)·p(θ): lo que se cree sobre θ después de ver los datos es proporcional a lo que se creía antes, multiplicado por qué tan bien explica cada valor de θ los datos observados.'},
+ EPG4011:{0:'θⱼ ~ N(μ, τ²): el valor de cada grupo j proviene de una distribución común con promedio μ y dispersión τ; cuanto menor es τ, más se parecen los grupos.'},
+ EPG4008:{2:'T = W + (1 + 1/m)·B: la incertidumbre total suma la incertidumbre normal de cada análisis (W, dentro) y cuánto difieren los resultados entre imputaciones (B, entre).'}
+};
+/* unidad que explica el visual [0] y la simulación [1] */
+const VL = {INF3812:[2,0],EPG4003:[1,3],INF3851:[1,2],INF3813:[0,2],IMT3870:[2,3],EPG4007:[2,0],INF3801:[2,6],EPG4004:[0,3],INF3862:[1,1],INF3821:[0,4],INF3571:[0,6],EPG4006:[1,0],INF3823:[2,2],INF3842:[0,0],INF3820:[1,4],INF3250:[0,2],EPG4009:[0,4],EPG4005:[0,2],INF3803:[2,4],INF3863:[1,3],EPG4011:[0,2],EPG4008:[0,2]};
+/* glosario: [variantes, definición] */
+const GL = [
+ [['red neuronal','redes neuronales'],'Modelo formado por capas de “neuronas” que multiplican, suman y transforman datos; aprende ajustando esos pesos con ejemplos.'],
+ [['descenso de gradiente'],'Método para minimizar el error: se ajustan los parámetros dando pasos pequeños en la dirección en que el error baja más rápido.'],
+ [['función de pérdida'],'Fórmula que mide qué tan equivocadas son las predicciones del modelo; entrenar es hacerla lo más pequeña posible.'],
+ [['tasa de aprendizaje'],'Tamaño del paso al ajustar los parámetros: muy grande hace oscilar el entrenamiento; muy pequeña lo hace lento.'],
+ [['sobreajuste'],'Cuando un modelo memoriza los datos de entrenamiento (incluido su ruido) y falla con datos nuevos.'],
+ [['regularización'],'Técnicas que penalizan modelos demasiado complejos para evitar el sobreajuste.'],
+ [['perceptrón'],'La neurona artificial más simple: suma ponderada de entradas seguida de un umbral.'],
+ [['retropropagación','backpropagation'],'Algoritmo que calcula cómo contribuye cada peso al error, propagando el error desde la salida hacia la entrada.'],
+ [['activaciones no lineales','función de activación'],'Función que se aplica a la salida de cada neurona (ReLU, sigmoide, tanh) y permite que la red aprenda relaciones curvas.'],
+ [['pooling'],'Operación que reduce el tamaño de una imagen intermedia quedándose con un resumen (por ejemplo, el máximo) de cada zona.'],
+ [['transfer learning'],'Reutilizar una red ya entrenada con muchos datos y ajustarla a un problema nuevo con pocos datos.'],
+ [['LSTM'],'Tipo de red recurrente con “compuertas” que deciden qué recordar y qué olvidar; maneja dependencias largas.'],
+ [['autoencoder'],'Red que aprende a comprimir y reconstruir sus entradas; el error de reconstrucción delata datos anómalos.'],
+ [['GAN'],'Red generativa adversaria: un generador crea datos falsos y un discriminador intenta detectarlos; compiten hasta que lo falso parece real.'],
+ [['atención'],'Mecanismo que asigna pesos a las partes de la entrada según su relevancia para la tarea actual.'],
+ [['Transformer'],'Arquitectura basada en atención que procesa todas las palabras a la vez; base de los grandes modelos de lenguaje.'],
+ [['embeddings','word embeddings'],'Representación de palabras u objetos como vectores numéricos donde los elementos parecidos quedan cerca.'],
+ [['TF-IDF'],'Peso de una palabra en un documento: alto si se repite en él y es rara en el resto de los documentos.'],
+ [['NER','entidades nombradas'],'Reconocimiento de entidades: encontrar nombres de personas, organizaciones, lugares, fechas o montos en un texto.'],
+ [['F1'],'Promedio armónico de precisión y recall; resume en un número qué tan bien se detecta una clase.'],
+ [['matriz de confusión'],'Tabla que cruza lo real con lo predicho: aciertos y cada tipo de error.'],
+ [['independencia condicional'],'Dos variables son independientes dado una tercera si, conocida esta, una no aporta información sobre la otra.'],
+ [['red bayesiana'],'Grafo con flechas entre variables donde cada una tiene una tabla de probabilidades según sus causas directas.'],
+ [['d-separación'],'Regla para leer en el grafo si dos variables son independientes dado lo que se observa.'],
+ [['máxima verosimilitud'],'Elegir los parámetros que hacen más probables los datos observados.'],
+ [['verosimilitud'],'Qué tan probables son los datos observados para cada valor posible de los parámetros.'],
+ [['a priori'],'Lo que se cree sobre un parámetro antes de ver los datos, expresado como distribución de probabilidad.'],
+ [['posterior'],'Lo que se cree sobre un parámetro después de combinar el conocimiento previo con los datos.'],
+ [['EM'],'Algoritmo Expectation–Maximization: alterna estimar los datos ocultos y reajustar los parámetros hasta converger.'],
+ [['MCMC','cadenas de Markov'],'Métodos que generan muchas muestras de una distribución difícil mediante una caminata aleatoria que converge a ella.'],
+ [['intervalos de credibilidad'],'Rango que contiene el parámetro con una probabilidad dada según la posterior (por ejemplo, 95 %).'],
+ [['priors conjugados'],'Distribuciones previas que, combinadas con ciertos datos, dan una posterior de la misma familia y fácil de calcular.'],
+ [['proceso de Dirichlet'],'Distribución sobre agrupaciones que permite que el número de grupos crezca con los datos.'],
+ [['procesos gaussianos'],'Distribución sobre funciones que permite ajustar curvas flexibles con su incertidumbre.'],
+ [['censurado','censura'],'Dato incompleto: se sabe que la falla no había ocurrido hasta cierto momento, pero no cuándo ocurrió.'],
+ [['función de supervivencia'],'Probabilidad de que algo siga funcionando después de un tiempo t.'],
+ [['función de riesgo'],'Tasa instantánea de falla en el tiempo t, sabiendo que no ha fallado antes.'],
+ [['Weibull'],'Distribución muy usada para duraciones; su parámetro de forma indica si el riesgo de falla baja, se mantiene o sube con la edad.'],
+ [['Kaplan–Meier'],'Estimador de la curva de supervivencia a partir de los datos, considerando los censurados.'],
+ [['modelo de Cox'],'Modelo que mide cómo las condiciones multiplican el riesgo de falla, sin suponer la forma del riesgo base.'],
+ [['estacionaria'],'Serie cuyo promedio, variabilidad y dependencia no cambian con el tiempo.'],
+ [['autocorrelación','ACF'],'Correlación de una serie consigo misma desfasada k periodos; muestra memoria y ciclos.'],
+ [['ARIMA'],'Modelo de series de tiempo que combina dependencia del pasado (AR), diferencias (I) y errores pasados (MA).'],
+ [['GARCH'],'Modelo para series cuya variabilidad cambia en el tiempo, como la volatilidad de los precios.'],
+ [['HDFS'],'Sistema de archivos de Hadoop: divide archivos en bloques y guarda copias en varios computadores.'],
+ [['MapReduce'],'Modelo de procesamiento en dos fases: transformar cada dato (map) y agrupar y combinar por clave (reduce).'],
+ [['YARN'],'Administrador de recursos de Hadoop: decide qué tareas corren en qué máquinas.'],
+ [['Spark'],'Plataforma de procesamiento distribuido en memoria, más rápida que MapReduce en tareas repetitivas.'],
+ [['data lake'],'Repositorio que guarda datos de todo tipo en su formato original, para analizarlos después.'],
+ [['data warehouse'],'Base de datos integrada y ordenada para informes y análisis de negocio.'],
+ [['data mesh'],'Enfoque donde cada área de negocio es dueña de sus datos y los publica como un producto con estándares comunes.'],
+ [['data steward'],'Responsable de las definiciones, reglas de calidad y buen uso de los datos de un área.'],
+ [['linaje'],'Registro del origen de un dato y de todas las transformaciones por las que pasó.'],
+ [['metadatos'],'Datos que describen otros datos: significado, origen, formato, responsable.'],
+ [['speedup'],'Cuántas veces más rápido corre un programa en paralelo que en un solo procesador.'],
+ [['ley de Amdahl'],'Límite del speedup: la parte del programa que no se puede paralelizar acota la ganancia máxima.'],
+ [['OpenMP'],'Herramienta para paralelizar programas en un solo computador con varios núcleos que comparten memoria.'],
+ [['MPI'],'Estándar para que procesos en distintos computadores se comuniquen enviándose mensajes.'],
+ [['GPU'],'Tarjeta gráfica: miles de núcleos simples ideales para operar en paralelo sobre muchos datos.'],
+ [['SLURM'],'Software que administra la fila de trabajos y asigna recursos en un supercomputador.'],
+ [['centralidad'],'Medida de importancia de un nodo en una red (por conexiones, por ser puente o por cercanía al resto).'],
+ [['intermediación'],'Centralidad que cuenta cuántos caminos más cortos entre otros nodos pasan por un nodo: mide su papel de puente.'],
+ [['modularidad'],'Indicador de qué tan bien se divide una red en comunidades densas por dentro y poco conectadas entre sí.'],
+ [['homofilia'],'Tendencia a relacionarse con personas parecidas.'],
+ [['función de enlace'],'En un GLM, transformación que conecta el promedio esperado con la combinación lineal de variables.'],
+ [['logit'],'Logaritmo de los odds: ln(p/(1−p)); convierte una probabilidad entre 0 y 1 en un número sin límites.'],
+ [['razón de odds'],'Cuántas veces se multiplican los odds (probabilidad de que ocurra / de que no ocurra) al aumentar una variable en una unidad.'],
+ [['sobredispersión'],'Cuando los datos varían más de lo que supone el modelo, por ejemplo más de lo esperado en un Poisson.'],
+ [['devianza'],'Medida de qué tan mal ajusta un GLM; sirve para comparar modelos.'],
+ [['ACP'],'Análisis de componentes principales: resume muchas variables en pocas direcciones que conservan la mayor variabilidad.'],
+ [['vectores propios','valor propio'],'En el ACP, las direcciones principales de variación (vectores) y cuánta varianza explica cada una (valores).'],
+ [['k-means'],'Algoritmo que agrupa datos en k grupos alternando asignar cada punto al centro más cercano y mover los centros.'],
+ [['silueta'],'Indicador de qué tan bien asignado está cada punto a su grupo frente al grupo vecino (de −1 a 1).'],
+ [['MCAR'],'Faltantes completamente al azar: la falta no depende de nada.'],
+ [['MAR'],'Faltantes al azar condicional: la falta depende de variables que sí se observan.'],
+ [['MNAR'],'Faltantes no al azar: la falta depende del propio valor que falta.'],
+ [['imputación múltiple'],'Rellenar los faltantes varias veces con valores plausibles, analizar cada versión y combinar los resultados.'],
+ [['log de eventos'],'Tabla de registros de un proceso con caso, actividad y fecha-hora.'],
+ [['redes de Petri'],'Notación gráfica para modelar procesos con lugares, transiciones y fichas.'],
+ [['filtrado colaborativo'],'Recomendar según lo que gustó a personas con gustos parecidos.'],
+ [['arranque en frío','cold start'],'Dificultad para recomendar a usuarios o productos nuevos sin historial.'],
+ [['nDCG'],'Métrica de ranking que premia poner los elementos relevantes en las primeras posiciones.'],
+ [['factorización matricial'],'Descomponer la matriz de calificaciones en factores ocultos de usuarios y productos.'],
+ [['tríada CIA'],'Confidencialidad, integridad y disponibilidad: los tres objetivos de la seguridad de la información.'],
+ [['ransomware'],'Malware que cifra los datos de la víctima y exige un pago por recuperarlos.'],
+ [['CVE'],'Identificador público y único de una vulnerabilidad de software conocida.'],
+ [['funciones hash'],'Funciones que generan una huella digital de tamaño fijo; cualquier cambio en la entrada cambia la huella.'],
+ [['criptografía asimétrica','asimétrica'],'Cifrado con un par de claves: la pública cifra o verifica y la privada descifra o firma.'],
+ [['OWASP Top 10'],'Lista de referencia de los riesgos de seguridad más críticos en aplicaciones web.'],
+ [['backlog'],'Lista ordenada por prioridad de todo lo que el producto podría incluir.'],
+ [['sprints'],'Ciclos de trabajo de duración fija (1 a 2 semanas) que terminan con un incremento demostrable.'],
+ [['producto mínimo viable','MVP'],'La versión más simple que entrega valor y permite aprender de usuarios reales.'],
+ [['historia de usuario'],'Requerimiento escrito desde la mirada de quien lo usa: como [rol], quiero [acción], para [beneficio].'],
+ [['ADR'],'Registro de decisión de arquitectura: documento breve con contexto, opciones, decisión y consecuencias.'],
+ [['línea base'],'Valor de referencia (la situación actual o el método más simple) contra el que se mide una mejora.'],
+ [['canales visuales'],'Propiedades visuales usadas para representar datos: posición, largo, ángulo, área, color, forma.'],
+ [['preatentivos'],'Rasgos visuales que el ojo detecta sin esfuerzo y en paralelo, como un color distinto.'],
+ [['treemaps','treemap'],'Gráfico de rectángulos anidados cuya área es proporcional al valor de cada elemento de una jerarquía.'],
+ [['ANCI'],'Agencia Nacional de Ciberseguridad de Chile, creada por la Ley 21.663.'],
+ [['GDPR'],'Reglamento General de Protección de Datos de la Unión Europea, referente de la Ley 21.719.']
+];
+
 /* ===== Página Aprende IA ===== */
 const PK = 'aprende-ia-v1';
 const ld = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
 const sv = o => { try { localStorage.setItem(PK, JSON.stringify(o)); } catch (e) { } };
-let PR = ld(), VIEW = (() => { try { return localStorage.getItem(PK + '-v') || 'fam'; } catch (e) { return 'fam'; } })();
+let PR = ld(), VIEW = (() => { try { const v = localStorage.getItem(PK + '-v2'); return v === 'fam' ? 'fam' : 'ord'; } catch (e) { return 'ord'; } })();
 const byId = id => C.find(c => c.id === id);
-const ORD = () => FAM.flatMap(f => C.filter(c => c.fam === f.id));
+const ORD = () => VIEW === 'ord' ? C.slice().sort((a, b) => ((CI[a.id] || {}).o || 99) - ((CI[b.id] || {}).o || 99)) : FAM.flatMap(f => C.filter(c => c.fam === f.id));
 const famOf = id => FAM.find(f => f.id === id);
 const done = c => (PR[c.id] || []).length;
 const pct = c => Math.round(done(c) / c.units.length * 100);
@@ -2160,44 +2357,70 @@ const totU = () => C.reduce((a, c) => a + c.units.length, 0), totD = () => C.red
 const min = c => Math.max(10, Math.round(c.units.reduce((a, u) => a + (u.x.length + u.k.join(' ').length) / 900 * 4, 0) + 8));
 const robot = cls => `<svg class="robot ${cls || ''}" viewBox="0 0 48 48" aria-hidden="true"><use href="#robot"/></svg>`;
 
+const nivB = c => { const n = (CI[c.id] || {}).n; return n ? `<span class="ai-niv n${n}">${NIV[n]}</span>` : ''; };
 function card(c) {
-  const f = famOf(c.fam), p = pct(c);
-  return `<a class="aic" href="#aprende/${c.id}" data-id="${c.id}" style="--g:${f.g}"><b>${esc(c.nombre)}</b><span class="aic-m">${c.units.length} unidades · ~${min(c)} min</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
+  const f = famOf(c.fam), p = pct(c), o = (CI[c.id] || {}).o;
+  return `<a class="aic" href="#aprende/${c.id}" data-id="${c.id}" style="--g:${f.g}"><span class="aic-h">${VIEW === 'ord' && o ? `<span class="aic-o">${o}</span>` : ''}${nivB(c)}</span><b>${esc(c.nombre)}</b><span class="aic-d">${esc((CI[c.id] || {}).p || '')}</span><span class="aic-m">${c.units.length} unidades · ~${min(c)} min</span><span class="aic-p"><i style="width:${p}%"></i></span></a>`;
 }
 function listView() {
   let body = '';
-  body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
+  if (VIEW === 'ord') body = ['B', 'I', 'A'].map(n => { const cs = C.filter(c => (CI[c.id] || {}).n === n).sort((a, b) => CI[a.id].o - CI[b.id].o); return `<section class="aig"><h3 class="aig-h"><span>${NIV[n]} · ${n === 'B' ? 'para empezar' : n === 'I' ? 'requiere lo básico' : 'requiere estadística o redes neuronales'}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>`; }).join('');
+  else body = FAM.map(f => { const cs = C.filter(c => c.fam === f.id); return cs.length ? `<section class="aig"><h3 class="aig-h" style="--g:${f.g}"><span>${f.t}</span><span class="cnt">${cs.length}</span></h3><div class="aigrid">${cs.map(card).join('')}</div></section>` : ''; }).join('');
   const P = Math.round(totD() / totU() * 100);
-  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">El plan de cada curso, explicado en forma técnica y breve, con un visual interactivo, una simulación animada, ideas clave, objetivos con ejemplos y bibliografía. Abierto a cualquier persona con interés en aprender, en un entorno didáctico, interactivo y simplificado. Elija un curso y avance a su ritmo.</p>
-    <div class="stats"><div><b>${C.length}</b><span>cursos con programa</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${FAM.length}</b><span>áreas</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
-    <div class="ai-bar"><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
-    <div id="aiList">${body}</div>
-    `;
-}
-function evBar(ev) {
-  const pal = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
-  return `<div class="evb">${ev.map((e, i) => `<span style="flex:${e[1]};background:${pal[i]}" title="${esc(e[0])}: ${e[1]} %"><b>${e[1]} %</b></span>`).join('')}</div><div class="legend">${ev.map((e, i) => `<span><i class="lg" style="background:${pal[i]}"></i>${esc(e[0])}</span>`).join('')}</div>`;
+  return `<div class="hero ai-hero">${robot('big')}<p class="eyebrow">Aprende IA · La Guía Aplicada con tecnología en Ingeniería</p><h1>Aprende IA</h1><p class="lead">Abierto a cualquier persona con interés en aprender, en un entorno didáctico, interactivo y simplificado. Cada curso sigue el mismo camino: <b>qué lograrás</b>, <b>explora</b> con un visual, <b>observa</b> una simulación, <b>comprende</b> cada unidad primero “en simple” y luego en detalle técnico, y <b>aplica</b> con ejemplos reales. Los términos subrayados muestran su significado al tocarlos.</p>
+    <div class="stats"><div><b>${C.length}</b><span>cursos</span></div><div><b>${totU()}</b><span>unidades explicadas</span></div><div><b>${GL.length}</b><span>términos en el glosario</span></div><div><b>${P} %</b><span>su avance</span></div></div></div>
+    <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="ord" class="${VIEW === 'ord' ? 'on' : ''}">Orden sugerido</button><button type="button" data-v="fam" class="${VIEW !== 'ord' ? 'on' : ''}">Por área</button></div><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
+    <div id="aiList">${body}</div>`;
 }
 function courseView(c) {
-  const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [];
+  const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [], L = LEE[c.id] || {}, V = VL[c.id] || [];
+  const step = (n, t, s) => `<div class="ai-stp"><span class="ai-sn">${n}</span><div><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}</div></div>`;
+  const link = k => k == null ? '' : `<p class="ai-link">Se explica en: <button type="button" class="lnk" data-go="${k}">Unidad ${k + 1} · ${esc(c.units[k].t)} ›</button></p>`;
   const unit = (u, k) => `${u.parte ? `<h3 class="ai-parte">${esc(u.parte)}</h3>` : ''}<details class="panel aiu ${d.includes(k) ? 'ok' : ''}" data-u="${k}" ${k === 0 ? 'open' : ''}><summary><span class="idx">${k + 1}</span><span class="aiu-t">${esc(u.t)}</span><span class="aiu-ok" aria-hidden="true">✓</span></summary>
-    <div class="revb"><p class="aiu-x">${u.x}</p>${u.pasos ? `<h4>Cómo se hace</h4><ol class="ai-pasos">${u.pasos.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${u.ej ? `<div class="ai-ej"><h4>${esc(u.ejt || 'Ejemplo')}</h4>${u.ej}</div>` : ''}${u.chk ? `<h4>Lista de verificación</h4><ul class="ai-chk">${u.chk.map(x => `<li><label><input type="checkbox"> <span>${x}</span></label></li>`).join('')}</ul><p class="small mut ai-chkp"></p>` : ''}<h4>Ideas clave</h4><ul>${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
+    <div class="revb">${(ES[c.id] || [])[k] ? `<div class="ai-es"><b>En simple</b><p>${esc(ES[c.id][k])}</p></div>` : ''}<div class="ai-tec"><h4>Explicación técnica</h4><p class="aiu-x">${u.x}</p>${L[k] ? `<div class="ai-lee"><b>Cómo se lee la fórmula</b><p>${esc(L[k])}</p></div>` : ''}</div>${u.pasos ? `<h4>Cómo se hace</h4><ol class="ai-pasos">${u.pasos.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${u.ej ? `<div class="ai-ej"><h4>${esc(u.ejt || 'Ejemplo')}</h4>${u.ej}</div>` : ''}${u.chk ? `<h4>Lista de verificación</h4><ul class="ai-chk">${u.chk.map(x => `<li><label><input type="checkbox"> <span>${x}</span></label></li>`).join('')}</ul><p class="small mut ai-chkp"></p>` : ''}<h4>Ideas clave</h4><ul class="ai-ik">${u.k.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="btn sm ${d.includes(k) ? 'on' : 'pri'} aiu-b" type="button" data-u="${k}">${d.includes(k) ? '✓ Aprendido' : 'Marcar como aprendido'}</button>${k < c.units.length - 1 ? `<button class="btn sm ghost aiu-n" type="button" data-u="${k}">Siguiente unidad ›</button>` : ''}</div></div></details>`;
   const pn = w => `<div class="ai-pn ${w}" role="navigation" aria-label="Cursos anterior y siguiente">${prev ? `<a class="ai-nb prev" href="#aprende/${prev.id}"><span class="ai-ar">‹</span><span><small>Retroceder</small><b>${esc(prev.nombre)}</b></span></a>` : '<span></span>'}<a class="ai-home" href="#aprende" title="Volver al menú de Aprende IA"><span aria-hidden="true">☰</span> Menú Aprende IA <small>${i + 1}/${C.length}</small></a>${next ? `<a class="ai-nb next" href="#aprende/${next.id}"><span><small>Avanzar</small><b>${esc(next.nombre)}</b></span><span class="ai-ar">›</span></a>` : '<span></span>'}</div>`;
   return `<p class="ai-crumb"><a href="#aprende">‹ Todos los cursos</a> · <span style="color:${f.g}">${f.t}</span></p>${pn('ai-top')}
    <header class="mh"><h2>${esc(c.nombre)}</h2><p class="lead">${esc(c.desc)}</p>
-    <div class="chipsf ai-meta"><span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div></header>
-   <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo ideas clave</span></label></div>
+    <div class="chipsf ai-meta">${nivB(c)}<span class="chipf on" style="--g:${f.g}"><i></i>${f.t}</span>${c.en !== c.nombre ? `<span class="pill">${c.en}</span>` : ''}<span class="pill">~${min(c)} min de lectura</span></div>
+    ${CI[c.id] ? `<div class="ai-para"><b>¿Para qué sirve?</b> ${esc(CI[c.id].p)}</div>` : ''}</header>
+   <section class="panel ai-goal">${step(1, 'Qué lograrás', 'Al terminar este curso podrás:')}<ul class="ai-gl">${c.ra.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
+   <section class="panel ai-route"><div class="ch"><h3>Ruta rápida</h3><span class="sp"></span><label class="fld chk"><input type="checkbox" id="aiKey"><span>Modo repaso: solo “en simple” e ideas clave</span></label></div>
     <ol class="ai-steps">${c.units.map((u, k) => `<li><button type="button" class="${d.includes(k) ? 'ok' : ''}" data-go="${k}"><span>${k + 1}</span>${esc(u.t)}</button></li>`).join('')}</ol>
     <div class="ai-prog"><i style="width:${pct(c)}%"></i></div><p class="small mut">${d.length} de ${c.units.length} unidades aprendidas</p></section>
-   <section class="panel ai-vis"><h3>Visual interactivo</h3><div class="ai-w"></div></section>
-   <section class="panel ai-sim"><div class="ch"><h3>Simulación</h3><span class="sp"></span><span class="pill">animada</span></div><div class="ai-s"></div></section>
-   <h3 class="ai-sec">Contenido del programa · desarrollo explicativo</h3>${c.units.map(unit).join('')}
-   <section class="panel"><h3>Objetivo del curso</h3><ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul></section>
-   
+   <section class="panel ai-vis">${step(2, 'Explora', 'Mueva los controles y observe qué cambia. No necesita saber la teoría todavía.')}<div class="ai-w"></div>${link(V[0])}</section>
+   <section class="panel ai-sim">${step(3, 'Observa', 'Pulse Reproducir y mire cómo evoluciona el proceso en el tiempo.')}<div class="ai-s"></div>${link(V[1])}</section>
+   <div class="ai-stp ai-stp-h">${step(4, 'Comprende', 'Cada unidad parte “en simple” y luego entra en el detalle técnico. Toque los términos subrayados para ver su significado.')}</div>${c.units.map(unit).join('')}
+   <section class="panel ai-app">${step(5, 'Aplica', 'Cada objetivo del curso con un ejemplo concreto de uso.')}<ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul></section>
    <section class="panel ai-bib"><h3>Bibliografía</h3><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
 }
+/* glosario: marca la primera aparición de cada término por bloque */
+const GLX = (() => { const L = []; GL.forEach(([vs, d]) => vs.forEach(v => L.push([v, d]))); L.sort((a, b) => b[0].length - a[0].length); return L.map(([v, d]) => [new RegExp('(^|[^\\p{L}\\p{N}])(' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?=[^\\p{L}\\p{N}]|$)', v === v.toUpperCase() ? 'u' : 'iu'), d, v]); })();
+function glossify(block) {
+  const used = new Set();
+  block.querySelectorAll('.aiu-x, .ai-pasos li, .ai-ik li, .ai-rt, .ai-rex').forEach(el => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('.gl, code, pre, b.gk') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}), nodes = [];
+    while (tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(node => { let n = node; for (const [re, d, v] of GLX) { if (used.has(d) || !n) continue; const m = re.exec(n.nodeValue); if (!m) continue; used.add(d);
+      const st = m.index + m[1].length, a = n.splitText(st); const rest = a.splitText(m[2].length); const ab = document.createElement('abbr'); ab.className = 'gl'; ab.tabIndex = 0; ab.dataset.d = d; ab.textContent = a.nodeValue; a.replaceWith(ab); n = rest; } });
+  });
+}
+function glPop() {
+  let p = document.getElementById('glpop'); if (p) return p;
+  p = document.createElement('div'); p.id = 'glpop'; p.setAttribute('role', 'tooltip'); p.hidden = true; document.body.appendChild(p);
+  const show = t => { p.innerHTML = `<b>${esc(t.textContent)}</b>${esc(t.dataset.d)}`; p.hidden = false; const r = t.getBoundingClientRect(), w = Math.min(300, innerWidth - 20); p.style.width = w + 'px'; let x = Math.min(Math.max(10, r.left + r.width / 2 - w / 2), innerWidth - w - 10); p.style.left = x + 'px'; const h = p.offsetHeight; p.style.top = (r.top - h - 8 > 70 ? r.top - h - 8 : r.bottom + 8) + 'px'; };
+  const hide = () => { p.hidden = true; };
+  document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('#aprende abbr.gl'); if (t && e.pointerType === 'mouse') show(t); });
+  document.addEventListener('pointerout', e => { if (e.target.closest && e.target.closest('#aprende abbr.gl') && e.pointerType === 'mouse') hide(); });
+  document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('#aprende abbr.gl'); if (t) show(t); });
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('#aprende abbr.gl')) hide(); });
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#aprende abbr.gl'); if (t) { e.preventDefault(); if (p.hidden) show(t); else hide(); } });
+  addEventListener('scroll', hide, {passive: true});
+  return p;
+}
+
 function wireCourse(root, c) {
+  try { glossify(root); glPop(); } catch (e) { console.error(e); }
   try { W[c.w]($('.ai-w', root)); } catch (e) { $('.ai-w', root).innerHTML = `<div class="empty">No se pudo dibujar el visual.</div>`; }
   try { if (SIM[c.id]) SIM[c.id]($('.ai-s', root)); else $('.ai-sim', root).remove(); } catch (e) { console.error(e); $(".ai-s", root).innerHTML = `<div class="empty">No se pudo iniciar la simulación.</div>`; }
   const mark = k => { const d = PR[c.id] = PR[c.id] || []; const i = d.indexOf(k); if (i < 0) d.push(k); else d.splice(i, 1); sv(PR);
@@ -2211,7 +2434,8 @@ function wireCourse(root, c) {
   $('#aiKey', root).onchange = e => { root.classList.toggle('ai-key', e.target.checked); if (e.target.checked) $$('.aiu', root).forEach(u => u.open = true); };
 }
 function wireList(root) {
-  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? (c.id + ' ' + c.units.map(u => u.t + ' ' + u.x).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
+  $$('#aiView button', root).forEach(b => b.onclick = () => { VIEW = b.dataset.v; try { localStorage.setItem(PK + '-v2', VIEW); } catch (e) { } render('aprende'); });
+  $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? (c.id + ' ' + c.units.map(u => u.t + ' ' + u.x).join(' ') + ' ' + (ES[c.id] || []).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
   $('#aiReset', root).onclick = e => { const b = e.currentTarget; if (!totD()) { b.textContent = 'Sin avance que reiniciar'; setTimeout(() => b.textContent = 'Reiniciar avance', 1600); return; } if (b.dataset.cf) { PR = {}; sv(PR); render('aprende'); return; } b.dataset.cf = 1; b.textContent = '¿Confirmar? Pulse de nuevo'; b.classList.add('warnb'); setTimeout(() => { if (b.isConnected) { delete b.dataset.cf; b.textContent = 'Reiniciar avance'; b.classList.remove('warnb'); } }, 3500); };
 }
 function render(id) {
