@@ -581,6 +581,7 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+#aprende .aiu>summary.ai-hl{background:color-mix(in srgb,var(--ac) 16%,transparent);border-radius:8px;transition:background .3s}
 #aprende .ai-ra{list-style:none;padding:0;gap:10px}
 #aprende .ai-ra li{padding:10px 12px 10px 14px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:0 9px 9px 0;background:var(--bg)}
 #aprende .ai-rt{display:block;font-weight:600}
@@ -2204,7 +2205,7 @@ function wireCourse(root, c) {
     $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
   $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
   $$('.ai-chk', root).forEach(l => { const p = l.nextElementSibling, f = () => { const n = $$('input', l).filter(i => i.checked).length, t = $$('input', l).length; p.textContent = `${n} de ${t} puntos verificados${n === t ? ' · informe listo para entregar' : ''}`; }; l.addEventListener('change', f); f(); });
-  const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; u.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; const t = u.previousElementSibling && u.previousElementSibling.classList.contains('ai-parte') && k > 0 ? u.previousElementSibling : u; const offT = () => { const tb = document.querySelector('.top'); return (tb && getComputedStyle(tb).position !== 'static' ? tb.getBoundingClientRect().bottom : 0) + 12; }; const go = b => window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - offT()), behavior: b}); go('smooth'); [700, 1100, 1500].forEach(ms => setTimeout(() => { const d = t.getBoundingClientRect().top - offT(); if (Math.abs(d) > 6 && !(d > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)) go('auto'); }, ms)); const sm = $('summary', u); if (sm) { sm.classList.add('ai-hl'); setTimeout(() => sm.classList.remove('ai-hl'), 1600); } };
   $$('.aiu-n', root).forEach(b => b.onclick = () => { const k = +b.dataset.u; if (!(PR[c.id] || []).includes(k)) mark(k); $(`.aiu[data-u="${k}"]`, root).open = false; open(k + 1); });
   $$('[data-go]', root).forEach(b => b.onclick = () => open(+b.dataset.go));
   $('#aiKey', root).onchange = e => { root.classList.toggle('ai-key', e.target.checked); if (e.target.checked) $$('.aiu', root).forEach(u => u.open = true); };
