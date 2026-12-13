@@ -581,10 +581,16 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+#nav .ai-ni{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#nav .ai-ni>span{min-width:0}
+#nav .ai-no{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-right:7px;border-radius:50%;font:700 .64rem var(--mono);font-style:normal;background:var(--soft);color:var(--mut);vertical-align:1px}
+#nav .ai-ni.on .ai-no{background:var(--acfg);color:var(--ac)}
+#nav .ai-ni small{flex:none;font:600 .68rem var(--mono);color:var(--mut)}
+#nav .ai-ni small.ok{color:var(--good)}
+#nav .ai-ni.on small,#nav .ai-ni.on small.ok{color:var(--acfg);opacity:.9}
 .top .tline{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
 .top .ta{display:flex;align-items:center;gap:6px;flex:none}
-body.ai-mode #main{max-width:none}
-body.ai-mode #aprende{margin-left:auto!important;margin-right:auto!important;max-width:1120px;padding-left:24px;padding-right:24px;box-sizing:border-box}
+
 @media (max-width:1000px){
  .top{flex-wrap:wrap!important;row-gap:6px;padding:8px 10px}
  .top .brand{order:-1;flex:1 1 auto!important;min-width:0}
@@ -598,9 +604,7 @@ body.ai-mode #aprende{margin-left:auto!important;margin-right:auto!important;max
 html,body{margin:0}
 .tb{display:inline-flex;align-items:center;gap:6px;flex:none}
 .tb #aiBtn{margin-left:4px}
-body.ai-mode #nav,body.ai-mode #navGrip,body.ai-mode #menuBtn{display:none!important}
-body.ai-mode .app{display:block!important}
-body.ai-mode #aprende{margin-left:auto;margin-right:auto}
+
 @media (max-width:700px){.tb #dsBtn,.tb #aiBtn{padding-left:8px;padding-right:8px}}
 #aprende .ai-reto{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 9%,var(--panel))}
 #aprende .ai-reto.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--panel))}
@@ -2538,9 +2542,9 @@ function wireCourse(root, c) {
   try { if (SIM[c.id]) SIM[c.id]($('.ai-s', root)); else $('.ai-sim', root).remove(); } catch (e) { console.error(e); $(".ai-s", root).innerHTML = `<div class="empty">No se pudo iniciar la simulación.</div>`; }
   const mark = k => { const d = PR[c.id] = PR[c.id] || []; const i = d.indexOf(k); if (i < 0) d.push(k); else d.splice(i, 1); sv(PR);
     const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
-    $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
+    $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; aiNavRefresh(); $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
   $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
-  const rk = $('.ai-rok', root); if (rk) rk.onclick = () => { PR._r = PR._r || {}; PR._r[c.id] = !PR._r[c.id]; sv(PR); const on = PR._r[c.id]; rk.textContent = on ? '✓ Reto logrado' : 'Marcar reto como logrado'; rk.classList.toggle('on', on); rk.classList.toggle('ghost', !on); rk.closest('.ai-reto').classList.toggle('ok', on); };
+  const rk = $('.ai-rok', root); if (rk) rk.onclick = () => { PR._r = PR._r || {}; PR._r[c.id] = !PR._r[c.id]; sv(PR); const on = PR._r[c.id]; rk.textContent = on ? '✓ Reto logrado' : 'Marcar reto como logrado'; rk.classList.toggle('on', on); rk.classList.toggle('ghost', !on); rk.closest('.ai-reto').classList.toggle('ok', on); aiNavRefresh(); };
   $$('.ai-chk', root).forEach(l => { const p = l.nextElementSibling, f = () => { const n = $$('input', l).filter(i => i.checked).length, t = $$('input', l).length; p.textContent = `${n} de ${t} puntos verificados${n === t ? ' · informe listo para entregar' : ''}`; }; l.addEventListener('change', f); f(); });
   const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; const t = u.previousElementSibling && u.previousElementSibling.classList.contains('ai-parte') && k > 0 ? u.previousElementSibling : u; const offT = () => { const tb = document.querySelector('.top'); return (tb && getComputedStyle(tb).position !== 'static' ? tb.getBoundingClientRect().bottom : 0) + 12; }; const go = b => window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - offT()), behavior: b}); go('smooth'); [700, 1100, 1500].forEach(ms => setTimeout(() => { const d = t.getBoundingClientRect().top - offT(); if (Math.abs(d) > 6 && !(d > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)) go('auto'); }, ms)); const sm = $('summary', u); if (sm) { sm.classList.add('ai-hl'); setTimeout(() => sm.classList.remove('ai-hl'), 1600); } };
   $$('.aiu-n', root).forEach(b => b.onclick = () => { const k = +b.dataset.u; if (!(PR[c.id] || []).includes(k)) mark(k); $(`.aiu[data-u="${k}"]`, root).open = false; open(k + 1); });
@@ -2548,9 +2552,9 @@ function wireCourse(root, c) {
   $('#aiKey', root).onchange = e => { root.classList.toggle('ai-key', e.target.checked); if (e.target.checked) $$('.aiu', root).forEach(u => u.open = true); };
 }
 function wireList(root) {
-  $$('#aiView button', root).forEach(b => b.onclick = () => { VIEW = b.dataset.v; try { localStorage.setItem(PK + '-v2', VIEW); } catch (e) { } render('aprende'); });
+  $$('#aiView button', root).forEach(b => b.onclick = () => { VIEW = b.dataset.v; try { localStorage.setItem(PK + '-v2', VIEW); } catch (e) { } render('aprende'); aiNavRefresh(); });
   $('#aiQ', root).oninput = e => { const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); $$('.aic', root).forEach(a => { const t = a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); const c = byId(a.dataset.id); const extra = c ? (c.id + ' ' + c.units.map(u => u.t + ' ' + u.x).join(' ') + ' ' + (ES[c.id] || []).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; a.hidden = q && !t.includes(q) && !extra.includes(q); }); $$('.aig', root).forEach(s => s.hidden = !$$('.aic', s).some(a => !a.hidden)); };
-  $('#aiReset', root).onclick = e => { const b = e.currentTarget; if (!totD()) { b.textContent = 'Sin avance que reiniciar'; setTimeout(() => b.textContent = 'Reiniciar avance', 1600); return; } if (b.dataset.cf) { PR = {}; sv(PR); render('aprende'); return; } b.dataset.cf = 1; b.textContent = '¿Confirmar? Pulse de nuevo'; b.classList.add('warnb'); setTimeout(() => { if (b.isConnected) { delete b.dataset.cf; b.textContent = 'Reiniciar avance'; b.classList.remove('warnb'); } }, 3500); };
+  $('#aiReset', root).onclick = e => { const b = e.currentTarget; if (!totD()) { b.textContent = 'Sin avance que reiniciar'; setTimeout(() => b.textContent = 'Reiniciar avance', 1600); return; } if (b.dataset.cf) { PR = {}; sv(PR); render('aprende'); aiNavRefresh(); return; } b.dataset.cf = 1; b.textContent = '¿Confirmar? Pulse de nuevo'; b.classList.add('warnb'); setTimeout(() => { if (b.isConnected) { delete b.dataset.cf; b.textContent = 'Reiniciar avance'; b.classList.remove('warnb'); } }, 3500); };
 }
 function render(id) {
   const root = document.getElementById('aprende'); if (!root) return;
@@ -2559,6 +2563,37 @@ function render(id) {
   root.innerHTML = c ? courseView(c) : listView();
   if (c) { wireCourse(root, c); document.title = `${c.nombre} · Aprende IA`; } else { wireList(root); document.title = 'Aprende IA'; }
 }
+/* ===== Menú izquierdo de Aprende IA (misma estructura y estilo que el de la Calculadora) ===== */
+let NAVSAVE = null;
+function aiNavBuild() {
+  const KEY = 'aiNavClosed'; let closed = new Set(); try { closed = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...closed])); } catch (e) { } };
+  const wrap = document.createElement('div'); wrap.className = 'ainav';
+  const box = (title, items, cnt, fixed) => `<section class="ngb${!fixed && closed.has(title) ? ' closed' : ''}" data-g="${esc(title)}"${fixed ? ' data-fixed="1"' : ''}><div class="ng" role="button" tabindex="0" aria-expanded="${!(!fixed && closed.has(title))}" title="Contraer o expandir"><span class="chev" aria-hidden="true">▾</span><span class="ngt">${esc(title)}</span>${cnt ? `<b class="cnt">${cnt}</b>` : ''}</div>${items}</section>`;
+  const item = c => { const dn = done(c), n = c.units.length, o = (CI[c.id] || {}).o; return `<a class="ni ai-ni" href="#aprende/${c.id}" data-id="aprende/${c.id}"><span>${VIEW === 'ord' && o ? `<i class="ai-no">${o}</i>` : ''}${esc(c.nombre)}</span><small class="${dn === n ? 'ok' : ''}">${dn === n ? '✓' : dn + '/' + n}${(PR._r || {})[c.id] ? ' ★' : ''}</small></a>`; };
+  let html = `<div class="navbar"><button type="button" class="btn sm ghost" data-ai="all">Expandir todo</button><button type="button" class="btn sm ghost" data-ai="none">Contraer todo</button></div>`;
+  html += box('Aprende IA', `<a class="ni" href="#aprende" data-id="aprende">Inicio de Aprende IA</a>`, 0, true);
+  html += `<details class="ngnote"><summary>Cómo se ordena este menú</summary><p>${VIEW === 'ord' ? 'Los cursos van de lo básico a lo avanzado: cada nivel se apoya en el anterior.' : 'Los cursos se agrupan por área temática.'} Puede abrir cualquiera por separado. A la derecha se ve el avance de cada curso (unidades aprendidas; ★ = reto logrado). El orden se cambia desde el inicio de Aprende IA.</p></details>`;
+  if (VIEW === 'ord') ['B', 'I', 'A'].forEach(n => { const cs = C.filter(c => (CI[c.id] || {}).n === n).sort((a, b) => CI[a.id].o - CI[b.id].o); html += box(NIV[n], cs.map(item).join(''), cs.length); });
+  else FAM.forEach(f => { const cs = C.filter(c => c.fam === f.id); if (cs.length) html += box(f.t, cs.map(item).join(''), cs.length); });
+  wrap.innerHTML = html;
+  const setOpen = (sec, open) => { sec.classList.toggle('closed', !open); const hd = sec.querySelector('.ng'); hd.setAttribute('aria-expanded', String(open)); if (sec.dataset.fixed) return; if (open) closed.delete(sec.dataset.g); else closed.add(sec.dataset.g); };
+  wrap.querySelectorAll('.ngb').forEach(sec => { const hd = sec.querySelector('.ng'), t = () => { setOpen(sec, sec.classList.contains('closed')); save(); }; hd.addEventListener('click', t); hd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
+  wrap.querySelector('[data-ai="all"]').onclick = () => { wrap.querySelectorAll('.ngb').forEach(s => setOpen(s, true)); save(); };
+  wrap.querySelector('[data-ai="none"]').onclick = () => { wrap.querySelectorAll('.ngb').forEach(s => { if (!s.dataset.fixed && !s.querySelector('.ni.on')) setOpen(s, false); }); save(); };
+  return wrap;
+}
+function aiNavMark(id) {
+  const nav = document.getElementById('nav'); if (!nav) return;
+  nav.querySelectorAll('.ainav a.ni').forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'page'); const s = a.closest('.ngb'); if (s && s.classList.contains('closed')) { s.classList.remove('closed'); s.querySelector('.ng').setAttribute('aria-expanded', 'true'); } const r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect(); if (r.top < nr.top + 40 || r.bottom > nr.bottom - 10) a.scrollIntoView({block: 'center'}); } else a.removeAttribute('aria-current'); });
+}
+window.aprendeNav = (on, id) => {
+  const nav = document.getElementById('nav'); if (!nav) return;
+  if (on) { const st = nav.scrollTop; if (!NAVSAVE) { NAVSAVE = document.createDocumentFragment(); while (nav.firstChild) NAVSAVE.appendChild(nav.firstChild); } else nav.innerHTML = ''; nav.appendChild(aiNavBuild()); nav.scrollTop = st; if (id) aiNavMark(id); }
+  else if (NAVSAVE) { nav.innerHTML = ''; nav.appendChild(NAVSAVE); NAVSAVE = null; }
+};
+const aiNavRefresh = () => { if (document.body.classList.contains('ai-mode')) window.aprendeNav(true, (location.hash || '').slice(1)); };
+
 window.renderAprende = render;
 window.aprendeTitle = id => { const c = byId(id.split('/')[1] || ''); return c ? c.nombre + ' · Aprende IA' : 'Aprende IA'; };
 
@@ -5727,7 +5762,7 @@ function ensureMounted(id) {
 }
 function show(id) {
   current = id; $$('.page').forEach(p => p.hidden = true);
-  $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq'; const isAI = id === 'aprende' || id.startsWith('aprende/'); document.body.classList.toggle('ai-mode', isAI); $('#aprende').hidden = !isAI; const aib = $('#aiBtn'); if (aib) aib.classList.toggle('on', isAI); const dsb = $('#dsBtn'); if (dsb) dsb.classList.toggle('on', id === 'inicio'); if (isAI && window.renderAprende) window.renderAprende(id);
+  $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq'; const isAI = id === 'aprende' || id.startsWith('aprende/'); document.body.classList.toggle('ai-mode', isAI); if (window.aprendeNav) window.aprendeNav(isAI, id); $('#aprende').hidden = !isAI; const aib = $('#aiBtn'); if (aib) aib.classList.toggle('on', isAI); const dsb = $('#dsBtn'); if (dsb) dsb.classList.toggle('on', id === 'inicio'); if (isAI && window.renderAprende) window.renderAprende(id);
   if (id === 'inicio' || id === 'bloques' || id === 'arq') { if (id === 'bloques') renderPanel(); if (id === 'arq') buildArq(); } else if (id === 'informe') { renderReportList(); renderPreview(); } else if (modById(id)) { const pg = ensureMounted(id); pg.el.hidden = false; }
   $$('#nav a').forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (window.navReveal) navReveal();
   $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`; if (/^aprende/.test(id) && window.aprendeTitle) document.title = `${window.aprendeTitle(id)} · ${PROFILE.producto}`;
