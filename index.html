@@ -581,6 +581,11 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+.ai-calc{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--ac) 6%,var(--panel))}
+.ai-calc p{margin:.3em 0 .7em}.ai-calcl{display:flex;flex-wrap:wrap;gap:8px}.ai-calcl .btn{text-decoration:none}
+.aiback{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--ac) 7%,var(--panel))}
+.aiback .btn{text-decoration:none}.aiback .small{color:var(--mut)}
+.aiconcept a{font-weight:600}
 #nav .ai-ni{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #nav .ai-ni>span{min-width:0}
 #nav .ai-no{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-right:7px;border-radius:50%;font:700 .64rem var(--mono);font-style:normal;background:var(--soft);color:var(--mut);vertical-align:1px}
@@ -2489,6 +2494,16 @@ function listView() {
     <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="ord" class="${VIEW === 'ord' ? 'on' : ''}">Orden sugerido</button><button type="button" data-v="fam" class="${VIEW !== 'ord' ? 'on' : ''}">Por área</button></div><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>`;
 }
+/* ===== Conexión curso → módulos de la Calculadora DS ===== */
+const CALC = {
+  INF3812: ['nn', 'cnn'], INF3813: ['cnn', 'llm'], EPG4003: ['logit', 'svm', 'kmeans', 'bnet'], EPG4006: ['logit', 'mlr', 'anova'],
+  EPG4009: ['pca', 'kmeans', 'corr', 'mlr'], EPG4004: ['unit', 'arima', 'svr'], EPG4007: ['surv'], EPG4005: ['bayes', 'bnet'], EPG4011: ['bayes', 'bnet'],
+  EPG4008: ['miss'], INF3803: ['pm'], INF3801: ['net', 'text'], INF3863: ['recsys'], INF3820: ['text', 'llm'], INF3862: ['sql', 'spark', 'aws'],
+  IMT3870: ['spark', 'aws', 'boot'], INF3842: ['desc', 'corr', 'pca'], INF3851: ['miss', 'desc'], INF3821: ['ruta'], INF3823: ['ruta']
+};
+window.AI_CALC = CALC; window.AI_NAMES = {}; C.forEach(c => { window.AI_NAMES[c.id] = c.nombre; });
+const calcBlock = c => { const ids = (CALC[c.id] || []).filter(m => window.calcTitle && window.calcTitle(m)); if (!ids.length) return '';
+  return `<div class="ai-calc"><b>Practicar en la Calculadora DS</b><p>Aplique lo aprendido con datos: cada módulo calcula, grafica e interpreta el resultado. Desde el módulo puede volver a este punto del curso.</p><div class="ai-calcl">${ids.map(m => `<a class="btn sm ai-calcb" href="#${m}" data-m="${m}">${esc(window.calcTitle(m))} ›</a>`).join('')}</div></div>`; };
 function courseView(c) {
   const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [], L = LEE[c.id] || {}, V = VL[c.id] || [];
   const step = (n, t, s) => `<div class="ai-stp"><span class="ai-sn">${n}</span><div><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}</div></div>`;
@@ -2507,7 +2522,7 @@ function courseView(c) {
    <section class="panel ai-vis">${step(2, 'Explora', 'Mueva los controles y observe qué cambia. No necesita saber la teoría todavía.')}<div class="ai-w"></div>${link(V[0])}</section>
    <section class="panel ai-sim">${step(3, 'Observa', 'Pulse Reproducir y mire cómo evoluciona el proceso en el tiempo.')}<div class="ai-s"></div>${RET[c.id] ? `<div class="ai-reto ${(PR._r || {})[c.id] ? 'ok' : ''}"><div class="ai-rh"><span class="ai-rbad" aria-hidden="true">★</span><b>Reto</b><span class="sp"></span><button type="button" class="btn sm ${(PR._r || {})[c.id] ? 'on' : 'ghost'} ai-rok">${(PR._r || {})[c.id] ? '✓ Reto logrado' : 'Marcar reto como logrado'}</button></div><p>${esc(RET[c.id][0])}</p><details><summary>Ver qué debería observar</summary><p>${esc(RET[c.id][1])}</p></details></div>` : ''}${link(V[1])}</section>
    <div class="ai-stp ai-stp-h">${step(4, 'Comprende', 'Cada unidad parte “en simple” y luego entra en el detalle técnico. Toque los términos subrayados para ver su significado.')}</div>${c.units.map(unit).join('')}
-   <section class="panel ai-app">${step(5, 'Aplica', 'Cada objetivo del curso con un ejemplo concreto de uso.')}<ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul></section>
+   <section class="panel ai-app">${step(5, 'Aplica', 'Cada objetivo del curso con un ejemplo concreto de uso.')}<ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul>${calcBlock(c)}</section>
    <section class="panel ai-bib"><h3>Bibliografía</h3><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
 }
@@ -2544,6 +2559,7 @@ function wireCourse(root, c) {
     const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
     $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; aiNavRefresh(); $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
   $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
+  $$('.ai-calcb', root).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('aiBack', JSON.stringify({ id: c.id, y: Math.round(window.scrollY) })); } catch (e) { } }));
   const rk = $('.ai-rok', root); if (rk) rk.onclick = () => { PR._r = PR._r || {}; PR._r[c.id] = !PR._r[c.id]; sv(PR); const on = PR._r[c.id]; rk.textContent = on ? '✓ Reto logrado' : 'Marcar reto como logrado'; rk.classList.toggle('on', on); rk.classList.toggle('ghost', !on); rk.closest('.ai-reto').classList.toggle('ok', on); aiNavRefresh(); };
   $$('.ai-chk', root).forEach(l => { const p = l.nextElementSibling, f = () => { const n = $$('input', l).filter(i => i.checked).length, t = $$('input', l).length; p.textContent = `${n} de ${t} puntos verificados${n === t ? ' · informe listo para entregar' : ''}`; }; l.addEventListener('change', f); f(); });
   const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; const t = u.previousElementSibling && u.previousElementSibling.classList.contains('ai-parte') && k > 0 ? u.previousElementSibling : u; const offT = () => { const tb = document.querySelector('.top'); return (tb && getComputedStyle(tb).position !== 'static' ? tb.getBoundingClientRect().bottom : 0) + 12; }; const go = b => window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - offT()), behavior: b}); go('smooth'); [700, 1100, 1500].forEach(ms => setTimeout(() => { const d = t.getBoundingClientRect().top - offT(); if (Math.abs(d) > 6 && !(d > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)) go('auto'); }, ms)); const sm = $('summary', u); if (sm) { sm.classList.add('ai-hl'); setTimeout(() => sm.classList.remove('ai-hl'), 1600); } };
@@ -2561,7 +2577,7 @@ function render(id) {
   const c = byId(id.split('/')[1] || '');
   root.classList.remove('ai-key');
   root.innerHTML = c ? courseView(c) : listView();
-  if (c) { wireCourse(root, c); document.title = `${c.nombre} · Aprende IA`; } else { wireList(root); document.title = 'Aprende IA'; }
+  if (c) { wireCourse(root, c); document.title = `${c.nombre} · Aprende IA`; let go = null; try { go = sessionStorage.getItem('aiBackGo'); } catch (e) { } if (go === c.id) { let y = 0; try { y = (JSON.parse(sessionStorage.getItem('aiBack') || '{}').y) || 0; sessionStorage.removeItem('aiBackGo'); sessionStorage.removeItem('aiBack'); } catch (e) { } setTimeout(() => window.scrollTo(0, y), 80); } } else { wireList(root); document.title = 'Aprende IA'; }
 }
 /* ===== Menú izquierdo de Aprende IA (misma estructura y estilo que el de la Calculadora) ===== */
 let NAVSAVE = null;
@@ -6142,18 +6158,29 @@ const pages = new Map(); let current = null;
 const modById = id => MODS.find(m => m.id === id);
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'informe';
 
+window.calcTitle = id => { const m = modById(id); return m ? m.title.split(':')[0] : ''; };
+const aiCoursesFor = id => Object.keys(window.AI_CALC || {}).filter(c => window.AI_CALC[c].includes(id));
+function aiBackBar(id, el) {
+  let bar = el.querySelector('.aiback'); let b = null; try { b = JSON.parse(sessionStorage.getItem('aiBack') || 'null'); } catch (e) { }
+  const ok = b && window.AI_CALC && (window.AI_CALC[b.id] || []).includes(id);
+  if (!ok) { if (bar) bar.hidden = true; return; }
+  if (!bar) { bar = h('div', { class: 'aiback' }); el.prepend(bar); }
+  bar.hidden = false; bar.innerHTML = `<a href="#aprende/${b.id}" class="btn sm">‹ Volver al curso: ${esc((window.AI_NAMES || {})[b.id] || 'Aprende IA')}</a><span class="small">Vino desde Aprende IA. Al volver, el curso se abre en el mismo punto de la lectura.</span>`;
+  bar.querySelector('a').addEventListener('click', () => { try { sessionStorage.setItem('aiBackGo', b.id); } catch (e) { } });
+}
 function ensureMounted(id) {
   if (pages.has(id)) return pages.get(id);
   const m = modById(id), el = h('section', { class: 'page', id: `page-${id}`, hidden: true }), host = h('div', { class: 'mod' }); el.append(host);
   $('#pages').append(el); const pg = { el, ready: Promise.resolve() }; pages.set(id, pg);
-  mountModule(m, host); if (ALCM[id]) { const hd = host.querySelector('.mh'); if (hd) hd.append(h('p', { class: 'small alc' }, h('b', { class: 'warn' }, ALCM[id][0]), ' · ', ALCM[id][1])); }
+  mountModule(m, host); { const cs = aiCoursesFor(id), hd = host.querySelector('.mh'); if (cs.length && hd) hd.append(h('p', { class: 'small aiconcept', html: 'Aprenda el concepto en Aprende IA: ' + cs.map(c => `<a href="#aprende/${c}">${esc((window.AI_NAMES || {})[c] || c)}</a>`).join(' · ') })); }
+  if (ALCM[id]) { const hd = host.querySelector('.mh'); if (hd) hd.append(h('p', { class: 'small alc' }, h('b', { class: 'warn' }, ALCM[id][0]), ' · ', ALCM[id][1])); }
   const run = $(`#${id}-run`); if (m.autorun !== false) pg.ready = (async () => { await new Promise(r => setTimeout(r, 60)); run.click(); await new Promise(r => { const t0 = Date.now(), iv = setInterval(() => { if (!run.disabled || Date.now() - t0 > 60000) { clearInterval(iv); r(); } }, 80); }); })();
   return pg;
 }
 function show(id) {
   current = id; $$('.page').forEach(p => p.hidden = true);
   $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq'; const isAI = id === 'aprende' || id.startsWith('aprende/'); document.body.classList.toggle('ai-mode', isAI); if (window.aprendeNav) window.aprendeNav(isAI, id); $('#aprende').hidden = !isAI; const aib = $('#aiBtn'); if (aib) aib.classList.toggle('on', isAI); const dsb = $('#dsBtn'); if (dsb) dsb.classList.toggle('on', id === 'inicio'); if (isAI && window.renderAprende) window.renderAprende(id);
-  if (id === 'inicio' || id === 'bloques' || id === 'arq') { if (id === 'bloques') renderPanel(); if (id === 'arq') buildArq(); } else if (id === 'informe') { renderReportList(); renderPreview(); } else if (modById(id)) { const pg = ensureMounted(id); pg.el.hidden = false; }
+  if (id === 'inicio' || id === 'bloques' || id === 'arq') { if (id === 'bloques') renderPanel(); if (id === 'arq') buildArq(); } else if (id === 'informe') { renderReportList(); renderPreview(); } else if (modById(id)) { const pg = ensureMounted(id); pg.el.hidden = false; aiBackBar(id, pg.el); }
   $$('#nav a').forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (window.navReveal) navReveal();
   $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`; if (/^aprende/.test(id) && window.aprendeTitle) document.title = `${window.aprendeTitle(id)} · ${PROFILE.producto}`;
 }
