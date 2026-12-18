@@ -581,6 +581,32 @@ body.resizing{cursor:col-resize;user-select:none}
 #aprende .nls>div{min-width:0;flex:1}
 #aprende .fld textarea{width:100%;font:12.5px/1.45 var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;resize:vertical}
 #aiBtn,#dsBtn{white-space:nowrap}
+.lab{display:flex;flex-direction:column;gap:14px}
+.lab-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.lab-c{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab .panel{margin:0}.lab h3{margin:.1em 0 .5em}
+.lab-sn{margin:0;font:600 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.lab-ops{display:flex;flex-direction:column;gap:8px}
+.lab-op{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;cursor:pointer}
+.lab-op:hover{border-color:var(--ac)}.lab-op.on{border:2px solid var(--ac);font-weight:600}
+.lab-op.on::before{content:"◉ "}.lab-op:not(.on)::before{content:"○ ";color:var(--mut)}
+#labIdx{width:100%;margin:.6em 0}.lab-vl{font-weight:600}
+.lab-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:.4em 0 .8em}.lab-k b{font-size:1.25rem}
+.lab-fig{margin:0}.lab-fig figcaption{font-weight:600;margin-bottom:.4em}
+.lab-fb{font-weight:600}.lab-fb.ok,.lab-done{color:var(--good)}.lab-fb.no{color:var(--bad)}
+.ai-lab{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--ac) 6%,var(--panel))}
+.ai-lab p{margin:.3em 0 .6em}.ai-labst{font-size:.85rem;color:var(--mut)}.ai-labst.ok{color:var(--good);font-weight:600}
+#aiLabPane{position:fixed;right:0;bottom:0;top:var(--labtop,60px);width:var(--labw,46vw);z-index:40;background:var(--bg);border-left:1px solid var(--line);display:none;flex-direction:column;box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.ai-lab-open #aiLabPane{display:flex}
+body.ai-lab-open .app{padding-right:var(--labw,46vw);grid-template-columns:minmax(0,1fr)}body.ai-lab-open #nav,body.ai-lab-open #navGrip,body.lab-solo #navGrip{display:none}
+.alp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.alp-bar .sp{flex:1}
+.alp-body{flex:1;overflow:auto;padding:14px}
+.alp-h{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize}
+.alp-h:hover,.alp-h:focus-visible{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+@media (max-width:1100px){#aiLabPane{width:auto;left:0}body.ai-lab-open .app{padding-right:0}.alp-h{display:none}}
+body.lab-solo header.top,body.lab-solo #nav,body.lab-solo #siteFoot,body.lab-solo #menuBtn{display:none!important}
+body.lab-solo .app{display:block}body.lab-solo #main{max-width:1200px;margin:0 auto;padding:16px}
 #nav .ai-ni{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #nav .ai-ni>span{min-width:0}
 #nav .ai-no{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-right:7px;border-radius:50%;font:700 .64rem var(--mono);font-style:normal;background:var(--soft);color:var(--mut);vertical-align:1px}
@@ -727,8 +753,100 @@ html,body{margin:0}
 <a class="brand" href="#inicio"><svg class="robot" viewBox="0 0 48 48" aria-hidden="true"><use href="#robot"/></svg><span class="bt"><span id="brandName">Calculadora de Data Science con IA</span><small id="brandBy"></small></span></a>
 <div class="tline"><span class="tb"><button id="backBtn" class="btn sm ghost" type="button" title="Volver a la página anterior" aria-label="Atrás" disabled>‹<span class="tl"> Atrás</span></button><button id="fwdBtn" class="btn sm ghost" type="button" title="Ir a la página siguiente" aria-label="Adelante" disabled><span class="tl">Adelante </span>›</button><a id="dsBtn" class="btn sm ghost" href="#inicio" title="Ir a la presentación de la Calculadora de Data Science">Calculadora DS</a><a id="aiBtn" class="btn sm" href="#aprende" title="Aprende IA: los cursos del programa explicados">Aprende IA</a></span><span class="sp"></span><span class="ta"><a id="arqBtn" class="btn sm ghost" href="#arq" title="Cómo está hecha la calculadora">Cómo está hecha</a><button id="sndBtn" class="btn sm ghost" type="button" aria-pressed="true">Sonido: sí</button><button id="saveBtn" class="btn sm ghost" type="button" title="Guardar esta página como archivo HTML">Guardar</button><button id="printBtn" class="btn sm ghost" type="button" title="Imprimir o guardar como PDF">Imprimir</button><button id="themeBtn" class="btn sm ghost" type="button">Tema</button><button id="setBtn" class="btn sm" type="button" aria-haspopup="dialog">Ajustes</button><a class="btn sm" href="#informe">Informe</a></span></div></header>
 <div class="app"><nav id="nav" aria-label="Módulos"></nav>
-<main id="main"><div id="home" class="page" hidden></div><div id="informe" class="page" hidden></div><div id="bloques" class="page" hidden></div><div id="arq" class="page" hidden></div><div id="aprende" class="page" hidden></div><div id="pages"></div></main></div>
+<main id="main"><div id="home" class="page" hidden></div><div id="informe" class="page" hidden></div><div id="bloques" class="page" hidden></div><div id="arq" class="page" hidden></div><div id="aprende" class="page" hidden></div><div id="lab" class="page" hidden></div><div id="pages"></div></main></div>
 <footer id="siteFoot"></footer>
+<script id="labjs">
+(function(){
+/* ===== Laboratorio de parámetros: regresión polinómica y regularización ===== */
+const KEY = 'aprende-lab-v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+const saveAll = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } window.dispatchEvent(new Event('labupdate')); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const f = (v, d) => v.toFixed(d).replace('.', ',').replace(/^-0,(0+)$/, '0,$1');
+
+/* datos de ejemplo fijos: 30 mediciones, 12 de prueba */
+const D = (() => { let s = 7; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; const g = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const xs = [], ys = [], te = []; for (let i = 0; i < 30; i++) { const x = 9.5 + 16 * rnd(); xs.push(x); ys.push(28 + 7 * Math.sin((x - 10) / 3.2) + 3.2 * g()); te.push(i % 10 < 4); } return { xs, ys, te }; })();
+function fit(deg, lam) {
+  const { xs, ys, te } = D, z = x => (x - 17.5) / 8.5, k = deg + 1, A = Array.from({ length: k }, () => Array(k + 1).fill(0));
+  xs.forEach((x, i) => { if (te[i]) return; const v = []; for (let j = 0; j < k; j++) v.push(Math.pow(z(x), j)); for (let a = 0; a < k; a++) { A[a][k] += v[a] * ys[i]; for (let b = 0; b < k; b++) A[a][b] += v[a] * v[b]; } });
+  for (let a = 1; a < k; a++) A[a][a] += lam;
+  for (let c = 0; c < k; c++) { let m = c; for (let r = c + 1; r < k; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r; [A[c], A[m]] = [A[m], A[c]]; for (let r = 0; r < k; r++) { if (r === c) continue; const q = A[r][c] / A[c][c]; for (let j = c; j <= k; j++) A[r][j] -= q * A[c][j]; } }
+  const b = A.map((r, i) => r[k] / r[i]), pr = x => b.reduce((s, bj, j) => s + bj * Math.pow(z(x), j), 0);
+  let s1 = 0, n1 = 0, s2 = 0, n2 = 0, m2 = 0; xs.forEach((x, i) => { const e = (ys[i] - pr(x)) ** 2; if (te[i]) { s2 += e; n2++; m2 += ys[i]; } else { s1 += e; n1++; } });
+  m2 /= n2; let sst = 0; xs.forEach((x, i) => { if (te[i]) sst += (ys[i] - m2) ** 2; });
+  return { pr, tr: Math.sqrt(s1 / n1), te: Math.sqrt(s2 / n2), r2: 1 - s2 / sst };
+}
+const MODES = {
+  grado: { vals: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], lab: v => 'Grado ' + v, fit: v => fit(v, 1e-9), axis: 'Grado del polinomio', x0: '1', x1: '10',
+    help: 'Un grado mayor permite curvas más flexibles: más capacidad para seguir los datos.',
+    q: 'Si sube el grado de 1 a 10, ¿qué pasará con el error de prueba?',
+    exp: 'Con grado bajo el modelo es demasiado rígido y no capta la curva real (subajuste): ambos errores son altos. Al subir el grado mejora. Pasado cierto punto, el modelo empieza a seguir el ruido de los datos de entrenamiento (sobreajuste): el error de entrenamiento sigue bajando, pero el de prueba sube. Lo que importa es el error de prueba, porque mide cómo funciona el modelo con datos nuevos.' },
+  lambda: { vals: [1e-5, 1e-4, 1e-3, 0.01, 0.03, 0.1, 0.3, 1, 3, 10], LL: ['10⁻⁵', '10⁻⁴', '0,001', '0,01', '0,03', '0,1', '0,3', '1', '3', '10'], fit: v => fit(10, v), axis: 'λ (escala logarítmica)', x0: '10⁻⁵', x1: '10',
+    help: 'λ castiga los coeficientes grandes: un λ mayor obliga a una curva más suave. El grado queda fijo en 10.',
+    q: 'Si sube λ desde casi cero hasta 10, ¿qué pasará con el error de prueba?',
+    exp: 'Con λ casi cero, el polinomio de grado 10 queda libre y sobreajusta: error de entrenamiento bajo, error de prueba alto. Al subir λ, los coeficientes se encogen, la curva se suaviza y el error de prueba baja. Con λ demasiado grande la curva queda casi plana (subajuste) y el error vuelve a subir. Regularizar es elegir el punto de equilibrio.' }
+};
+MODES.lambda.lab = v => 'λ = ' + MODES.lambda.LL[MODES.lambda.vals.indexOf(v)];
+const FITS = {}; Object.keys(MODES).forEach(k => { const M = MODES[k]; FITS[k] = M.vals.map(M.fit); let b = 0; FITS[k].forEach((q, i) => { if (q.te < FITS[k][b].te) b = i; }); M.best = b; });
+
+const getSt = () => { const o = load(); const s = o.poly || {}; return { mode: s.mode || 'grado', idx: s.idx || 0, pred: s.pred || {}, best: s.best || {}, runs: s.runs || [] }; };
+const putSt = st => { const o = load(); o.poly = st; saveAll(o); };
+window.LabPoly = {
+  status() { const s = getSt(), pred = Object.keys(s.pred).length > 0, best = Object.values(s.best).some(Boolean); return { pred, best, done: pred && best, runs: s.runs.length }; },
+  mount(host, opt = {}) {
+    let st = getSt();
+    host.innerHTML = `<div class="lab">
+      <header class="mh"><p class="eyebrow">Laboratorio de parámetros · Regresión${opt.from ? ' · desde el curso «' + esc(opt.from) + '»' : ''}</p><h2>¿Qué pasa con el resultado cuando muevo un ajuste?</h2>
+      <p class="lead">Datos de ejemplo: 30 mediciones de temperatura (°C) y material particulado pm25 (µg/m³). Con 18 se ajusta el modelo (entrenamiento) y con 12 se comprueba (prueba). Siga los cuatro pasos.</p></header>
+      <div class="lab-g">
+       <div class="lab-c">
+        <section class="panel"><p class="lab-sn">Paso 1</p><h3>Elija el ajuste a estudiar</h3><div class="fld"><label for="labMode">Ajuste</label><select id="labMode"><option value="grado">Grado del polinomio (complejidad)</option><option value="lambda">Regularización λ (con grado 10)</option></select></div><p class="small mut lab-help"></p></section>
+        <section class="panel"><p class="lab-sn">Paso 2</p><h3>Prediga antes de mover</h3><p class="lab-q"></p><div class="lab-ops" role="group" aria-label="Su predicción">
+         <button type="button" class="lab-op" data-p="a">El error de prueba bajará siempre</button><button type="button" class="lab-op" data-p="b">El error de prueba subirá siempre</button><button type="button" class="lab-op" data-p="c">Primero bajará y luego subirá</button></div></section>
+        <section class="panel"><p class="lab-sn">Paso 3</p><h3>Recorra el ajuste</h3><label class="lab-vl" for="labIdx"></label><input type="range" id="labIdx" min="0" step="1">
+         <div class="kpis lab-k"></div><button type="button" class="btn pri lab-add">Guardar esta corrida</button></section>
+       </div>
+       <div class="lab-c">
+        <figure class="panel lab-fig"><figcaption>Datos y modelo ajustado</figcaption><div class="lab-ch1"></div><p class="small mut">● entrenamiento · <span style="color:var(--c4)">○ prueba</span> · — modelo</p></figure>
+        <figure class="panel lab-fig"><figcaption>Curva de sensibilidad: error según el ajuste</figcaption><div class="lab-ch2"></div><p class="small mut"><span style="color:var(--c1)">— error de entrenamiento</span> · <span style="color:var(--c4)">— error de prueba</span> · ┆ valor actual · los errores sobre 12 se dibujan en el borde</p></figure>
+       </div>
+      </div>
+      <section class="panel"><p class="lab-sn">Paso 4</p><h3>Explicación</h3><div class="lab-ex" aria-live="polite"></div></section>
+      <section class="panel"><h3>Registro de corridas</h3><div class="lab-runs"></div></section>
+     </div>`;
+    const $ = s => host.querySelector(s), sel = $('#labMode'), rng = $('#labIdx');
+    const save = () => putSt(st);
+    const draw = () => {
+      const M = MODES[st.mode], F = FITS[st.mode], i = Math.min(st.idx, M.vals.length - 1), cur = F[i], pred = st.pred[st.mode];
+      sel.value = st.mode; rng.max = M.vals.length - 1; rng.value = i;
+      $('.lab-help').textContent = M.help; $('.lab-q').textContent = M.q; $('.lab-vl').textContent = 'Valor actual: ' + M.lab(M.vals[i]);
+      host.querySelectorAll('.lab-op').forEach(b => { const on = b.dataset.p === pred; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      $('.lab-k').innerHTML = `<div class="kpi"><span class="small mut">Error entrenamiento</span><b class="mono">${f(cur.tr, 2)}</b></div><div class="kpi"><span class="small mut">Error prueba</span><b class="mono" style="color:${i === M.best ? 'var(--good)' : 'inherit'}">${f(cur.te, 2)}</b></div><div class="kpi"><span class="small mut">R² prueba</span><b class="mono">${f(cur.r2, 2)}</b></div>`;
+      const sx = x => 44 + (x - 9) / 17 * 384, sy = y => 264 - (Math.max(10, Math.min(50, y)) - 10) / 40 * 252;
+      let fp = ''; for (let x = 9; x <= 26.001; x += 0.2) fp += (fp ? ' L ' : 'M ') + sx(x).toFixed(1) + ' ' + sy(cur.pr(x)).toFixed(1);
+      const dots = D.xs.map((x, k) => D.te[k] ? `<circle cx="${sx(x).toFixed(1)}" cy="${sy(D.ys[k]).toFixed(1)}" r="4.5" style="fill:var(--panel);stroke:var(--c4);stroke-width:2"/>` : `<circle cx="${sx(x).toFixed(1)}" cy="${sy(D.ys[k]).toFixed(1)}" r="3.5" style="fill:var(--mut)"/>`).join('');
+      $('.lab-ch1').innerHTML = `<svg class="chart" viewBox="0 0 440 300" role="img" aria-label="Dispersión de pm25 contra temperatura con la curva del modelo"><rect x="44" y="12" width="384" height="252" style="fill:var(--panel);stroke:var(--line)"/><text class="tx" x="44" y="282">9</text><text class="tx" x="428" y="282" text-anchor="end">26</text><text class="tx" x="236" y="297" text-anchor="middle">Temperatura °C</text><text class="tx" x="38" y="22" text-anchor="end">50</text><text class="tx" x="38" y="266" text-anchor="end">10</text><path d="${fp}" style="fill:none;stroke:var(--fg);stroke-width:2.5"/>${dots}</svg>`;
+      const cap = e => Math.min(e, 12), ym = Math.ceil(Math.max(...F.map(q => cap(q.te)), ...F.map(q => cap(q.tr))) + 0.5), bx = k => 56 + k / (M.vals.length - 1) * 360, by = e => 264 - cap(e) / ym * 252;
+      const cv = key => F.map((q, k) => (k ? 'L ' : 'M ') + bx(k).toFixed(1) + ' ' + by(q[key]).toFixed(1)).join(' ');
+      $('.lab-ch2').innerHTML = `<svg class="chart" viewBox="0 0 440 300" role="img" aria-label="Error de entrenamiento y de prueba para cada valor del ajuste"><rect x="44" y="12" width="384" height="252" style="fill:var(--panel);stroke:var(--line)"/><line x1="${bx(i)}" x2="${bx(i)}" y1="12" y2="264" style="stroke:var(--mut);stroke-dasharray:4 4"/><path d="${cv('tr')}" style="fill:none;stroke:var(--c1);stroke-width:2.5"/><path d="${cv('te')}" style="fill:none;stroke:var(--c4);stroke-width:2.5"/>${F.map((q, k) => `<circle cx="${bx(k).toFixed(1)}" cy="${by(q.te).toFixed(1)}" r="${k === i ? 6 : 3.5}" style="fill:var(--c4)"/>`).join('')}<text class="tx" x="38" y="22" text-anchor="end">${ym}</text><text class="tx" x="38" y="266" text-anchor="end">0</text><text class="tx" x="56" y="282" text-anchor="middle">${M.x0}</text><text class="tx" x="416" y="282" text-anchor="middle">${M.x1}</text><text class="tx" x="236" y="297" text-anchor="middle">${M.axis}</text></svg>`;
+      const ok = pred === 'c', bestTxt = `el menor error de prueba (${f(F[M.best].te, 2)}) se logra con ${M.lab(M.vals[M.best]).toLowerCase()}. ${i === M.best ? '<b>Usted está en ese punto.</b>' : 'Mueva el deslizador hasta ahí para verlo.'}`;
+      $('.lab-ex').innerHTML = !pred ? '<p class="mut">Haga su predicción en el paso 2 para ver la explicación.</p>'
+        : `<p class="lab-fb ${ok ? 'ok' : 'no'}">${ok ? 'Correcto: primero baja y luego sube.' : 'No exactamente: el error de prueba primero baja y luego sube.'}</p><p>${M.exp}</p><p><b>En sus datos:</b> ${bestTxt}</p>${st.best[st.mode] ? '<p class="lab-done">✓ Encontró el mejor ajuste de este modo.</p>' : ''}`;
+      $('.lab-runs').innerHTML = st.runs.length ? `<div class="tw"><table class="t"><thead><tr><th class="l">#</th><th class="l">Ajuste</th><th>Error entrenamiento</th><th>Error prueba</th><th>R² prueba</th></tr></thead><tbody>${st.runs.map((r, k) => `<tr><td class="l">${k + 1}</td><td class="l">${esc(r.a)}</td><td>${r.tr}</td><td>${r.te}</td><td>${r.r2}</td></tr>`).join('')}</tbody></table></div><button type="button" class="btn sm ghost lab-clr">Borrar registro</button>`
+        : '<p class="small mut">Aún no hay corridas. Cambie un solo ajuste entre una corrida y otra para comparar con justicia.</p>';
+      const clr = $('.lab-clr'); if (clr) clr.onclick = () => { st.runs = []; save(); draw(); };
+    };
+    sel.onchange = () => { st.mode = sel.value; st.idx = 0; save(); draw(); };
+    rng.oninput = () => { st.idx = +rng.value; if (st.pred[st.mode] && st.idx === MODES[st.mode].best) st.best[st.mode] = true; save(); draw(); };
+    host.querySelectorAll('.lab-op').forEach(b => b.onclick = () => { st.pred[st.mode] = b.dataset.p; if (st.idx === MODES[st.mode].best) st.best[st.mode] = true; save(); draw(); });
+    $('.lab-add').onclick = () => { const M = MODES[st.mode], q = FITS[st.mode][st.idx]; st.runs = [...st.runs, { a: M.lab(M.vals[st.idx]) + (st.mode === 'lambda' ? ' (grado 10)' : ''), tr: f(q.tr, 2), te: f(q.te, 2), r2: f(q.r2, 2) }].slice(-10); save(); draw(); };
+    const onExt = e => { if (e.key === KEY && host.isConnected) { st = getSt(); draw(); } }; window.addEventListener('storage', onExt);
+    draw();
+  }
+};
+})();
+</script>
 <script id="aijs">
 (function(){
 /* ===== Contenido de los cursos ===== */
@@ -2489,6 +2607,32 @@ function listView() {
     <div class="ai-bar"><div class="seg" id="aiView"><button type="button" data-v="ord" class="${VIEW === 'ord' ? 'on' : ''}">Orden sugerido</button><button type="button" data-v="fam" class="${VIEW !== 'ord' ? 'on' : ''}">Por área</button></div><input id="aiQ" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar curso"><button id="aiReset" class="btn sm ghost" type="button">Reiniciar avance</button></div>
     <div id="aiList">${body}</div>`;
 }
+const LABC = {
+  EPG4006: 'Ajuste un polinomio a datos reales y vea en qué punto un modelo más complejo empieza a predecir peor los datos nuevos.',
+  EPG4003: 'Vea el equilibrio entre sesgo y varianza: cuánta flexibilidad necesita el modelo y cómo la regularización lo controla.',
+  INF3812: 'La regularización que se usa para evitar el sobreajuste en redes neuronales, vista paso a paso en una regresión.'
+};
+const labStat = () => { if (!window.LabPoly) return; const s = window.LabPoly.status(); $$('.ai-labst').forEach(e => { e.textContent = s.done ? '✓ Laboratorio completado' : s.pred ? 'En curso: falta encontrar el mejor ajuste' : 'Aún sin empezar'; e.classList.toggle('ok', s.done); }); };
+window.addEventListener('labupdate', labStat); window.addEventListener('storage', e => { if (e.key === 'aprende-lab-v1') labStat(); });
+const labPane = c => {
+  let pane = document.getElementById('aiLabPane');
+  if (!pane) {
+    pane = document.createElement('aside'); pane.id = 'aiLabPane'; pane.setAttribute('aria-label', 'Laboratorio de parámetros');
+    pane.innerHTML = '<div class="alp-h" role="separator" aria-orientation="vertical" aria-label="Cambiar el ancho del laboratorio" tabindex="0"></div><div class="alp-bar"><b>Laboratorio de parámetros</b><span class="sp"></span><button type="button" class="btn sm ghost alp-win">Abrir en ventana aparte</button><button type="button" class="btn sm alp-x">Volver al curso</button></div><div class="alp-body"></div>';
+    document.body.appendChild(pane);
+    pane.querySelector('.alp-x').onclick = () => window.aiLabClose();
+    const hd = pane.querySelector('.alp-h'), setW = w => { w = Math.max(380, Math.min(window.innerWidth * 0.7, w)); document.documentElement.style.setProperty('--labw', w + 'px'); try { localStorage.setItem('labw', w); } catch (e) { } };
+    hd.onpointerdown = e => { e.preventDefault(); hd.setPointerCapture(e.pointerId); hd.onpointermove = ev => setW(window.innerWidth - ev.clientX); hd.onpointerup = () => { hd.onpointermove = null; }; };
+    hd.onkeydown = e => { const w = pane.getBoundingClientRect().width; if (e.key === 'ArrowLeft') setW(w + 40); if (e.key === 'ArrowRight') setW(w - 40); };
+    try { const w = +localStorage.getItem('labw'); if (w) document.documentElement.style.setProperty('--labw', w + 'px'); } catch (e) { }
+  }
+  pane.querySelector('.alp-win').onclick = () => labWin(c);
+  const top = document.querySelector('header.top'); document.documentElement.style.setProperty('--labtop', (top ? Math.max(0, top.getBoundingClientRect().bottom) : 0) + 'px');
+  document.body.classList.add('ai-lab-open'); window.LabPoly.mount(pane.querySelector('.alp-body'), { from: c.nombre }); pane.querySelector('.alp-x').focus();
+};
+const labWin = c => { const w = window.open(location.pathname + location.search + '#lab/solo/' + c.id, 'lab-' + c.id, 'width=1000,height=900'); if (w) { window.aiLabClose(); w.focus(); } else alert('El navegador bloqueó la ventana. Use el panel lateral o permita ventanas emergentes para este sitio.'); };
+window.aiLabClose = () => { if (document.body.classList.contains('ai-lab-open')) { document.body.classList.remove('ai-lab-open'); const b = document.querySelector('.ai-labo'); if (b) b.focus({ preventScroll: true }); } };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('ai-lab-open')) window.aiLabClose(); });
 function courseView(c) {
   const f = famOf(c.fam), O = ORD(), i = O.indexOf(c), prev = O[i - 1], next = O[i + 1], d = PR[c.id] || [], L = LEE[c.id] || {}, V = VL[c.id] || [];
   const step = (n, t, s) => `<div class="ai-stp"><span class="ai-sn">${n}</span><div><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}</div></div>`;
@@ -2507,7 +2651,7 @@ function courseView(c) {
    <section class="panel ai-vis">${step(2, 'Explora', 'Mueva los controles y observe qué cambia. No necesita saber la teoría todavía.')}<div class="ai-w"></div>${link(V[0])}</section>
    <section class="panel ai-sim">${step(3, 'Observa', 'Pulse Reproducir y mire cómo evoluciona el proceso en el tiempo.')}<div class="ai-s"></div>${RET[c.id] ? `<div class="ai-reto ${(PR._r || {})[c.id] ? 'ok' : ''}"><div class="ai-rh"><span class="ai-rbad" aria-hidden="true">★</span><b>Reto</b><span class="sp"></span><button type="button" class="btn sm ${(PR._r || {})[c.id] ? 'on' : 'ghost'} ai-rok">${(PR._r || {})[c.id] ? '✓ Reto logrado' : 'Marcar reto como logrado'}</button></div><p>${esc(RET[c.id][0])}</p><details><summary>Ver qué debería observar</summary><p>${esc(RET[c.id][1])}</p></details></div>` : ''}${link(V[1])}</section>
    <div class="ai-stp ai-stp-h">${step(4, 'Comprende', 'Cada unidad parte “en simple” y luego entra en el detalle técnico. Toque los términos subrayados para ver su significado.')}</div>${c.units.map(unit).join('')}
-   <section class="panel ai-app">${step(5, 'Aplica', 'Cada objetivo del curso con un ejemplo concreto de uso.')}<ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul></section>
+   <section class="panel ai-app">${step(5, 'Aplica', 'Cada objetivo del curso con un ejemplo concreto de uso.')}<ul class="ai-ra">${c.ra.map((r, k) => `<li><span class="ai-rt">${esc(r)}</span>${(RAX[c.id] || [])[k] ? `<span class="ai-rex"><b>Ejemplo:</b> ${esc(RAX[c.id][k])}</span>` : ''}</li>`).join('')}</ul>${LABC[c.id] ? `<div class="ai-lab"><b>Laboratorio de parámetros · Regresión</b><p>${esc(LABC[c.id])}</p><div class="row"><button type="button" class="btn sm pri ai-labo">Probar en el laboratorio</button><button type="button" class="btn sm ghost ai-labw">Abrir en ventana aparte</button><span class="ai-labst" aria-live="polite"></span></div></div>` : ''}</section>
    <section class="panel ai-bib"><h3>Bibliografía</h3><ul>${c.bib.min.map(b => `<li>${esc(b)}</li>`).join('')}</ul></section>
    ${pn('ai-bot')}`;
 }
@@ -2544,6 +2688,7 @@ function wireCourse(root, c) {
     const u = $(`.aiu[data-u="${k}"]`, root), b = $(`.aiu-b[data-u="${k}"]`, root), on = d.includes(k); u.classList.toggle('ok', on); b.classList.toggle('on', on); b.classList.toggle('pri', !on); b.textContent = on ? '✓ Aprendido' : 'Marcar como aprendido';
     $(`[data-go="${k}"]`, root).classList.toggle('ok', on); $('.ai-prog i', root).style.width = pct(c) + '%'; aiNavRefresh(); $('.ai-route .small', root).textContent = `${d.length} de ${c.units.length} unidades aprendidas`; };
   $$('.aiu-b', root).forEach(b => b.onclick = () => mark(+b.dataset.u));
+  const lbo = $('.ai-labo', root); if (lbo) { lbo.onclick = () => labPane(c); $('.ai-labw', root).onclick = () => labWin(c); labStat(); }
   const rk = $('.ai-rok', root); if (rk) rk.onclick = () => { PR._r = PR._r || {}; PR._r[c.id] = !PR._r[c.id]; sv(PR); const on = PR._r[c.id]; rk.textContent = on ? '✓ Reto logrado' : 'Marcar reto como logrado'; rk.classList.toggle('on', on); rk.classList.toggle('ghost', !on); rk.closest('.ai-reto').classList.toggle('ok', on); aiNavRefresh(); };
   $$('.ai-chk', root).forEach(l => { const p = l.nextElementSibling, f = () => { const n = $$('input', l).filter(i => i.checked).length, t = $$('input', l).length; p.textContent = `${n} de ${t} puntos verificados${n === t ? ' · informe listo para entregar' : ''}`; }; l.addEventListener('change', f); f(); });
   const open = k => { const u = $(`.aiu[data-u="${k}"]`, root); u.open = true; const t = u.previousElementSibling && u.previousElementSibling.classList.contains('ai-parte') && k > 0 ? u.previousElementSibling : u; const offT = () => { const tb = document.querySelector('.top'); return (tb && getComputedStyle(tb).position !== 'static' ? tb.getBoundingClientRect().bottom : 0) + 12; }; const go = b => window.scrollTo({top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - offT()), behavior: b}); go('smooth'); [700, 1100, 1500].forEach(ms => setTimeout(() => { const d = t.getBoundingClientRect().top - offT(); if (Math.abs(d) > 6 && !(d > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)) go('auto'); }, ms)); const sm = $('summary', u); if (sm) { sm.classList.add('ai-hl'); setTimeout(() => sm.classList.remove('ai-hl'), 1600); } };
@@ -6151,13 +6296,13 @@ function ensureMounted(id) {
   return pg;
 }
 function show(id) {
-  current = id; $$('.page').forEach(p => p.hidden = true);
+  current = id; $$('.page').forEach(p => p.hidden = true); if (window.aiLabClose) window.aiLabClose(); const isLab = /^lab(\/|$)/.test(id); $('#lab').hidden = !isLab; document.body.classList.toggle('lab-solo', /^lab\/solo/.test(id)); if (isLab && window.LabPoly) { const cid = id.split('/')[2]; window.LabPoly.mount($('#lab'), { from: cid && window.aprendeTitle ? window.aprendeTitle('aprende/' + cid).replace(' · Aprende IA', '') : '' }); }
   $('#home').hidden = id !== 'inicio'; $('#informe').hidden = id !== 'informe'; $('#bloques').hidden = id !== 'bloques'; $('#arq').hidden = id !== 'arq'; const isAI = id === 'aprende' || id.startsWith('aprende/'); document.body.classList.toggle('ai-mode', isAI); if (window.aprendeNav) window.aprendeNav(isAI, id); $('#aprende').hidden = !isAI; const aib = $('#aiBtn'); if (aib) aib.classList.toggle('on', isAI); const dsb = $('#dsBtn'); if (dsb) dsb.classList.toggle('on', id === 'inicio'); if (isAI && window.renderAprende) window.renderAprende(id);
   if (id === 'inicio' || id === 'bloques' || id === 'arq') { if (id === 'bloques') renderPanel(); if (id === 'arq') buildArq(); } else if (id === 'informe') { renderReportList(); renderPreview(); } else if (modById(id)) { const pg = ensureMounted(id); pg.el.hidden = false; }
   $$('#nav a').forEach(a => { const on = a.dataset.id === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); if (window.navReveal) navReveal();
-  $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`; if (/^aprende/.test(id) && window.aprendeTitle) document.title = `${window.aprendeTitle(id)} · ${PROFILE.producto}`;
+  $('#nav').classList.remove('open'); window.scrollTo(0, 0); const t = (isLab ? 'Laboratorio de parámetros' : '') || modById(id)?.title || (id === 'informe' ? __t('Informe') : id === 'bloques' ? __t('Panel Analizador en Bloques') : id === 'arq' ? __t('Cómo está hecha') : __t('Inicio')); document.title = `${t} · ${PROFILE.producto}`; if (/^aprende/.test(id) && window.aprendeTitle) document.title = `${window.aprendeTitle(id)} · ${PROFILE.producto}`;
 }
-function route() { navSync(); let id = (location.hash || '#inicio').slice(1); if (id === 'scada') { id = 'bloques'; history.replaceState(null, '', '#bloques'); } show(id === 'inicio' || id === 'informe' || id === 'bloques' || id === 'arq' || id === 'aprende' || id.startsWith('aprende/') || modById(id) ? id : 'inicio'); }
+function route() { navSync(); let id = (location.hash || '#inicio').slice(1); if (id === 'scada') { id = 'bloques'; history.replaceState(null, '', '#bloques'); } show(id === 'inicio' || id === 'informe' || id === 'bloques' || id === 'arq' || id === 'aprende' || id.startsWith('aprende/') || /^lab(\/|$)/.test(id) || modById(id) ? id : 'inicio'); }
 
 /* ---------- inicio ---------- */
 function buildHome() {
@@ -6230,7 +6375,7 @@ function buildNav() {
   const setOpen = (sec, open, title) => { sec.classList.toggle('closed', !open); const hd = sec.querySelector('.ng'); if (hd) hd.setAttribute('aria-expanded', String(open)); if (open) closed.delete(title); else closed.add(title); };
   const box = (title, items, cnt) => { const hd = h('div', { class: 'ng', role: 'button', tabindex: '0', 'aria-expanded': 'true', title: __t('Contraer o expandir el tema') }, h('span', { class: 'chev', 'aria-hidden': 'true' }, '▾'), h('span', { class: 'ngt' }, title), cnt ? h('b', { class: 'cnt' }, String(cnt)) : null), sec = h('section', { class: 'ngb', 'data-g': title }, hd, ...items);
     const tgl = () => { setOpen(sec, sec.classList.contains('closed'), title); saveClosed(); }; hd.addEventListener('click', tgl); hd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tgl(); } }); return sec; };
-  nav.append(box(__t('Inicio'), [h('a', { href: '#inicio', 'data-id': 'inicio', class: 'ni' }, __t('Inicio')), h('a', { href: '#bloques', 'data-id': 'bloques', class: 'ni scadaN' }, h('span', null, h('i', { class: 'led ok' }), __t('Panel Analizador en Bloques')), h('small', null, __t('diagrama')))]));
+  nav.append(box(__t('Inicio'), [h('a', { href: '#inicio', 'data-id': 'inicio', class: 'ni' }, __t('Inicio')), h('a', { href: '#bloques', 'data-id': 'bloques', class: 'ni scadaN' }, h('span', null, h('i', { class: 'led ok' }), __t('Panel Analizador en Bloques')), h('small', null, __t('diagrama'))), h('a', { href: '#lab', 'data-id': 'lab', class: 'ni' }, h('span', null, 'Laboratorio de parámetros'), h('small', null, 'regresión'))]));
   nav.append(h('details', { class: 'ngnote' }, h('summary', null, __t('Cómo se ordena este menú')), h('p', null, __t('Es un prototipo de entrenamiento en análisis de datos: va de la base a lo integrador, y cada familia se apoya en las anteriores. Dentro de cada familia los módulos van de lo simple a lo complejo. Puede abrir cualquiera por separado. Detalle en ')), h('a', { href: '#arq' }, __t('Cómo está hecha'))));
   GROUPS.forEach(g => { const ms = MODS.filter(m => m.group === g); if (!ms.length) return; nav.append(box(g, ms.map(m => h('a', { href: `#${m.id}`, 'data-id': m.id, class: 'ni' }, h('span', null, m.title.replace(/^(Regresión lineal múltiple y predicción)$/, __t('Regresión lineal múltiple'))))), ms.length)); });
   nav.append(box(__t('Entregable'), [h('a', { href: '#informe', 'data-id': 'informe', class: 'ni' }, h('span', null, __t('Informe '), h('b', { id: 'repCount', class: 'badge', hidden: true }, '0')))]));
