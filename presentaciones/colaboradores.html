@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentación B · Colaboradores · Calculadora de Data Science con IA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+section{background:#FBFBF8;color:#14213D;font-family:'Lato',Arial,sans-serif;padding:120px 128px 170px;box-sizing:border-box;display:flex;flex-direction:column}
+section.alt{background:#EEF2F7}
+section.dark{background:#1B365D;color:#F3EFE4}
+.eyebrow{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#8A6416;font-weight:700;margin:0 0 18px}
+.dark .eyebrow{color:#E2B857}
+h1{font-size:88px;font-weight:900;line-height:1.06;margin:0;color:#1B365D}
+.dark h1{color:#F3EFE4}
+h2{font-size:60px;font-weight:900;line-height:1.1;margin:0 0 48px;color:#1B365D}
+.dark h2{color:#F3EFE4}
+h3{font-size:34px;font-weight:700;line-height:1.2;margin:0 0 14px;color:#1B365D}
+.dark h3{color:#F3EFE4}
+.lead{font-size:34px;line-height:1.4;color:#3A4656;margin:0}
+.dark .lead{color:#C9D6E6}
+.txt{font-size:28px;line-height:1.4;color:#3A4656;margin:0}
+.dark .txt{color:#C9D6E6}
+.note{font-size:24px;line-height:1.35;color:#5A6676;margin:0}
+.dark .note{color:#AFC0D4}
+.foot{position:absolute;left:128px;bottom:48px;width:1664px;height:64px;display:flex;justify-content:space-between;align-items:center}
+.foot img{width:150px;height:64px;object-fit:contain}
+.foot p{font-size:24px;color:#5A6676;margin:0}
+.dark .foot p{color:#AFC0D4}
+.row{display:flex;gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:#FFFFFF;border:2px solid #D3DAE3;border-top:10px solid #1B365D;border-radius:10px;padding:36px 34px;box-sizing:border-box}
+.alt .card{background:#FBFBF8}
+.card.gold{border-top-color:#B8892B}
+.card.blue{border-top-color:#1B5FA8}
+.dark .card{background:#22416B;border:2px solid #36598A;border-top:10px solid #E2B857}
+.big{font-size:72px;font-weight:900;line-height:1;color:#1B5FA8;margin:0 0 14px}
+.dark .big{color:#E2B857}
+.num{font-size:44px;font-weight:900;color:#B8892B;margin:0 0 8px;line-height:1}
+.shot{border:2px solid #C5CFDB;border-radius:10px;object-fit:contain;background:#EEF2F7}
+.step{display:flex;gap:28px;align-items:flex-start;margin:0 0 34px}
+.badge{flex:none;width:72px;height:72px;border-radius:36px;background:#1B365D;color:#F3EFE4;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0}
+.dark .badge{background:#E2B857;color:#14213D}
+.quote{background:#FFFFFF;border-left:10px solid #B8892B;border-radius:8px;padding:34px 40px;box-sizing:border-box}
+.quote .q{font-size:34px;line-height:1.35;font-style:italic;color:#1B365D;margin:0 0 14px}
+table.t{border-collapse:collapse;width:1664px}
+table.t th{background:#1B365D;color:#F3EFE4;font-size:26px;text-align:left;padding:16px 22px;font-weight:700}
+table.t td{font-size:26px;color:#14213D;padding:15px 22px;border-bottom:2px solid #D3DAE3;line-height:1.3;vertical-align:top}
+table.t td.hl{background:#E3ECF7;font-weight:700;color:#14213D}
+table.t td.k{font-weight:700;color:#1B365D}
+.src{font-size:24px;color:#5A6676;margin:24px 0 0}
+.cta{font-size:44px;font-weight:900;color:#E2B857;margin:0}
+table.big-t td{font-size:32px;padding:24px 26px}
+table.big-t th{font-size:30px;padding:20px 26px}
+.cta-steps h3{font-size:44px}
+.cta-steps .badge{width:84px;height:84px;border-radius:42px;font-size:40px}
+.roadmap .card{padding:52px 44px}
+.roadmap .txt{font-size:30px}
+.roadmap h3{font-size:40px}
+table.mid-t td{font-size:28px;padding:16px 24px}
+table.mid-t th{font-size:28px;padding:16px 24px}
+.fadeup{animation:fu .6s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+html,body{margin:0;height:100%;background:#0E1A2C;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+#stage>section aside{display:none}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#E2B857;transition:width .3s}
+#hud{position:fixed;right:14px;bottom:10px;font:13px Lato,Arial,sans-serif;color:#AFC0D4;opacity:.3;user-select:none;transition:opacity .2s}#hud:hover{opacity:1}
+#hud button{background:#1B365D;color:#F3EFE4;border:1px solid #36598A;border-radius:6px;padding:4px 10px;margin-left:4px;cursor:pointer;font:inherit}
+#notes{position:fixed;left:0;right:0;bottom:4px;max-height:30vh;overflow:auto;background:rgba(14,26,44,.95);color:#F3EFE4;font:16px/1.45 Lato,Arial,sans-serif;padding:14px 22px;display:none}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important}#stage>section{display:flex!important;position:relative;page-break-after:always}#hud,#bar,#notes{display:none!important}@page{size:1920px 1080px;margin:0}}
+</style></head>
+<body><div id="stage">
+<section id="portada" style="padding:110px 128px 300px;justify-content:center" data-transition="fade">
+<div class="row" style="align-items:center;gap:72px">
+<img src="img/uss-logo.png" alt="Logotipo Universidad San Sebastián y Advance USS" style="width:400px;height:357px;object-fit:contain;flex:none">
+<div style="flex:1">
+<p class="eyebrow">Taller de Innovación y Emprendimiento · Solemne 2 · Presentación B</p>
+<h1 style="margin:0 0 28px">Formación en ciencia de datos e IA sin barreras de pago</h1>
+<p class="lead" style="margin:0 0 26px">Propuesta de colaboración para un piloto de un semestre.</p>
+<p class="note">Luis Rubén Medina · Para facultades de ingeniería, centros de formación continua y equipos de innovación · Diciembre de 2026</p>
+</div>
+</div>
+<img src="img/campus.png" alt="" data-alt="decorative" style="position:absolute;left:0;bottom:0;width:1920px;height:245px;object-fit:cover">
+<aside>Presentarme y decir desde el inicio qué pido: participar en un piloto de un semestre. Aclarar que no busco financiamiento para un negocio, sino socios para un proyecto de aprendizaje sin pagos. Duración prevista: 10 a 12 minutos.</aside>
+</section>
+<section id="brecha">
+<p class="eyebrow">La brecha</p>
+<h2>Aprender ciencia de datos hoy tiene un precio de entrada</h2>
+<table class="t big-t">
+<tr><th style="width:640px">Vía de aprendizaje</th><th style="width:520px">Costo para quien aprende</th><th>Barrera principal</th></tr>
+<tr><td class="k">Diplomado (UC, PUCV)</td><td>$1,29 a $1,68 millones</td><td>Precio y meses de dedicación</td></tr>
+<tr><td class="k">Licencia estadística comercial</td><td>Desde US$109 al mes</td><td>Pago recurrente; interpretación a cargo del usuario</td></tr>
+<tr><td class="k">Programar en R o Python</td><td>Gratis</td><td>Alto costo en tiempo y en curva de aprendizaje</td></tr>
+<tr><td class="k">Calculadora de Data Science con IA</td><td class="hl">$0, sin cuenta</td><td class="hl">Un navegador</td></tr>
+</table>
+<p class="src">Fuentes: Facultad de Ingeniería UC (s. f.); Formación Continua PUCV (s. f.); MetricGate (2026), dato de terceros por contrastar con el fabricante.</p>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 2</p></div>
+<aside>Mostrar la brecha: quien quiere aprender a analizar datos paga con dinero o con tiempo. El problema validado no es solo de acceso: se calcula sin comprender o se comprende sin poder reportar.</aside>
+</section>
+<section id="modelo" class="dark">
+<p class="eyebrow">El modelo</p>
+<h1 style="margin:0 0 48px">Aprendizaje sin pagos, sostenido por quien lo adopta</h1>
+<div class="grid4">
+<div class="card fadeup"><h3>Gratis para el usuario</h3><p class="txt">El objetivo es que aprenda. No hay cobro, cuenta ni suscripción.</p></div>
+<div class="card fadeup d1"><h3>Sin servidor</h3><p class="txt">Todo corre en el navegador: el costo de operación es mínimo.</p></div>
+<div class="card fadeup d2"><h3>Sin datos personales</h3><p class="txt">Los datos del usuario no salen de su computador.</p></div>
+<div class="card fadeup d3"><h3>Sostenibilidad institucional</h3><p class="txt">La institución que la adopta apoya mantención y revisión docente.</p></div>
+</div>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 3</p></div>
+<aside>Este es el giro respecto de un pitch de inversión habitual: el retorno no es la venta al usuario, sino el aprendizaje que la institución logra a bajo costo. La forma de la herramienta (gratis, sin servidor, sin cuentas) es consecuencia directa de ese objetivo.</aside>
+</section>
+<section id="valor">
+<p class="eyebrow">Diferenciación</p>
+<h2>Calcular, comprender e informar en un solo lugar</h2>
+<table class="t big-t">
+<tr><th style="width:420px">Criterio</th><th>Diplomado</th><th>Licencia comercial</th><th style="width:560px">Calculadora de Data Science con IA</th></tr>
+<tr><td class="k">Costo para el usuario</td><td>$1,29–1,68 M</td><td>Desde US$109/mes</td><td class="hl">Gratis</td></tr>
+<tr><td class="k">Explicación del resultado</td><td>En clases</td><td>A cargo del usuario</td><td class="hl">Generada desde las cifras, en español</td></tr>
+<tr><td class="k">Informe entregable</td><td>No</td><td>Tablas para editar</td><td class="hl">Portada, índice, conclusiones y anexo</td></tr>
+<tr><td class="k">Verificabilidad</td><td>No aplica</td><td>Alta</td><td class="hl">Código Python equivalente por módulo</td></tr>
+<tr><td class="k">Aprendizaje incluido</td><td>Sí, en meses</td><td>No</td><td class="hl">22 cursos breves con retos</td></tr>
+</table>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 4</p></div>
+<aside>No compite con los paquetes estadísticos en potencia ni con los diplomados en profundidad. Su valor está en unir cálculo, explicación e informe, gratis y verificable.</aside>
+</section>
+<section id="producto" class="alt">
+<p class="eyebrow">Lo que ya está construido</p>
+<h2>Un recurso listo para adoptar, no una idea</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div class="card fadeup"><p class="big">40</p><p class="txt">módulos de cálculo</p></div>
+<div class="card gold fadeup d1"><p class="big">10</p><p class="txt">familias de métodos</p></div>
+<div class="card blue fadeup d2"><p class="big">6</p><p class="txt">rutas encadenadas con datos públicos</p></div>
+<div class="card fadeup d1"><p class="big">22</p><p class="txt">cursos en Aprende IA</p></div>
+<div class="card gold fadeup d2"><p class="big">134</p><p class="txt">unidades explicadas</p></div>
+<div class="card blue fadeup d3"><p class="big">100</p><p class="txt">términos en el glosario</p></div>
+</div>
+<img class="shot" src="img/aprende-ia.png" alt="Portada de Aprende IA con sus 22 cursos, 134 unidades y glosario" style="width:620px;height:450px;flex:none">
+</div>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 5</p></div>
+<aside>Para una institución, el valor es un contenido ya construido que no tiene que desarrollar: calculadora, informe y cursos breves aplicados a ingeniería.</aside>
+</section>
+<section id="evolucion">
+<p class="eyebrow">Trayectoria</p>
+<h2>De 27 a 40 módulos sin rehacer el núcleo</h2>
+<img class="shot" src="img/trazabilidad.png" alt="Línea de tiempo del proyecto entre las semanas 1 y 13, con sus tres puntos de inflexión" style="width:1664px;height:494px">
+<p class="src">Cada versión fue un producto mínimo para probar una hipótesis (Ries, 2011).</p>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 6</p></div>
+<aside>Recorrer los puntos de inflexión: semana 8, foco en dos usuarios y canal docente; semana 11, verificabilidad visible; semanas 12 y 13, uso real y Aprende IA. La arquitectura por bloques permitió crecer sin rehacer el núcleo.</aside>
+</section>
+<section id="validacion" class="alt">
+<p class="eyebrow">Validación</p>
+<h2>Evidencia de uso y de confiabilidad</h2>
+<div class="grid2">
+<div class="card">
+<h3>Uso real · 15 días</h3>
+<p class="txt" style="margin:0 0 14px"><b>[N]</b> profesionales de ingeniería, en sesiones de unos 30 minutos.</p>
+<p class="txt" style="margin:0 0 14px">Tareas: recorrer cursos de Aprende IA y calcular con sus propios archivos.</p>
+<p class="txt">Comentarios positivos: <b>[x de y]</b>.</p>
+</div>
+<div class="card gold">
+<h3>Verificación técnica · 18-12-2026</h3>
+<p class="txt" style="margin:0 0 14px"><b>40 de 40</b> módulos sin errores, en dos rondas.</p>
+<p class="txt" style="margin:0 0 14px"><b>4</b> inconsistencias de documentación: 3 corregidas y 1 aclarada.</p>
+<p class="txt">Módulos con fuente y referencia en Python: <b>34 → 40 de 40</b>.</p>
+</div>
+</div>
+<p class="note" style="margin:36px 0 0">Límite reconocido: la prueba de uso aún no incluyó estudiantes; el piloto propuesto la completa.</p>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 7</p></div>
+<aside>Presentar la evidencia con honestidad: hay uso sostenido y confiabilidad técnica comprobada, pero falta validar con estudiantes. Esa brecha es justamente lo que el piloto resuelve. Completar los datos entre corchetes antes de presentar.</aside>
+</section>
+<section id="escala">
+<p class="eyebrow">Escalabilidad</p>
+<h2>Escala sin costo de infraestructura</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div style="flex:1">
+<div class="step"><p class="badge">1</p><div><h3>Un módulo, una estructura</h3><p class="txt">Cada método se registra con la misma interfaz de entradas, proceso y salidas.</p></div></div>
+<div class="step"><p class="badge">2</p><div><h3>Un archivo, sin servidor</h3><p class="txt">La versión publicada es un único archivo HTML que corre en el navegador.</p></div></div>
+<div class="step"><p class="badge">3</p><div><h3>Cada cifra reproducible</h3><p class="txt">Código Python y función de referencia en cada módulo.</p></div></div>
+</div>
+<img class="shot" src="img/panel-bloques.png" alt="Panel Analizador en Bloques con los módulos de cada familia" style="width:640px;height:548px;flex:none">
+</div>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 8</p></div>
+<aside>Atender más estudiantes no exige más servidores: cada uno ejecuta la herramienta en su navegador. Agregar contenido tampoco exige rehacerla: el crecimiento de 27 a 40 módulos lo demuestra.</aside>
+</section>
+<section id="ruta" class="alt">
+<p class="eyebrow">Hoja de ruta</p>
+<h2>Tres etapas hasta una decisión informada</h2>
+<div class="grid3 roadmap">
+<div class="card fadeup"><p class="num">Ene–Feb 2027</p><h3>Consolidación</h3><p class="txt">Registro de uso anónimo y voluntario; ningún módulo sin su referencia; revisión de un docente de estadística.</p></div>
+<div class="card gold fadeup d1"><p class="num">Mar–Jul 2027</p><h3>Piloto</h3><p class="txt">Una cátedra de estadística o investigación de operaciones y un segundo equipo profesional, con los mismos indicadores.</p></div>
+<div class="card blue fadeup d2"><p class="num">Ago 2027</p><h3>Decisión</h3><p class="txt">Adopción institucional como recurso docente, formación para equipos de ingeniería o proyecto abierto, siempre sin costo para el usuario.</p></div>
+</div>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 9</p></div>
+<aside>El piloto ocupa un semestre completo porque se quiere medir uso repetido, no una sola sesión.</aside>
+</section>
+<section id="retorno">
+<p class="eyebrow">Retorno educativo</p>
+<h2>Cómo sabremos si funcionó</h2>
+<table class="t mid-t">
+<tr><th style="width:340px">Dimensión</th><th>Indicador</th><th style="width:480px">Meta del piloto</th></tr>
+<tr><td class="k">Adopción</td><td>Estudiantes que la usan al menos tres veces en el semestre</td><td class="hl">50 % de los inscritos</td></tr>
+<tr><td class="k">Efectividad</td><td>Tareas de cálculo completadas sin ayuda</td><td class="hl">80 % o más</td></tr>
+<tr><td class="k">Confiabilidad</td><td>Resultados que coinciden con la referencia en Python</td><td class="hl">100 % en los módulos del curso</td></tr>
+<tr><td class="k">Aprendizaje</td><td>Retos de Aprende IA aprobados por quienes inician un curso</td><td class="hl">60 % o más</td></tr>
+<tr><td class="k">Valoración</td><td>Participantes que la recomendarían</td><td class="hl">70 % o más</td></tr>
+<tr><td class="k">Sostenibilidad</td><td>Institución o equipo dispuesto a adoptarla</td><td class="hl">Al menos una carta de interés</td></tr>
+</table>
+<p class="src">Metas propuestas como umbrales de decisión; se ajustarán con la línea base del registro de uso.</p>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 10</p></div>
+<aside>El retorno se mide en aprendizaje y adopción, no en ingresos. Definir los criterios antes del piloto evita leer los resultados a conveniencia.</aside>
+</section>
+<section id="riesgos">
+<p class="eyebrow">Riesgos y límites</p>
+<h2>Lo que falta, dicho con claridad</h2>
+<table class="t big-t">
+<tr><th style="width:720px">Límite actual</th><th>Cómo lo aborda el piloto</th></tr>
+<tr><td>Validación sin estudiantes aún</td><td class="hl">Una cátedra durante un semestre</td></tr>
+<tr><td>Sin registro central de uso</td><td class="hl">Registro anónimo y voluntario</td></tr>
+<tr><td>Algunas implementaciones simplificadas</td><td class="hl">Revisión de un docente de estadística</td></tr>
+<tr><td>Un solo desarrollador</td><td class="hl">Apoyo institucional a la mantención</td></tr>
+</table>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 11</p></div>
+<aside>La credibilidad se construye reconociendo los límites. Cada límite tiene una acción concreta dentro del piloto.</aside>
+</section>
+<section id="propuesta" class="dark">
+<p class="eyebrow">La propuesta</p>
+<h1 style="margin:0 0 48px">Súmese al piloto de un semestre</h1>
+<div class="grid2">
+<div class="card"><h3>Le pedimos</h3><p class="txt" style="margin:0 0 10px">Una cátedra o un equipo de prueba durante un semestre.</p><p class="txt">Un docente que revise los módulos que usará el curso.</p></div>
+<div class="card"><h3>Usted recibe</h3><p class="txt" style="margin:0 0 10px">La herramienta y los cursos, gratis para sus estudiantes.</p><p class="txt">El informe de resultados del piloto y voz en la decisión de adopción.</p></div>
+</div>
+<p class="cta" style="margin:48px 0 0">calculadora-data-science.vercel.app · Luis Rubén Medina</p>
+<div class="foot"><img src="img/uss-logo-pie.png" alt="Logotipo Universidad San Sebastián"><p>Propuesta de colaboración · Calculadora de Data Science con IA · 12</p></div>
+<aside>Cerrar con una solicitud específica y fácil de aceptar: una cátedra o un equipo por un semestre, sin costo. Abrir preguntas.</aside>
+</section>
+</div>
+<div id="bar"></div><div id="notes"></div>
+<div id="hud"><span id="num"></span><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button><button id="nbtn" title="Notas del expositor (N)">Notas</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const st=document.getElementById('stage'),bar=document.getElementById('bar'),num=document.getElementById('num'),nt=document.getElementById('notes');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.left='50%';st.style.top='50%';st.style.transformOrigin='0 0';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));bar.style.width=((i+1)/S.length*100)+'%';num.textContent=(i+1)+' / '+S.length;const a=S[i].querySelector('aside');nt.textContent=a?a.textContent:'';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='n'||e.key==='N'){nt.style.display=nt.style.display==='block'?'none':'block'}else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nbtn').onclick=()=>{nt.style.display=nt.style.display==='block'?'none':'block'};
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n)show(n-1)});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
